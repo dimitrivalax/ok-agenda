@@ -812,4 +812,182 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get taskEditSubtaskTitle => 'Modifier la sous-tâche';
+
+  @override
+  String get notesSmartAll => 'Toutes les notes';
+
+  @override
+  String get notesSmartPinned => 'Épinglées';
+
+  @override
+  String get notesSmartWithReminder => 'Avec rappel';
+
+  @override
+  String get notesSmartLinkedCalendar => 'Liées au calendrier';
+
+  @override
+  String get notesSectionOthers => 'Autres notes';
+
+  @override
+  String get notesDrawerTitle => 'Notes';
+
+  @override
+  String get notesDrawerOpenSemantic => 'Ouvrir les dossiers et étiquettes';
+
+  @override
+  String get notesLayoutToList => 'Affichage en liste';
+
+  @override
+  String get notesLayoutToGrid => 'Affichage en grille';
+
+  @override
+  String get notesFoldersSection => 'Dossiers';
+
+  @override
+  String get notesTagsSection => 'Étiquettes';
+
+  @override
+  String get notesNewFolder => 'Nouveau dossier';
+
+  @override
+  String get notesEditFolder => 'Modifier le dossier';
+
+  @override
+  String get notesFolderNameHint => 'Nom du dossier';
+
+  @override
+  String get notesNoFolder => 'Aucun dossier';
+
+  @override
+  String get notesNewTag => 'Nouvelle étiquette';
+
+  @override
+  String get notesEditTag => 'Modifier l\'étiquette';
+
+  @override
+  String get notesTagNameHint => 'Nom de l\'étiquette';
+
+  @override
+  String get notesManageTags => 'Gérer les étiquettes';
+
+  @override
+  String get notesSortByUpdated => 'Date de modification';
+
+  @override
+  String get notesSortByCreated => 'Date de création';
+
+  @override
+  String get notesSortByReminder => 'Date de rappel';
+
+  @override
+  String get notesSortByTitle => 'Titre';
+
+  @override
+  String get notesEmptyTitle => 'Aucune note';
+
+  @override
+  String get notesEmptySubtitle =>
+      'Appuyez sur + pour rédiger une note ou une checklist.';
+
+  @override
+  String get notesUntitled => 'Note sans titre';
+
+  @override
+  String get notePinAction => 'Épingler';
+
+  @override
+  String get noteUnpinAction => 'Désépingler';
+
+  @override
+  String get noteChangeFolder => 'Changer de dossier';
+
+  @override
+  String get noteColorAction => 'Couleur de la note';
+
+  @override
+  String get noteColorDefault => 'Par défaut';
+
+  @override
+  String get noteConvertToTask => 'Convertir en tâche (À faire)';
+
+  @override
+  String get noteConvertedToTaskMessage => 'Note convertie en tâche';
+
+  @override
+  String get noteExportAction => 'Partager / Exporter';
+
+  @override
+  String get noteExportTitle => 'Exporter la note';
+
+  @override
+  String get noteExportMarkdown => 'Copier en Markdown';
+
+  @override
+  String get noteExportPlainText => 'Copier en texte brut';
+
+  @override
+  String get noteCopiedMessage => 'Contenu copié dans le presse-papiers';
+
+  @override
+  String get noteDeletedSnackbar => 'Note supprimée';
+
+  @override
+  String get noteDuplicatedMessage => 'Note dupliquée';
+
+  @override
+  String get noteTitleHint => 'Titre';
+
+  @override
+  String get noteBodyHint => 'Écrire une note…';
+
+  @override
+  String get noteHeadingHint => 'Titre de section';
+
+  @override
+  String get noteListItemHint => 'Élément de liste';
+
+  @override
+  String get noteChecklistItemHint => 'Élément de checklist';
+
+  @override
+  String get noteAddChecklistItem => 'Ajouter un élément';
+
+  @override
+  String get noteToolbarBold => 'Gras';
+
+  @override
+  String get noteToolbarItalic => 'Italique';
+
+  @override
+  String get noteToolbarUnderline => 'Souligné';
+
+  @override
+  String get noteToolbarHeading1 => 'Titre 1';
+
+  @override
+  String get noteToolbarHeading2 => 'Titre 2';
+
+  @override
+  String get noteToolbarChecklist => 'Checklist';
+
+  @override
+  String get noteToolbarBulletList => 'Liste à puces';
+
+  @override
+  String get noteToolbarNumberedList => 'Liste numérotée';
+
+  @override
+  String get noteToolbarAddImage => 'Ajouter une image';
+
+  @override
+  String get noteReminderAction => 'Rappel de note';
+
+  @override
+  String get noteLinkedCalendarBadge => 'Liée au calendrier';
+
+  @override
+  String get noteNotFound => 'Note introuvable';
+
+  @override
+  String get noteClearFilters => 'Réinitialiser les filtres';
 }

@@ -50,7 +50,7 @@ final class TasksControllerProvider
   }
 }
 
-String _$tasksControllerHash() => r'b992f8f7a8c8f9841b1bb719a66edcdb826711ae';
+String _$tasksControllerHash() => r'3f6a0f5ad67a34a4ac9ff826f8227552af1745b0';
 
 /// Session-persistent controller for the Tasks screen (`/tasks`):
 /// active smart view / custom list, grouping, sorting, filters, collapsible sections,

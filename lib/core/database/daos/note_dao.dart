@@ -25,6 +25,14 @@ class NoteDao extends DatabaseAccessor<AppDatabase> with _$NoteDaoMixin {
         .watch();
   }
 
+  Future<List<NoteFolderRow>> getFolders() {
+    return (select(noteFolders)..orderBy([
+          (t) => OrderingTerm(expression: t.sortOrder),
+          (t) => OrderingTerm(expression: t.name),
+        ]))
+        .get();
+  }
+
   Future<void> upsertFolder(NoteFoldersCompanion entry) {
     return into(noteFolders).insertOnConflictUpdate(entry);
   }
@@ -41,6 +49,12 @@ class NoteDao extends DatabaseAccessor<AppDatabase> with _$NoteDaoMixin {
     return (select(
       noteTags,
     )..orderBy([(t) => OrderingTerm(expression: t.name)])).watch();
+  }
+
+  Future<List<NoteTagRow>> getTags() {
+    return (select(
+      noteTags,
+    )..orderBy([(t) => OrderingTerm(expression: t.name)])).get();
   }
 
   Future<void> upsertTag(NoteTagsCompanion entry) {
@@ -165,6 +179,10 @@ class NoteDao extends DatabaseAccessor<AppDatabase> with _$NoteDaoMixin {
     return (select(noteTagLinks)..where((t) => t.noteId.equals(noteId))).get();
   }
 
+  Stream<List<NoteTagLinkRow>> watchAllTagLinks() {
+    return select(noteTagLinks).watch();
+  }
+
   Future<void> addTagToNote(String noteId, String tagId) {
     return into(noteTagLinks).insert(
       NoteTagLinksCompanion.insert(noteId: noteId, tagId: tagId),
@@ -216,6 +234,36 @@ class NoteDao extends DatabaseAccessor<AppDatabase> with _$NoteDaoMixin {
           ..where((t) => t.noteId.equals(noteId))
           ..orderBy([(t) => OrderingTerm(expression: t.sortOrder)]))
         .get();
+  }
+
+  Stream<List<NoteAttachmentRow>> watchAllAttachments() {
+    return (select(noteAttachments)..orderBy([
+          (t) => OrderingTerm(expression: t.noteId),
+          (t) => OrderingTerm(expression: t.sortOrder),
+        ]))
+        .watch();
+  }
+
+  Future<NoteAttachmentRow?> getAttachmentById(String id) {
+    return (select(
+      noteAttachments,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+  }
+
+  Future<void> replaceAttachmentsForNote(
+    String noteId,
+    List<NoteAttachmentsCompanion> entries,
+  ) {
+    return transaction(() async {
+      await (delete(
+        noteAttachments,
+      )..where((t) => t.noteId.equals(noteId))).go();
+      if (entries.isNotEmpty) {
+        await batch((b) {
+          b.insertAll(noteAttachments, entries);
+        });
+      }
+    });
   }
 
   Future<void> upsertAttachment(NoteAttachmentsCompanion entry) {

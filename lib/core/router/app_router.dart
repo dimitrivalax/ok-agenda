@@ -12,6 +12,8 @@ import 'package:ok_agenda/features/calendar/presentation/calendar_screen.dart';
 import 'package:ok_agenda/features/calendar/presentation/event_detail_screen.dart';
 import 'package:ok_agenda/features/calendar/presentation/event_form_sheet.dart';
 import 'package:ok_agenda/features/calendar/presentation/event_form_state.dart';
+import 'package:ok_agenda/features/notes/presentation/note_editor_screen.dart';
+import 'package:ok_agenda/features/notes/presentation/notes_screen.dart';
 import 'package:ok_agenda/features/tasks/presentation/task_detail_screen.dart';
 import 'package:ok_agenda/features/tasks/presentation/tasks_screen.dart';
 import 'package:ok_agenda/features/tasks/presentation/widgets/task_quick_add_sheet.dart';
@@ -93,23 +95,21 @@ GoRouter appRouter(Ref ref) {
             routes: <RouteBase>[
               GoRoute(
                 path: '/notes',
-                builder: (context, state) =>
-                    _PlaceholderTabScreen(title: context.l10n.navNotes),
+                builder: (context, state) => const NotesScreen(),
                 routes: <RouteBase>[
                   GoRoute(
                     path: 'new',
                     parentNavigatorKey: _rootNavigatorKey,
-                    builder: (context, state) => _PlaceholderRouteScreen(
-                      title: context.l10n.noteEditorTitle,
+                    builder: (context, state) => NoteEditorScreen(
+                      initialFolderId: state.uri.queryParameters['folderId'],
+                      linkedEventId: state.uri.queryParameters['linkedEventId'],
                     ),
                   ),
                   GoRoute(
                     path: ':id',
                     parentNavigatorKey: _rootNavigatorKey,
-                    builder: (context, state) => _PlaceholderRouteScreen(
-                      title: context.l10n.noteEditorTitle,
-                      subtitle: state.pathParameters['id'],
-                    ),
+                    builder: (context, state) =>
+                        NoteEditorScreen(noteId: state.pathParameters['id']),
                   ),
                 ],
               ),
@@ -283,10 +283,9 @@ class _PlaceholderTabScreen extends StatelessWidget {
 }
 
 class _PlaceholderRouteScreen extends StatelessWidget {
-  const _PlaceholderRouteScreen({required this.title, this.subtitle});
+  const _PlaceholderRouteScreen({required this.title});
 
   final String title;
-  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -294,22 +293,13 @@ class _PlaceholderRouteScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-                color: colors.textPrimary,
-              ),
-            ),
-            if (subtitle != null && subtitle!.isNotEmpty) ...<Widget>[
-              const SizedBox(height: 6),
-              Text(subtitle!, style: TextStyle(color: colors.textSecondary)),
-            ],
-          ],
+        child: Text(
+          title,
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: colors.textPrimary,
+          ),
         ),
       ),
     );

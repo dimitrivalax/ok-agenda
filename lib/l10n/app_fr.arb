@@ -1048,5 +1048,241 @@
   "taskEditSubtaskTitle": "Modifier la sous-tâche",
   "@taskEditSubtaskTitle": {
     "description": "Titre dialogue de modification d'une sous-tâche"
+  },
+  "notesSmartAll": "Toutes les notes",
+  "@notesSmartAll": {
+    "description": "Vue intelligente Toutes les notes"
+  },
+  "notesSmartPinned": "Épinglées",
+  "@notesSmartPinned": {
+    "description": "Vue intelligente et section Épinglées"
+  },
+  "notesSmartWithReminder": "Avec rappel",
+  "@notesSmartWithReminder": {
+    "description": "Vue intelligente et filtre rapide Avec rappel"
+  },
+  "notesSmartLinkedCalendar": "Liées au calendrier",
+  "@notesSmartLinkedCalendar": {
+    "description": "Vue intelligente notes liées au calendrier"
+  },
+  "notesSectionOthers": "Autres notes",
+  "@notesSectionOthers": {
+    "description": "En-tête section Autres notes sous Épinglées"
+  },
+  "notesDrawerTitle": "Notes",
+  "@notesDrawerTitle": {
+    "description": "Titre du tiroir latéral des dossiers de notes"
+  },
+  "notesDrawerOpenSemantic": "Ouvrir les dossiers et étiquettes",
+  "@notesDrawerOpenSemantic": {
+    "description": "Infobulle du bouton tiroir de notes"
+  },
+  "notesLayoutToList": "Affichage en liste",
+  "@notesLayoutToList": {
+    "description": "Infobulle basculer vers affichage liste"
+  },
+  "notesLayoutToGrid": "Affichage en grille",
+  "@notesLayoutToGrid": {
+    "description": "Infobulle basculer vers affichage grille"
+  },
+  "notesFoldersSection": "Dossiers",
+  "@notesFoldersSection": {
+    "description": "En-tête section dossiers dans le tiroir"
+  },
+  "notesTagsSection": "Étiquettes",
+  "@notesTagsSection": {
+    "description": "En-tête section étiquettes dans le tiroir"
+  },
+  "notesNewFolder": "Nouveau dossier",
+  "@notesNewFolder": {
+    "description": "Bouton et dialogue création de dossier"
+  },
+  "notesEditFolder": "Modifier le dossier",
+  "@notesEditFolder": {
+    "description": "Dialogue modification de dossier"
+  },
+  "notesFolderNameHint": "Nom du dossier",
+  "@notesFolderNameHint": {
+    "description": "Placeholder nom du dossier"
+  },
+  "notesNoFolder": "Aucun dossier",
+  "@notesNoFolder": {
+    "description": "Option note sans dossier"
+  },
+  "notesNewTag": "Nouvelle étiquette",
+  "@notesNewTag": {
+    "description": "Bouton et dialogue création d'étiquette"
+  },
+  "notesEditTag": "Modifier l'étiquette",
+  "@notesEditTag": {
+    "description": "Dialogue modification d'étiquette"
+  },
+  "notesTagNameHint": "Nom de l'étiquette",
+  "@notesTagNameHint": {
+    "description": "Placeholder nom d'étiquette"
+  },
+  "notesManageTags": "Gérer les étiquettes",
+  "@notesManageTags": {
+    "description": "Option menu gérer les étiquettes"
+  },
+  "notesSortByUpdated": "Date de modification",
+  "@notesSortByUpdated": {
+    "description": "Tri par date de modification"
+  },
+  "notesSortByCreated": "Date de création",
+  "@notesSortByCreated": {
+    "description": "Tri par date de création"
+  },
+  "notesSortByReminder": "Date de rappel",
+  "@notesSortByReminder": {
+    "description": "Tri par date de rappel"
+  },
+  "notesSortByTitle": "Titre",
+  "@notesSortByTitle": {
+    "description": "Tri alphabétique par titre"
+  },
+  "notesEmptyTitle": "Aucune note",
+  "@notesEmptyTitle": {
+    "description": "Titre état vide de l'écran Notes"
+  },
+  "notesEmptySubtitle": "Appuyez sur + pour rédiger une note ou une checklist.",
+  "@notesEmptySubtitle": {
+    "description": "Sous-titre état vide de l'écran Notes"
+  },
+  "notesUntitled": "Note sans titre",
+  "@notesUntitled": {
+    "description": "Titre de repli d'une note sans titre"
+  },
+  "notePinAction": "Épingler",
+  "@notePinAction": {
+    "description": "Action épingler la note"
+  },
+  "noteUnpinAction": "Désépingler",
+  "@noteUnpinAction": {
+    "description": "Action désépingler la note"
+  },
+  "noteChangeFolder": "Changer de dossier",
+  "@noteChangeFolder": {
+    "description": "Action déplacer vers un dossier"
+  },
+  "noteColorAction": "Couleur de la note",
+  "@noteColorAction": {
+    "description": "Action changer la couleur d'accent de la note"
+  },
+  "noteColorDefault": "Par défaut",
+  "@noteColorDefault": {
+    "description": "Option couleur par défaut sans teinte"
+  },
+  "noteConvertToTask": "Convertir en tâche (À faire)",
+  "@noteConvertToTask": {
+    "description": "Action convertir une note/checklist en tâche"
+  },
+  "noteConvertedToTaskMessage": "Note convertie en tâche",
+  "@noteConvertedToTaskMessage": {
+    "description": "SnackBar confirmation conversion en tâche"
+  },
+  "noteExportAction": "Partager / Exporter",
+  "@noteExportAction": {
+    "description": "Action exporter en Markdown ou texte"
+  },
+  "noteExportTitle": "Exporter la note",
+  "@noteExportTitle": {
+    "description": "Titre feuille d'export de la note"
+  },
+  "noteExportMarkdown": "Copier en Markdown",
+  "@noteExportMarkdown": {
+    "description": "Bouton copier au format Markdown"
+  },
+  "noteExportPlainText": "Copier en texte brut",
+  "@noteExportPlainText": {
+    "description": "Bouton copier au format texte brut"
+  },
+  "noteCopiedMessage": "Contenu copié dans le presse-papiers",
+  "@noteCopiedMessage": {
+    "description": "SnackBar confirmation copie export"
+  },
+  "noteDeletedSnackbar": "Note supprimée",
+  "@noteDeletedSnackbar": {
+    "description": "SnackBar après suppression d'une note"
+  },
+  "noteDuplicatedMessage": "Note dupliquée",
+  "@noteDuplicatedMessage": {
+    "description": "SnackBar après duplication d'une note"
+  },
+  "noteTitleHint": "Titre",
+  "@noteTitleHint": {
+    "description": "Placeholder champ titre dans l'éditeur de note"
+  },
+  "noteBodyHint": "Écrire une note…",
+  "@noteBodyHint": {
+    "description": "Placeholder corps d'une note"
+  },
+  "noteHeadingHint": "Titre de section",
+  "@noteHeadingHint": {
+    "description": "Placeholder bloc titre H1/H2"
+  },
+  "noteListItemHint": "Élément de liste",
+  "@noteListItemHint": {
+    "description": "Placeholder élément de liste"
+  },
+  "noteChecklistItemHint": "Élément de checklist",
+  "@noteChecklistItemHint": {
+    "description": "Placeholder élément de checklist"
+  },
+  "noteAddChecklistItem": "Ajouter un élément",
+  "@noteAddChecklistItem": {
+    "description": "Action ajouter un élément à une liste ou checklist"
+  },
+  "noteToolbarBold": "Gras",
+  "@noteToolbarBold": {
+    "description": "Bouton barre d'outils Gras"
+  },
+  "noteToolbarItalic": "Italique",
+  "@noteToolbarItalic": {
+    "description": "Bouton barre d'outils Italique"
+  },
+  "noteToolbarUnderline": "Souligné",
+  "@noteToolbarUnderline": {
+    "description": "Bouton barre d'outils Souligné"
+  },
+  "noteToolbarHeading1": "Titre 1",
+  "@noteToolbarHeading1": {
+    "description": "Bouton barre d'outils H1"
+  },
+  "noteToolbarHeading2": "Titre 2",
+  "@noteToolbarHeading2": {
+    "description": "Bouton barre d'outils H2"
+  },
+  "noteToolbarChecklist": "Checklist",
+  "@noteToolbarChecklist": {
+    "description": "Bouton barre d'outils Checklist"
+  },
+  "noteToolbarBulletList": "Liste à puces",
+  "@noteToolbarBulletList": {
+    "description": "Bouton barre d'outils Liste à puces"
+  },
+  "noteToolbarNumberedList": "Liste numérotée",
+  "@noteToolbarNumberedList": {
+    "description": "Bouton barre d'outils Liste numérotée"
+  },
+  "noteToolbarAddImage": "Ajouter une image",
+  "@noteToolbarAddImage": {
+    "description": "Bouton barre d'outils Ajouter une image"
+  },
+  "noteReminderAction": "Rappel de note",
+  "@noteReminderAction": {
+    "description": "Infobulle bouton rappel dans l'éditeur"
+  },
+  "noteLinkedCalendarBadge": "Liée au calendrier",
+  "@noteLinkedCalendarBadge": {
+    "description": "Badge note liée au calendrier"
+  },
+  "noteNotFound": "Note introuvable",
+  "@noteNotFound": {
+    "description": "Message si la note demandée n'existe pas"
+  },
+  "noteClearFilters": "Réinitialiser les filtres",
+  "@noteClearFilters": {
+    "description": "Bouton effacer les filtres actifs"
   }
 }

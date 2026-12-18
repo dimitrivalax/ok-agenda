@@ -809,4 +809,181 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskEditSubtaskTitle => 'Edit subtask';
+
+  @override
+  String get notesSmartAll => 'All notes';
+
+  @override
+  String get notesSmartPinned => 'Pinned';
+
+  @override
+  String get notesSmartWithReminder => 'With reminder';
+
+  @override
+  String get notesSmartLinkedCalendar => 'Linked to calendar';
+
+  @override
+  String get notesSectionOthers => 'Other notes';
+
+  @override
+  String get notesDrawerTitle => 'Notes';
+
+  @override
+  String get notesDrawerOpenSemantic => 'Open folders and tags';
+
+  @override
+  String get notesLayoutToList => 'List view';
+
+  @override
+  String get notesLayoutToGrid => 'Grid view';
+
+  @override
+  String get notesFoldersSection => 'Folders';
+
+  @override
+  String get notesTagsSection => 'Tags';
+
+  @override
+  String get notesNewFolder => 'New folder';
+
+  @override
+  String get notesEditFolder => 'Edit folder';
+
+  @override
+  String get notesFolderNameHint => 'Folder name';
+
+  @override
+  String get notesNoFolder => 'No folder';
+
+  @override
+  String get notesNewTag => 'New tag';
+
+  @override
+  String get notesEditTag => 'Edit tag';
+
+  @override
+  String get notesTagNameHint => 'Tag name';
+
+  @override
+  String get notesManageTags => 'Manage tags';
+
+  @override
+  String get notesSortByUpdated => 'Last modified';
+
+  @override
+  String get notesSortByCreated => 'Creation date';
+
+  @override
+  String get notesSortByReminder => 'Reminder date';
+
+  @override
+  String get notesSortByTitle => 'Title';
+
+  @override
+  String get notesEmptyTitle => 'No notes';
+
+  @override
+  String get notesEmptySubtitle => 'Tap + to write a note or checklist.';
+
+  @override
+  String get notesUntitled => 'Untitled note';
+
+  @override
+  String get notePinAction => 'Pin';
+
+  @override
+  String get noteUnpinAction => 'Unpin';
+
+  @override
+  String get noteChangeFolder => 'Change folder';
+
+  @override
+  String get noteColorAction => 'Note color';
+
+  @override
+  String get noteColorDefault => 'Default';
+
+  @override
+  String get noteConvertToTask => 'Convert to task (To-Do)';
+
+  @override
+  String get noteConvertedToTaskMessage => 'Note converted to task';
+
+  @override
+  String get noteExportAction => 'Share / Export';
+
+  @override
+  String get noteExportTitle => 'Export note';
+
+  @override
+  String get noteExportMarkdown => 'Copy as Markdown';
+
+  @override
+  String get noteExportPlainText => 'Copy as plain text';
+
+  @override
+  String get noteCopiedMessage => 'Copied to clipboard';
+
+  @override
+  String get noteDeletedSnackbar => 'Note deleted';
+
+  @override
+  String get noteDuplicatedMessage => 'Note duplicated';
+
+  @override
+  String get noteTitleHint => 'Title';
+
+  @override
+  String get noteBodyHint => 'Write a note…';
+
+  @override
+  String get noteHeadingHint => 'Section heading';
+
+  @override
+  String get noteListItemHint => 'List item';
+
+  @override
+  String get noteChecklistItemHint => 'Checklist item';
+
+  @override
+  String get noteAddChecklistItem => 'Add item';
+
+  @override
+  String get noteToolbarBold => 'Bold';
+
+  @override
+  String get noteToolbarItalic => 'Italic';
+
+  @override
+  String get noteToolbarUnderline => 'Underline';
+
+  @override
+  String get noteToolbarHeading1 => 'Heading 1';
+
+  @override
+  String get noteToolbarHeading2 => 'Heading 2';
+
+  @override
+  String get noteToolbarChecklist => 'Checklist';
+
+  @override
+  String get noteToolbarBulletList => 'Bullet list';
+
+  @override
+  String get noteToolbarNumberedList => 'Numbered list';
+
+  @override
+  String get noteToolbarAddImage => 'Add image';
+
+  @override
+  String get noteReminderAction => 'Note reminder';
+
+  @override
+  String get noteLinkedCalendarBadge => 'Linked to calendar';
+
+  @override
+  String get noteNotFound => 'Note not found';
+
+  @override
+  String get noteClearFilters => 'Clear filters';
 }

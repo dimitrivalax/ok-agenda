@@ -1519,6 +1519,360 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Modifier la sous-tâche'**
   String get taskEditSubtaskTitle;
+
+  /// Vue intelligente Toutes les notes
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les notes'**
+  String get notesSmartAll;
+
+  /// Vue intelligente et section Épinglées
+  ///
+  /// In fr, this message translates to:
+  /// **'Épinglées'**
+  String get notesSmartPinned;
+
+  /// Vue intelligente et filtre rapide Avec rappel
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec rappel'**
+  String get notesSmartWithReminder;
+
+  /// Vue intelligente notes liées au calendrier
+  ///
+  /// In fr, this message translates to:
+  /// **'Liées au calendrier'**
+  String get notesSmartLinkedCalendar;
+
+  /// En-tête section Autres notes sous Épinglées
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres notes'**
+  String get notesSectionOthers;
+
+  /// Titre du tiroir latéral des dossiers de notes
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes'**
+  String get notesDrawerTitle;
+
+  /// Infobulle du bouton tiroir de notes
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les dossiers et étiquettes'**
+  String get notesDrawerOpenSemantic;
+
+  /// Infobulle basculer vers affichage liste
+  ///
+  /// In fr, this message translates to:
+  /// **'Affichage en liste'**
+  String get notesLayoutToList;
+
+  /// Infobulle basculer vers affichage grille
+  ///
+  /// In fr, this message translates to:
+  /// **'Affichage en grille'**
+  String get notesLayoutToGrid;
+
+  /// En-tête section dossiers dans le tiroir
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossiers'**
+  String get notesFoldersSection;
+
+  /// En-tête section étiquettes dans le tiroir
+  ///
+  /// In fr, this message translates to:
+  /// **'Étiquettes'**
+  String get notesTagsSection;
+
+  /// Bouton et dialogue création de dossier
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau dossier'**
+  String get notesNewFolder;
+
+  /// Dialogue modification de dossier
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le dossier'**
+  String get notesEditFolder;
+
+  /// Placeholder nom du dossier
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du dossier'**
+  String get notesFolderNameHint;
+
+  /// Option note sans dossier
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun dossier'**
+  String get notesNoFolder;
+
+  /// Bouton et dialogue création d'étiquette
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle étiquette'**
+  String get notesNewTag;
+
+  /// Dialogue modification d'étiquette
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'étiquette'**
+  String get notesEditTag;
+
+  /// Placeholder nom d'étiquette
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de l\'étiquette'**
+  String get notesTagNameHint;
+
+  /// Option menu gérer les étiquettes
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérer les étiquettes'**
+  String get notesManageTags;
+
+  /// Tri par date de modification
+  ///
+  /// In fr, this message translates to:
+  /// **'Date de modification'**
+  String get notesSortByUpdated;
+
+  /// Tri par date de création
+  ///
+  /// In fr, this message translates to:
+  /// **'Date de création'**
+  String get notesSortByCreated;
+
+  /// Tri par date de rappel
+  ///
+  /// In fr, this message translates to:
+  /// **'Date de rappel'**
+  String get notesSortByReminder;
+
+  /// Tri alphabétique par titre
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get notesSortByTitle;
+
+  /// Titre état vide de l'écran Notes
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune note'**
+  String get notesEmptyTitle;
+
+  /// Sous-titre état vide de l'écran Notes
+  ///
+  /// In fr, this message translates to:
+  /// **'Appuyez sur + pour rédiger une note ou une checklist.'**
+  String get notesEmptySubtitle;
+
+  /// Titre de repli d'une note sans titre
+  ///
+  /// In fr, this message translates to:
+  /// **'Note sans titre'**
+  String get notesUntitled;
+
+  /// Action épingler la note
+  ///
+  /// In fr, this message translates to:
+  /// **'Épingler'**
+  String get notePinAction;
+
+  /// Action désépingler la note
+  ///
+  /// In fr, this message translates to:
+  /// **'Désépingler'**
+  String get noteUnpinAction;
+
+  /// Action déplacer vers un dossier
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer de dossier'**
+  String get noteChangeFolder;
+
+  /// Action changer la couleur d'accent de la note
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur de la note'**
+  String get noteColorAction;
+
+  /// Option couleur par défaut sans teinte
+  ///
+  /// In fr, this message translates to:
+  /// **'Par défaut'**
+  String get noteColorDefault;
+
+  /// Action convertir une note/checklist en tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Convertir en tâche (À faire)'**
+  String get noteConvertToTask;
+
+  /// SnackBar confirmation conversion en tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Note convertie en tâche'**
+  String get noteConvertedToTaskMessage;
+
+  /// Action exporter en Markdown ou texte
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager / Exporter'**
+  String get noteExportAction;
+
+  /// Titre feuille d'export de la note
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter la note'**
+  String get noteExportTitle;
+
+  /// Bouton copier au format Markdown
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier en Markdown'**
+  String get noteExportMarkdown;
+
+  /// Bouton copier au format texte brut
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier en texte brut'**
+  String get noteExportPlainText;
+
+  /// SnackBar confirmation copie export
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu copié dans le presse-papiers'**
+  String get noteCopiedMessage;
+
+  /// SnackBar après suppression d'une note
+  ///
+  /// In fr, this message translates to:
+  /// **'Note supprimée'**
+  String get noteDeletedSnackbar;
+
+  /// SnackBar après duplication d'une note
+  ///
+  /// In fr, this message translates to:
+  /// **'Note dupliquée'**
+  String get noteDuplicatedMessage;
+
+  /// Placeholder champ titre dans l'éditeur de note
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get noteTitleHint;
+
+  /// Placeholder corps d'une note
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire une note…'**
+  String get noteBodyHint;
+
+  /// Placeholder bloc titre H1/H2
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre de section'**
+  String get noteHeadingHint;
+
+  /// Placeholder élément de liste
+  ///
+  /// In fr, this message translates to:
+  /// **'Élément de liste'**
+  String get noteListItemHint;
+
+  /// Placeholder élément de checklist
+  ///
+  /// In fr, this message translates to:
+  /// **'Élément de checklist'**
+  String get noteChecklistItemHint;
+
+  /// Action ajouter un élément à une liste ou checklist
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un élément'**
+  String get noteAddChecklistItem;
+
+  /// Bouton barre d'outils Gras
+  ///
+  /// In fr, this message translates to:
+  /// **'Gras'**
+  String get noteToolbarBold;
+
+  /// Bouton barre d'outils Italique
+  ///
+  /// In fr, this message translates to:
+  /// **'Italique'**
+  String get noteToolbarItalic;
+
+  /// Bouton barre d'outils Souligné
+  ///
+  /// In fr, this message translates to:
+  /// **'Souligné'**
+  String get noteToolbarUnderline;
+
+  /// Bouton barre d'outils H1
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre 1'**
+  String get noteToolbarHeading1;
+
+  /// Bouton barre d'outils H2
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre 2'**
+  String get noteToolbarHeading2;
+
+  /// Bouton barre d'outils Checklist
+  ///
+  /// In fr, this message translates to:
+  /// **'Checklist'**
+  String get noteToolbarChecklist;
+
+  /// Bouton barre d'outils Liste à puces
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste à puces'**
+  String get noteToolbarBulletList;
+
+  /// Bouton barre d'outils Liste numérotée
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste numérotée'**
+  String get noteToolbarNumberedList;
+
+  /// Bouton barre d'outils Ajouter une image
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une image'**
+  String get noteToolbarAddImage;
+
+  /// Infobulle bouton rappel dans l'éditeur
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel de note'**
+  String get noteReminderAction;
+
+  /// Badge note liée au calendrier
+  ///
+  /// In fr, this message translates to:
+  /// **'Liée au calendrier'**
+  String get noteLinkedCalendarBadge;
+
+  /// Message si la note demandée n'existe pas
+  ///
+  /// In fr, this message translates to:
+  /// **'Note introuvable'**
+  String get noteNotFound;
+
+  /// Bouton effacer les filtres actifs
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser les filtres'**
+  String get noteClearFilters;
 }
 
 class _AppLocalizationsDelegate
