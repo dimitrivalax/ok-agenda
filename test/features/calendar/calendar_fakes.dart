@@ -1,10 +1,15 @@
 // SPDX-License-Identifier: EUPL-1.2
 
+import 'dart:io';
+
 import 'package:ok_agenda/core/notifications/notification_models.dart';
 import 'package:ok_agenda/core/notifications/notification_platform_adapter.dart';
+import 'package:ok_agenda/core/storage/image_picker_gateway.dart';
+import 'package:ok_agenda/core/storage/local_media_storage.dart';
 import 'package:ok_agenda/features/calendar/domain/calendar_enums.dart';
 import 'package:ok_agenda/features/calendar/domain/contacts_gateway.dart';
 import 'package:ok_agenda/features/calendar/domain/native_calendar_gateway.dart';
+import 'package:path/path.dart' as p;
 
 /// Deterministic in-memory [NativeCalendarGateway] for unit, widget, and E2E tests.
 final class FakeNativeCalendarGateway implements NativeCalendarGateway {
@@ -220,4 +225,63 @@ final class FakeNotificationPlatformAdapter
   Future<List<int>> getPendingNotificationIds() async {
     return scheduled.keys.toList();
   }
+}
+
+/// Deterministic [ImagePickerGateway] returning configured file paths in tests.
+final class FakeImagePickerGateway implements ImagePickerGateway {
+  FakeImagePickerGateway({this.nextImagePath});
+
+  String? nextImagePath;
+  final List<MediaPickSource> requestedSources = <MediaPickSource>[];
+
+  @override
+  Future<String?> pickImage(MediaPickSource source) async {
+    requestedSources.add(source);
+    return nextImagePath;
+  }
+}
+
+/// FakeAsync-safe [LocalMediaStorage] backed by synchronous `dart:io` calls
+/// so `testWidgets` never blocks on real I/O event-loop futures.
+final class FakeLocalMediaStorage implements LocalMediaStorage {
+  FakeLocalMediaStorage(this.rootDir);
+
+  final Directory rootDir;
+  int _counter = 0;
+
+  @override
+  Future<String> copyImageToStorage(
+    String sourcePath, {
+    String subdirectory = 'events',
+  }) async {
+    final targetDir = Directory(p.join(rootDir.path, 'media', subdirectory));
+    if (!targetDir.existsSync()) {
+      targetDir.createSync(recursive: true);
+    }
+    final ext = p.extension(sourcePath).isEmpty
+        ? '.png'
+        : p.extension(sourcePath);
+    final dest = p.join(targetDir.path, 'img_${++_counter}$ext');
+    File(sourcePath).copySync(dest);
+    return dest;
+  }
+
+  @override
+  Future<bool> deleteImage(String storedPath) async {
+    final file = File(storedPath);
+    if (!file.existsSync()) {
+      return false;
+    }
+    file.deleteSync();
+    return true;
+  }
+
+  @override
+  Future<bool> exists(String storedPath) async => File(storedPath).existsSync();
+
+  @override
+  Future<int> cleanupOrphanedImages(
+    Set<String> referencedPaths, {
+    String? subdirectory,
+  }) async => 0;
 }

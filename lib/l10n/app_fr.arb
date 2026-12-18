@@ -298,5 +298,419 @@
         "type": "int"
       }
     }
+  },
+  "eventFormTitleEdit": "Modifier l'événement",
+  "@eventFormTitleEdit": {
+    "description": "Titre du formulaire de modification d'événement"
+  },
+  "eventFormTitleTask": "Nouvelle tâche",
+  "@eventFormTitleTask": {
+    "description": "Titre du formulaire lorsque le raccourci À faire est actif"
+  },
+  "actionSave": "Enregistrer",
+  "@actionSave": {
+    "description": "Action enregistrer / valider"
+  },
+  "actionClose": "Fermer",
+  "@actionClose": {
+    "description": "Action fermer"
+  },
+  "actionEdit": "Modifier",
+  "@actionEdit": {
+    "description": "Action modifier"
+  },
+  "actionDuplicate": "Dupliquer",
+  "@actionDuplicate": {
+    "description": "Action dupliquer"
+  },
+  "actionDelete": "Supprimer",
+  "@actionDelete": {
+    "description": "Action supprimer"
+  },
+  "actionIgnore": "Ignorer",
+  "@actionIgnore": {
+    "description": "Action ignorer un événement"
+  },
+  "actionUnignore": "Ne plus ignorer",
+  "@actionUnignore": {
+    "description": "Action réactiver un événement ignoré"
+  },
+  "actionDone": "Terminer",
+  "@actionDone": {
+    "description": "Action terminer"
+  },
+  "actionCopy": "Copier",
+  "@actionCopy": {
+    "description": "Action copier dans le presse-papiers"
+  },
+  "eventTypeDefault": "Par défaut",
+  "@eventTypeDefault": {
+    "description": "Type d'événement Honor par défaut"
+  },
+  "eventTypeBirthday": "Anniversaires",
+  "@eventTypeBirthday": {
+    "description": "Type d'événement Honor Anniversaires"
+  },
+  "eventTypeImportant": "Jours importants",
+  "@eventTypeImportant": {
+    "description": "Type d'événement Honor Jours importants"
+  },
+  "eventTypeTask": "À faire",
+  "@eventTypeTask": {
+    "description": "Raccourci type À faire dans le formulaire événement"
+  },
+  "eventTitleHint": "Intitulé",
+  "@eventTitleHint": {
+    "description": "Placeholder du champ intitulé d'événement"
+  },
+  "eventTitleRequired": "Veuillez saisir un intitulé",
+  "@eventTitleRequired": {
+    "description": "Message de validation lorsque le titre est vide"
+  },
+  "eventSelectEmoji": "Choisir un emoji",
+  "@eventSelectEmoji": {
+    "description": "Label d'accessibilité et titre du sélecteur d'emoji"
+  },
+  "eventClearEmoji": "Aucun emoji",
+  "@eventClearEmoji": {
+    "description": "Option pour retirer l'emoji sélectionné"
+  },
+  "eventStartLabel": "Début",
+  "@eventStartLabel": {
+    "description": "Libellé date/heure de début"
+  },
+  "eventEndLabel": "Fin",
+  "@eventEndLabel": {
+    "description": "Libellé date/heure de fin"
+  },
+  "eventDueDateLabel": "Échéance",
+  "@eventDueDateLabel": {
+    "description": "Libellé date d'échéance en mode raccourci tâche"
+  },
+  "eventRecurrenceLabel": "Fréquence",
+  "@eventRecurrenceLabel": {
+    "description": "Libellé champ fréquence / récurrence"
+  },
+  "recurrenceNever": "Jamais",
+  "@recurrenceNever": {
+    "description": "Aucune récurrence"
+  },
+  "recurrenceCustom": "Personnalisée…",
+  "@recurrenceCustom": {
+    "description": "Option récurrence personnalisée"
+  },
+  "recurrenceCustomTitle": "Fréquence personnalisée",
+  "@recurrenceCustomTitle": {
+    "description": "Titre du sélecteur de récurrence personnalisée"
+  },
+  "recurrenceEvery": "Tous les",
+  "@recurrenceEvery": {
+    "description": "Préfixe d'intervalle de récurrence"
+  },
+  "recurrenceUnitDay": "{count, plural, =1{jour} other{jours}}",
+  "@recurrenceUnitDay": {
+    "description": "Unité jour pour récurrence personnalisée",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceUnitWeek": "{count, plural, =1{semaine} other{semaines}}",
+  "@recurrenceUnitWeek": {
+    "description": "Unité semaine pour récurrence personnalisée",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceUnitMonth": "{count, plural, =1{mois} other{mois}}",
+  "@recurrenceUnitMonth": {
+    "description": "Unité mois pour récurrence personnalisée",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceUnitYear": "{count, plural, =1{an} other{ans}}",
+  "@recurrenceUnitYear": {
+    "description": "Unité an pour récurrence personnalisée",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceOnWeekdays": "Les jours",
+  "@recurrenceOnWeekdays": {
+    "description": "Section sélection des jours de la semaine en récurrence hebdomadaire"
+  },
+  "recurrenceEndsLabel": "Fin de la récurrence",
+  "@recurrenceEndsLabel": {
+    "description": "Section fin de la récurrence"
+  },
+  "recurrenceEndsNever": "Jamais",
+  "@recurrenceEndsNever": {
+    "description": "Récurrence sans fin"
+  },
+  "recurrenceEndsOnDate": "À une date",
+  "@recurrenceEndsOnDate": {
+    "description": "Récurrence terminée à une date donnée"
+  },
+  "recurrenceEndsAfterCount": "Après un nombre d'occurrences",
+  "@recurrenceEndsAfterCount": {
+    "description": "Récurrence terminée après N occurrences"
+  },
+  "recurrenceOccurrencesCount": "{count, plural, =1{1 occurrence} other{{count} occurrences}}",
+  "@recurrenceOccurrencesCount": {
+    "description": "Nombre d'occurrences d'une récurrence",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceUntilDate": "jusqu'au {date}",
+  "@recurrenceUntilDate": {
+    "description": "Suffixe date de fin de récurrence",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "eventTimezoneLabel": "Fuseau horaire",
+  "@eventTimezoneLabel": {
+    "description": "Libellé fuseau horaire"
+  },
+  "eventTimezoneSearchHint": "Rechercher un fuseau horaire…",
+  "@eventTimezoneSearchHint": {
+    "description": "Placeholder de recherche de fuseau horaire IANA"
+  },
+  "eventRemindersLabel": "Rappels",
+  "@eventRemindersLabel": {
+    "description": "Libellé section rappels"
+  },
+  "eventAddReminder": "Ajouter un rappel",
+  "@eventAddReminder": {
+    "description": "Bouton d'ajout d'un rappel"
+  },
+  "eventRemoveReminder": "Supprimer le rappel",
+  "@eventRemoveReminder": {
+    "description": "Label sémantique de suppression d'un rappel"
+  },
+  "eventNoReminders": "Aucun rappel",
+  "@eventNoReminders": {
+    "description": "Texte affiché quand aucun rappel n'est défini"
+  },
+  "reminderAtTime": "À l'heure de l'événement",
+  "@reminderAtTime": {
+    "description": "Rappel à 0 minute avant"
+  },
+  "reminderMinutesBefore": "{count, plural, =1{1 minute avant} other{{count} minutes avant}}",
+  "@reminderMinutesBefore": {
+    "description": "Rappel N minutes avant",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderHoursBefore": "{count, plural, =1{1 heure avant} other{{count} heures avant}}",
+  "@reminderHoursBefore": {
+    "description": "Rappel N heures avant",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderDaysBefore": "{count, plural, =1{1 jour avant} other{{count} jours avant}}",
+  "@reminderDaysBefore": {
+    "description": "Rappel N jours avant",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderCustom": "Personnalisé…",
+  "@reminderCustom": {
+    "description": "Option rappel personnalisé"
+  },
+  "reminderCustomTitle": "Rappel personnalisé",
+  "@reminderCustomTitle": {
+    "description": "Titre dialogue rappel personnalisé"
+  },
+  "reminderUnitMinutes": "Minutes",
+  "@reminderUnitMinutes": {
+    "description": "Unité minutes pour rappel personnalisé"
+  },
+  "reminderUnitHours": "Heures",
+  "@reminderUnitHours": {
+    "description": "Unité heures pour rappel personnalisé"
+  },
+  "reminderUnitDays": "Jours",
+  "@reminderUnitDays": {
+    "description": "Unité jours pour rappel personnalisé"
+  },
+  "eventLocationHint": "Lieu",
+  "@eventLocationHint": {
+    "description": "Placeholder du champ Lieu"
+  },
+  "eventLocationCopied": "Lieu copié dans le presse-papiers",
+  "@eventLocationCopied": {
+    "description": "Confirmation de copie du lieu"
+  },
+  "eventCalendarLabel": "Compte / Agenda",
+  "@eventCalendarLabel": {
+    "description": "Libellé du sélecteur de compte/agenda"
+  },
+  "eventCalendarReadOnly": "Lecture seule",
+  "@eventCalendarReadOnly": {
+    "description": "Indication d'un agenda en lecture seule"
+  },
+  "eventPriorityLabel": "Priorité",
+  "@eventPriorityLabel": {
+    "description": "Libellé champ priorité"
+  },
+  "priorityLow": "Basse",
+  "@priorityLow": {
+    "description": "Priorité basse"
+  },
+  "priorityMedium": "Moyenne",
+  "@priorityMedium": {
+    "description": "Priorité moyenne"
+  },
+  "priorityHigh": "Haute",
+  "@priorityHigh": {
+    "description": "Priorité haute"
+  },
+  "eventAttendeesLabel": "Participants",
+  "@eventAttendeesLabel": {
+    "description": "Libellé section participants"
+  },
+  "eventAddAttendee": "Ajouter un participant",
+  "@eventAddAttendee": {
+    "description": "Bouton d'ajout d'un participant"
+  },
+  "eventAttendeeEmailHint": "Adresse e-mail ou recherche contact…",
+  "@eventAttendeeEmailHint": {
+    "description": "Placeholder champ recherche participant ou email libre"
+  },
+  "eventAttendeeInvalidEmail": "Adresse e-mail invalide",
+  "@eventAttendeeInvalidEmail": {
+    "description": "Message d'erreur format email invalide"
+  },
+  "eventAttendeeAddEmail": "Ajouter « {email} »",
+  "@eventAttendeeAddEmail": {
+    "description": "Bouton d'ajout d'une adresse e-mail libre",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "eventContactsPermissionPrompt": "Autoriser l'accès aux contacts pour rechercher des participants",
+  "@eventContactsPermissionPrompt": {
+    "description": "Invitation à accorder la permission Contacts"
+  },
+  "eventContactsPermissionButton": "Autoriser les contacts",
+  "@eventContactsPermissionButton": {
+    "description": "Bouton pour demander la permission Contacts"
+  },
+  "eventDescriptionHint": "Décrire cet événement ou ce plan",
+  "@eventDescriptionHint": {
+    "description": "Placeholder champ description de l'événement"
+  },
+  "eventAddImage": "Ajouter une image",
+  "@eventAddImage": {
+    "description": "Bouton d'ajout d'image jointe"
+  },
+  "eventChangeImage": "Remplacer l'image",
+  "@eventChangeImage": {
+    "description": "Bouton pour remplacer l'image jointe"
+  },
+  "eventRemoveImage": "Supprimer l'image",
+  "@eventRemoveImage": {
+    "description": "Label sémantique de suppression de l'image jointe"
+  },
+  "mediaSourceGallery": "Galerie photos",
+  "@mediaSourceGallery": {
+    "description": "Option Galerie dans le sélecteur d'image"
+  },
+  "mediaSourceCamera": "Appareil photo",
+  "@mediaSourceCamera": {
+    "description": "Option Caméra dans le sélecteur d'image"
+  },
+  "eventImageLoadError": "Image introuvable",
+  "@eventImageLoadError": {
+    "description": "Message si l'image locale ne peut pas être chargée"
+  },
+  "eventSavedMessage": "Événement enregistré",
+  "@eventSavedMessage": {
+    "description": "Confirmation après enregistrement d'un événement"
+  },
+  "eventTaskSavedMessage": "Tâche créée",
+  "@eventTaskSavedMessage": {
+    "description": "Confirmation après création via raccourci À faire"
+  },
+  "eventDuplicatedMessage": "Événement dupliqué",
+  "@eventDuplicatedMessage": {
+    "description": "Confirmation après duplication d'un événement"
+  },
+  "eventDeletedMessage": "Événement supprimé",
+  "@eventDeletedMessage": {
+    "description": "Confirmation après suppression d'un événement"
+  },
+  "eventNotFound": "Événement introuvable",
+  "@eventNotFound": {
+    "description": "Message lorsque l'événement demandé n'existe pas ou a été supprimé"
+  },
+  "eventLinkedNotesTitle": "Notes liées",
+  "@eventLinkedNotesTitle": {
+    "description": "Titre section Notes liées sur la fiche détail"
+  },
+  "eventAddLinkedNote": "Ajouter une note liée",
+  "@eventAddLinkedNote": {
+    "description": "Bouton d'ajout d'une note liée sur la fiche détail"
+  },
+  "eventNoLinkedNotes": "Aucune note liée à cet événement",
+  "@eventNoLinkedNotes": {
+    "description": "État vide de la section Notes liées"
+  },
+  "eventDeleteConfirmTitle": "Supprimer l'événement ?",
+  "@eventDeleteConfirmTitle": {
+    "description": "Titre dialogue confirmation suppression événement unique"
+  },
+  "eventDeleteConfirmMessage": "Cette action est définitive.",
+  "@eventDeleteConfirmMessage": {
+    "description": "Message dialogue confirmation suppression événement unique"
+  },
+  "recurrenceDeleteDialogTitle": "Supprimer l'événement récurrent",
+  "@recurrenceDeleteDialogTitle": {
+    "description": "Titre dialogue suppression événement récurrent"
+  },
+  "recurrenceEditDialogTitle": "Modifier l'événement récurrent",
+  "@recurrenceEditDialogTitle": {
+    "description": "Titre dialogue modification événement récurrent"
+  },
+  "recurrenceScopeThisOnly": "Cette occurrence uniquement",
+  "@recurrenceScopeThisOnly": {
+    "description": "Portée récurrence : cette occurrence uniquement"
+  },
+  "recurrenceScopeThisAndFollowing": "Cet événement et les suivants",
+  "@recurrenceScopeThisAndFollowing": {
+    "description": "Portée récurrence : cet événement et les suivants"
+  },
+  "recurrenceScopeAll": "Tous les événements",
+  "@recurrenceScopeAll": {
+    "description": "Portée récurrence : toute la série"
+  },
+  "eventAttachmentZoomSemantic": "Agrandir l'image jointe",
+  "@eventAttachmentZoomSemantic": {
+    "description": "Label sémantique pour ouvrir l'image en plein écran"
   }
 }

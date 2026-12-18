@@ -13,8 +13,17 @@ import 'package:ok_agenda/l10n/l10n_extension.dart';
 /// Navigates to the detail route corresponding to a [CalendarItem].
 void openCalendarItemDetail(BuildContext context, CalendarItem item) {
   switch (item) {
-    case EventCalendarItem(:final event):
-      context.push('/calendar/event/${Uri.encodeComponent(event.id)}');
+    case EventCalendarItem(:final event, :final startAt):
+      final basePath = '/calendar/event/${Uri.encodeComponent(event.id)}';
+      final target = event.isRecurring
+          ? Uri(
+              path: basePath,
+              queryParameters: <String, String>{
+                'occurrence': startAt.toUtc().toIso8601String(),
+              },
+            ).toString()
+          : basePath;
+      context.push(target);
     case TaskCalendarItem(:final taskId):
       context.push('/tasks/${Uri.encodeComponent(taskId)}');
     case NoteReminderCalendarItem(:final noteId):

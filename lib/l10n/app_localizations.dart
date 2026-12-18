@@ -493,6 +493,552 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'+{count}'**
   String moreItemsCount(int count);
+
+  /// Titre du formulaire de modification d'événement
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'événement'**
+  String get eventFormTitleEdit;
+
+  /// Titre du formulaire lorsque le raccourci À faire est actif
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle tâche'**
+  String get eventFormTitleTask;
+
+  /// Action enregistrer / valider
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get actionSave;
+
+  /// Action fermer
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get actionClose;
+
+  /// Action modifier
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get actionEdit;
+
+  /// Action dupliquer
+  ///
+  /// In fr, this message translates to:
+  /// **'Dupliquer'**
+  String get actionDuplicate;
+
+  /// Action supprimer
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get actionDelete;
+
+  /// Action ignorer un événement
+  ///
+  /// In fr, this message translates to:
+  /// **'Ignorer'**
+  String get actionIgnore;
+
+  /// Action réactiver un événement ignoré
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne plus ignorer'**
+  String get actionUnignore;
+
+  /// Action terminer
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminer'**
+  String get actionDone;
+
+  /// Action copier dans le presse-papiers
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier'**
+  String get actionCopy;
+
+  /// Type d'événement Honor par défaut
+  ///
+  /// In fr, this message translates to:
+  /// **'Par défaut'**
+  String get eventTypeDefault;
+
+  /// Type d'événement Honor Anniversaires
+  ///
+  /// In fr, this message translates to:
+  /// **'Anniversaires'**
+  String get eventTypeBirthday;
+
+  /// Type d'événement Honor Jours importants
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours importants'**
+  String get eventTypeImportant;
+
+  /// Raccourci type À faire dans le formulaire événement
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire'**
+  String get eventTypeTask;
+
+  /// Placeholder du champ intitulé d'événement
+  ///
+  /// In fr, this message translates to:
+  /// **'Intitulé'**
+  String get eventTitleHint;
+
+  /// Message de validation lorsque le titre est vide
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez saisir un intitulé'**
+  String get eventTitleRequired;
+
+  /// Label d'accessibilité et titre du sélecteur d'emoji
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un emoji'**
+  String get eventSelectEmoji;
+
+  /// Option pour retirer l'emoji sélectionné
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun emoji'**
+  String get eventClearEmoji;
+
+  /// Libellé date/heure de début
+  ///
+  /// In fr, this message translates to:
+  /// **'Début'**
+  String get eventStartLabel;
+
+  /// Libellé date/heure de fin
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin'**
+  String get eventEndLabel;
+
+  /// Libellé date d'échéance en mode raccourci tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Échéance'**
+  String get eventDueDateLabel;
+
+  /// Libellé champ fréquence / récurrence
+  ///
+  /// In fr, this message translates to:
+  /// **'Fréquence'**
+  String get eventRecurrenceLabel;
+
+  /// Aucune récurrence
+  ///
+  /// In fr, this message translates to:
+  /// **'Jamais'**
+  String get recurrenceNever;
+
+  /// Option récurrence personnalisée
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnalisée…'**
+  String get recurrenceCustom;
+
+  /// Titre du sélecteur de récurrence personnalisée
+  ///
+  /// In fr, this message translates to:
+  /// **'Fréquence personnalisée'**
+  String get recurrenceCustomTitle;
+
+  /// Préfixe d'intervalle de récurrence
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les'**
+  String get recurrenceEvery;
+
+  /// Unité jour pour récurrence personnalisée
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{jour} other{jours}}'**
+  String recurrenceUnitDay(int count);
+
+  /// Unité semaine pour récurrence personnalisée
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{semaine} other{semaines}}'**
+  String recurrenceUnitWeek(int count);
+
+  /// Unité mois pour récurrence personnalisée
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{mois} other{mois}}'**
+  String recurrenceUnitMonth(int count);
+
+  /// Unité an pour récurrence personnalisée
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{an} other{ans}}'**
+  String recurrenceUnitYear(int count);
+
+  /// Section sélection des jours de la semaine en récurrence hebdomadaire
+  ///
+  /// In fr, this message translates to:
+  /// **'Les jours'**
+  String get recurrenceOnWeekdays;
+
+  /// Section fin de la récurrence
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin de la récurrence'**
+  String get recurrenceEndsLabel;
+
+  /// Récurrence sans fin
+  ///
+  /// In fr, this message translates to:
+  /// **'Jamais'**
+  String get recurrenceEndsNever;
+
+  /// Récurrence terminée à une date donnée
+  ///
+  /// In fr, this message translates to:
+  /// **'À une date'**
+  String get recurrenceEndsOnDate;
+
+  /// Récurrence terminée après N occurrences
+  ///
+  /// In fr, this message translates to:
+  /// **'Après un nombre d\'occurrences'**
+  String get recurrenceEndsAfterCount;
+
+  /// Nombre d'occurrences d'une récurrence
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 occurrence} other{{count} occurrences}}'**
+  String recurrenceOccurrencesCount(int count);
+
+  /// Suffixe date de fin de récurrence
+  ///
+  /// In fr, this message translates to:
+  /// **'jusqu\'au {date}'**
+  String recurrenceUntilDate(String date);
+
+  /// Libellé fuseau horaire
+  ///
+  /// In fr, this message translates to:
+  /// **'Fuseau horaire'**
+  String get eventTimezoneLabel;
+
+  /// Placeholder de recherche de fuseau horaire IANA
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un fuseau horaire…'**
+  String get eventTimezoneSearchHint;
+
+  /// Libellé section rappels
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels'**
+  String get eventRemindersLabel;
+
+  /// Bouton d'ajout d'un rappel
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un rappel'**
+  String get eventAddReminder;
+
+  /// Label sémantique de suppression d'un rappel
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le rappel'**
+  String get eventRemoveReminder;
+
+  /// Texte affiché quand aucun rappel n'est défini
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun rappel'**
+  String get eventNoReminders;
+
+  /// Rappel à 0 minute avant
+  ///
+  /// In fr, this message translates to:
+  /// **'À l\'heure de l\'événement'**
+  String get reminderAtTime;
+
+  /// Rappel N minutes avant
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 minute avant} other{{count} minutes avant}}'**
+  String reminderMinutesBefore(int count);
+
+  /// Rappel N heures avant
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 heure avant} other{{count} heures avant}}'**
+  String reminderHoursBefore(int count);
+
+  /// Rappel N jours avant
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 jour avant} other{{count} jours avant}}'**
+  String reminderDaysBefore(int count);
+
+  /// Option rappel personnalisé
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnalisé…'**
+  String get reminderCustom;
+
+  /// Titre dialogue rappel personnalisé
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel personnalisé'**
+  String get reminderCustomTitle;
+
+  /// Unité minutes pour rappel personnalisé
+  ///
+  /// In fr, this message translates to:
+  /// **'Minutes'**
+  String get reminderUnitMinutes;
+
+  /// Unité heures pour rappel personnalisé
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures'**
+  String get reminderUnitHours;
+
+  /// Unité jours pour rappel personnalisé
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours'**
+  String get reminderUnitDays;
+
+  /// Placeholder du champ Lieu
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieu'**
+  String get eventLocationHint;
+
+  /// Confirmation de copie du lieu
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieu copié dans le presse-papiers'**
+  String get eventLocationCopied;
+
+  /// Libellé du sélecteur de compte/agenda
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte / Agenda'**
+  String get eventCalendarLabel;
+
+  /// Indication d'un agenda en lecture seule
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture seule'**
+  String get eventCalendarReadOnly;
+
+  /// Libellé champ priorité
+  ///
+  /// In fr, this message translates to:
+  /// **'Priorité'**
+  String get eventPriorityLabel;
+
+  /// Priorité basse
+  ///
+  /// In fr, this message translates to:
+  /// **'Basse'**
+  String get priorityLow;
+
+  /// Priorité moyenne
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyenne'**
+  String get priorityMedium;
+
+  /// Priorité haute
+  ///
+  /// In fr, this message translates to:
+  /// **'Haute'**
+  String get priorityHigh;
+
+  /// Libellé section participants
+  ///
+  /// In fr, this message translates to:
+  /// **'Participants'**
+  String get eventAttendeesLabel;
+
+  /// Bouton d'ajout d'un participant
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un participant'**
+  String get eventAddAttendee;
+
+  /// Placeholder champ recherche participant ou email libre
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail ou recherche contact…'**
+  String get eventAttendeeEmailHint;
+
+  /// Message d'erreur format email invalide
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail invalide'**
+  String get eventAttendeeInvalidEmail;
+
+  /// Bouton d'ajout d'une adresse e-mail libre
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter « {email} »'**
+  String eventAttendeeAddEmail(String email);
+
+  /// Invitation à accorder la permission Contacts
+  ///
+  /// In fr, this message translates to:
+  /// **'Autoriser l\'accès aux contacts pour rechercher des participants'**
+  String get eventContactsPermissionPrompt;
+
+  /// Bouton pour demander la permission Contacts
+  ///
+  /// In fr, this message translates to:
+  /// **'Autoriser les contacts'**
+  String get eventContactsPermissionButton;
+
+  /// Placeholder champ description de l'événement
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrire cet événement ou ce plan'**
+  String get eventDescriptionHint;
+
+  /// Bouton d'ajout d'image jointe
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une image'**
+  String get eventAddImage;
+
+  /// Bouton pour remplacer l'image jointe
+  ///
+  /// In fr, this message translates to:
+  /// **'Remplacer l\'image'**
+  String get eventChangeImage;
+
+  /// Label sémantique de suppression de l'image jointe
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l\'image'**
+  String get eventRemoveImage;
+
+  /// Option Galerie dans le sélecteur d'image
+  ///
+  /// In fr, this message translates to:
+  /// **'Galerie photos'**
+  String get mediaSourceGallery;
+
+  /// Option Caméra dans le sélecteur d'image
+  ///
+  /// In fr, this message translates to:
+  /// **'Appareil photo'**
+  String get mediaSourceCamera;
+
+  /// Message si l'image locale ne peut pas être chargée
+  ///
+  /// In fr, this message translates to:
+  /// **'Image introuvable'**
+  String get eventImageLoadError;
+
+  /// Confirmation après enregistrement d'un événement
+  ///
+  /// In fr, this message translates to:
+  /// **'Événement enregistré'**
+  String get eventSavedMessage;
+
+  /// Confirmation après création via raccourci À faire
+  ///
+  /// In fr, this message translates to:
+  /// **'Tâche créée'**
+  String get eventTaskSavedMessage;
+
+  /// Confirmation après duplication d'un événement
+  ///
+  /// In fr, this message translates to:
+  /// **'Événement dupliqué'**
+  String get eventDuplicatedMessage;
+
+  /// Confirmation après suppression d'un événement
+  ///
+  /// In fr, this message translates to:
+  /// **'Événement supprimé'**
+  String get eventDeletedMessage;
+
+  /// Message lorsque l'événement demandé n'existe pas ou a été supprimé
+  ///
+  /// In fr, this message translates to:
+  /// **'Événement introuvable'**
+  String get eventNotFound;
+
+  /// Titre section Notes liées sur la fiche détail
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes liées'**
+  String get eventLinkedNotesTitle;
+
+  /// Bouton d'ajout d'une note liée sur la fiche détail
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une note liée'**
+  String get eventAddLinkedNote;
+
+  /// État vide de la section Notes liées
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune note liée à cet événement'**
+  String get eventNoLinkedNotes;
+
+  /// Titre dialogue confirmation suppression événement unique
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l\'événement ?'**
+  String get eventDeleteConfirmTitle;
+
+  /// Message dialogue confirmation suppression événement unique
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette action est définitive.'**
+  String get eventDeleteConfirmMessage;
+
+  /// Titre dialogue suppression événement récurrent
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l\'événement récurrent'**
+  String get recurrenceDeleteDialogTitle;
+
+  /// Titre dialogue modification événement récurrent
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'événement récurrent'**
+  String get recurrenceEditDialogTitle;
+
+  /// Portée récurrence : cette occurrence uniquement
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette occurrence uniquement'**
+  String get recurrenceScopeThisOnly;
+
+  /// Portée récurrence : cet événement et les suivants
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet événement et les suivants'**
+  String get recurrenceScopeThisAndFollowing;
+
+  /// Portée récurrence : toute la série
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les événements'**
+  String get recurrenceScopeAll;
+
+  /// Label sémantique pour ouvrir l'image en plein écran
+  ///
+  /// In fr, this message translates to:
+  /// **'Agrandir l\'image jointe'**
+  String get eventAttachmentZoomSemantic;
 }
 
 class _AppLocalizationsDelegate

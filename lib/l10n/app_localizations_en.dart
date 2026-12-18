@@ -221,4 +221,346 @@ class AppLocalizationsEn extends AppLocalizations {
   String moreItemsCount(int count) {
     return '+$count';
   }
+
+  @override
+  String get eventFormTitleEdit => 'Edit event';
+
+  @override
+  String get eventFormTitleTask => 'New task';
+
+  @override
+  String get actionSave => 'Save';
+
+  @override
+  String get actionClose => 'Close';
+
+  @override
+  String get actionEdit => 'Edit';
+
+  @override
+  String get actionDuplicate => 'Duplicate';
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String get actionIgnore => 'Ignore';
+
+  @override
+  String get actionUnignore => 'Unignore';
+
+  @override
+  String get actionDone => 'Done';
+
+  @override
+  String get actionCopy => 'Copy';
+
+  @override
+  String get eventTypeDefault => 'Default';
+
+  @override
+  String get eventTypeBirthday => 'Birthdays';
+
+  @override
+  String get eventTypeImportant => 'Important days';
+
+  @override
+  String get eventTypeTask => 'To-Do';
+
+  @override
+  String get eventTitleHint => 'Title';
+
+  @override
+  String get eventTitleRequired => 'Please enter a title';
+
+  @override
+  String get eventSelectEmoji => 'Choose an emoji';
+
+  @override
+  String get eventClearEmoji => 'No emoji';
+
+  @override
+  String get eventStartLabel => 'Start';
+
+  @override
+  String get eventEndLabel => 'End';
+
+  @override
+  String get eventDueDateLabel => 'Due date';
+
+  @override
+  String get eventRecurrenceLabel => 'Repeat';
+
+  @override
+  String get recurrenceNever => 'Never';
+
+  @override
+  String get recurrenceCustom => 'Custom…';
+
+  @override
+  String get recurrenceCustomTitle => 'Custom repeat';
+
+  @override
+  String get recurrenceEvery => 'Every';
+
+  @override
+  String recurrenceUnitDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'weeks',
+      one: 'week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'months',
+      one: 'month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitYear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'years',
+      one: 'year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrenceOnWeekdays => 'On days';
+
+  @override
+  String get recurrenceEndsLabel => 'Ends';
+
+  @override
+  String get recurrenceEndsNever => 'Never';
+
+  @override
+  String get recurrenceEndsOnDate => 'On a date';
+
+  @override
+  String get recurrenceEndsAfterCount => 'After a number of occurrences';
+
+  @override
+  String recurrenceOccurrencesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count occurrences',
+      one: '1 occurrence',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUntilDate(String date) {
+    return 'until $date';
+  }
+
+  @override
+  String get eventTimezoneLabel => 'Time zone';
+
+  @override
+  String get eventTimezoneSearchHint => 'Search time zone…';
+
+  @override
+  String get eventRemindersLabel => 'Reminders';
+
+  @override
+  String get eventAddReminder => 'Add reminder';
+
+  @override
+  String get eventRemoveReminder => 'Remove reminder';
+
+  @override
+  String get eventNoReminders => 'No reminders';
+
+  @override
+  String get reminderAtTime => 'At time of event';
+
+  @override
+  String reminderMinutesBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes before',
+      one: '1 minute before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderHoursBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours before',
+      one: '1 hour before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderDaysBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days before',
+      one: '1 day before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderCustom => 'Custom…';
+
+  @override
+  String get reminderCustomTitle => 'Custom reminder';
+
+  @override
+  String get reminderUnitMinutes => 'Minutes';
+
+  @override
+  String get reminderUnitHours => 'Hours';
+
+  @override
+  String get reminderUnitDays => 'Days';
+
+  @override
+  String get eventLocationHint => 'Location';
+
+  @override
+  String get eventLocationCopied => 'Location copied to clipboard';
+
+  @override
+  String get eventCalendarLabel => 'Account / Calendar';
+
+  @override
+  String get eventCalendarReadOnly => 'Read-only';
+
+  @override
+  String get eventPriorityLabel => 'Priority';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get eventAttendeesLabel => 'Attendees';
+
+  @override
+  String get eventAddAttendee => 'Add attendee';
+
+  @override
+  String get eventAttendeeEmailHint => 'Email address or search contacts…';
+
+  @override
+  String get eventAttendeeInvalidEmail => 'Invalid email address';
+
+  @override
+  String eventAttendeeAddEmail(String email) {
+    return 'Add \"$email\"';
+  }
+
+  @override
+  String get eventContactsPermissionPrompt =>
+      'Allow contacts access to search attendees';
+
+  @override
+  String get eventContactsPermissionButton => 'Allow contacts';
+
+  @override
+  String get eventDescriptionHint => 'Describe this event or plan';
+
+  @override
+  String get eventAddImage => 'Add image';
+
+  @override
+  String get eventChangeImage => 'Replace image';
+
+  @override
+  String get eventRemoveImage => 'Remove image';
+
+  @override
+  String get mediaSourceGallery => 'Photo library';
+
+  @override
+  String get mediaSourceCamera => 'Camera';
+
+  @override
+  String get eventImageLoadError => 'Image not found';
+
+  @override
+  String get eventSavedMessage => 'Event saved';
+
+  @override
+  String get eventTaskSavedMessage => 'Task created';
+
+  @override
+  String get eventDuplicatedMessage => 'Event duplicated';
+
+  @override
+  String get eventDeletedMessage => 'Event deleted';
+
+  @override
+  String get eventNotFound => 'Event not found';
+
+  @override
+  String get eventLinkedNotesTitle => 'Linked notes';
+
+  @override
+  String get eventAddLinkedNote => 'Add linked note';
+
+  @override
+  String get eventNoLinkedNotes => 'No notes linked to this event';
+
+  @override
+  String get eventDeleteConfirmTitle => 'Delete event?';
+
+  @override
+  String get eventDeleteConfirmMessage => 'This action cannot be undone.';
+
+  @override
+  String get recurrenceDeleteDialogTitle => 'Delete recurring event';
+
+  @override
+  String get recurrenceEditDialogTitle => 'Edit recurring event';
+
+  @override
+  String get recurrenceScopeThisOnly => 'This occurrence only';
+
+  @override
+  String get recurrenceScopeThisAndFollowing => 'This event and following';
+
+  @override
+  String get recurrenceScopeAll => 'All events';
+
+  @override
+  String get eventAttachmentZoomSemantic => 'Zoom attached image';
 }

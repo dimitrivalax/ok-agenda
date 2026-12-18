@@ -3,6 +3,7 @@
 import 'package:ok_agenda/core/clock/clock.dart';
 import 'package:ok_agenda/core/database/database_provider.dart';
 import 'package:ok_agenda/core/notifications/notification_providers.dart';
+import 'package:ok_agenda/core/storage/storage_providers.dart';
 import 'package:ok_agenda/features/calendar/data/calendar_repository_impl.dart';
 import 'package:ok_agenda/features/calendar/data/device_calendar_native_gateway.dart';
 import 'package:ok_agenda/features/calendar/data/flutter_contacts_gateway.dart';
@@ -51,6 +52,7 @@ CalendarRepository calendarRepository(Ref ref) {
   final holidayService = ref.watch(holidayServiceProvider);
   final notificationService = ref.watch(localNotificationServiceProvider);
   final settingsRepository = ref.watch(settingsRepositoryProvider);
+  final mediaStorage = ref.watch(localMediaStorageProvider);
 
   return CalendarRepositoryImpl(
     calendarDao: db.calendarDao,
@@ -61,6 +63,9 @@ CalendarRepository calendarRepository(Ref ref) {
     rruleEngine: rruleEngine,
     holidayService: holidayService,
     clock: clock,
+    orphanedAttachmentCleaner: (imagePath) async {
+      await mediaStorage.deleteImage(imagePath);
+    },
     onCancelNotifications: notificationService.cancelNotifications,
     onScheduleChanged: () async {
       final settings = await settingsRepository.getSettings();

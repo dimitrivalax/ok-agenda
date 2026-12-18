@@ -9,6 +9,9 @@ import 'package:ok_agenda/core/widgets/ok_bottom_nav_bar.dart';
 import 'package:ok_agenda/core/widgets/ok_floating_add_button.dart';
 import 'package:ok_agenda/features/calendar/presentation/calendar_controller.dart';
 import 'package:ok_agenda/features/calendar/presentation/calendar_screen.dart';
+import 'package:ok_agenda/features/calendar/presentation/event_detail_screen.dart';
+import 'package:ok_agenda/features/calendar/presentation/event_form_sheet.dart';
+import 'package:ok_agenda/features/calendar/presentation/event_form_state.dart';
 import 'package:ok_agenda/l10n/l10n_extension.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -40,10 +43,18 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     path: 'event/:id',
                     parentNavigatorKey: _rootNavigatorKey,
-                    builder: (context, state) => _PlaceholderRouteScreen(
-                      title: context.l10n.eventDetailTitle,
-                      subtitle: state.pathParameters['id'],
-                    ),
+                    builder: (context, state) {
+                      final eventId = state.pathParameters['id'] ?? '';
+                      final rawOccurrence =
+                          state.uri.queryParameters['occurrence'];
+                      final occurrence = rawOccurrence != null
+                          ? DateTime.tryParse(rawOccurrence)
+                          : null;
+                      return EventDetailScreen(
+                        eventId: eventId,
+                        occurrenceStart: occurrence,
+                      );
+                    },
                   ),
                 ],
               ),
@@ -129,10 +140,66 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: '/event/new',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) =>
-            _PlaceholderRouteScreen(title: context.l10n.eventFormTitleNew),
+        pageBuilder: (context, state) {
+          final startParam = state.uri.queryParameters['start'];
+          final endParam = state.uri.queryParameters['end'];
+          final allDayParam = state.uri.queryParameters['allDay'];
+          final args = EventFormArgs(
+            initialStart: startParam != null
+                ? DateTime.tryParse(startParam)
+                : null,
+            initialEnd: endParam != null ? DateTime.tryParse(endParam) : null,
+            initialAllDay: allDayParam == 'true'
+                ? true
+                : (allDayParam == 'false' ? false : null),
+          );
+          return _createModalSheetPage(
+            key: state.pageKey,
+            child: EventFormSheet(args: args),
+          );
+        },
+      ),
+      GoRoute(
+        path: '/event/:id/edit',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) {
+          final eventId = state.pathParameters['id'] ?? '';
+          final rawOccurrence = state.uri.queryParameters['occurrence'];
+          final occurrence = rawOccurrence != null
+              ? DateTime.tryParse(rawOccurrence)
+              : null;
+          return _createModalSheetPage(
+            key: state.pageKey,
+            child: EventFormSheet(
+              args: EventFormArgs(
+                eventId: eventId,
+                occurrenceStart: occurrence,
+              ),
+            ),
+          );
+        },
       ),
     ],
+  );
+}
+
+CustomTransitionPage<void> _createModalSheetPage({
+  required LocalKey key,
+  required Widget child,
+}) {
+  return CustomTransitionPage<void>(
+    key: key,
+    fullscreenDialog: true,
+    transitionDuration: const Duration(milliseconds: 240),
+    reverseTransitionDuration: const Duration(milliseconds: 200),
+    child: child,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      final slide = Tween<Offset>(
+        begin: const Offset(0, 1),
+        end: Offset.zero,
+      ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic));
+      return SlideTransition(position: slide, child: child);
+    },
   );
 }
 

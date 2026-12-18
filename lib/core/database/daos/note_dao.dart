@@ -110,6 +110,21 @@ class NoteDao extends DatabaseAccessor<AppDatabase> with _$NoteDaoMixin {
     );
   }
 
+  /// Watches all non-archived notes linked to a specific calendar event (`linked_event_id`).
+  Stream<List<NoteRow>> watchNotesForEvent(String eventId) {
+    return (select(notes)
+          ..where(
+            (t) => t.isArchived.equals(false) & t.linkedEventId.equals(eventId),
+          )
+          ..orderBy([
+            (t) =>
+                OrderingTerm(expression: t.isPinned, mode: OrderingMode.desc),
+            (t) =>
+                OrderingTerm(expression: t.updatedAt, mode: OrderingMode.desc),
+          ]))
+        .watch();
+  }
+
   Future<NoteRow?> getNoteById(String id) {
     return (select(notes)..where((t) => t.id.equals(id))).getSingleOrNull();
   }

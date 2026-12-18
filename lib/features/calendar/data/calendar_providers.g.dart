@@ -317,4 +317,4 @@ final class CalendarRepositoryProvider
 }
 
 String _$calendarRepositoryHash() =>
-    r'ff7e37afb24e15572f0b75675239c818efca4644';
+    r'621a1511f0ef5ee7c941fcd5024e58ddaa821a3c';
