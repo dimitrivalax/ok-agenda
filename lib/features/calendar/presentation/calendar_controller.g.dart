@@ -48,7 +48,7 @@ final class CalendarControllerProvider
 }
 
 String _$calendarControllerHash() =>
-    r'b980f2e3fcad8fa367de43b220deae95b3a17f2e';
+    r'7383c7d085799307b63e63f7e48f6c3379846ea9';
 
 /// Session-persistent controller managing the active Calendar view, date selection,
 /// Month drawer state, Agenda pagination window, and inline calendar actions.

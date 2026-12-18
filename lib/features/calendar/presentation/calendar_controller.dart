@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: EUPL-1.2
 
 import 'package:ok_agenda/core/clock/clock.dart';
-import 'package:ok_agenda/core/database/database_provider.dart';
 import 'package:ok_agenda/features/calendar/data/calendar_providers.dart';
 import 'package:ok_agenda/features/calendar/domain/calendar_event.dart';
 import 'package:ok_agenda/features/calendar/domain/calendar_item.dart';
@@ -10,6 +9,7 @@ import 'package:ok_agenda/features/calendar/presentation/calendar_date_utils.dar
 import 'package:ok_agenda/features/calendar/presentation/calendar_state.dart';
 import 'package:ok_agenda/features/settings/domain/app_settings.dart';
 import 'package:ok_agenda/features/settings/presentation/settings_providers.dart';
+import 'package:ok_agenda/features/tasks/data/task_providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'calendar_controller.g.dart';
@@ -124,19 +124,12 @@ class CalendarController extends _$CalendarController {
         .setCalendarVisibility(calendarId, isVisible: isVisible);
   }
 
-  /// Toggles completion of a [TaskCalendarItem] directly from Calendar views.
+  /// Toggles completion of a [TaskCalendarItem] directly from Calendar views,
+  /// triggering recurring next-occurrence generation and notification resync.
   Future<void> toggleTaskCompleted(TaskCalendarItem task) async {
-    final nowMs = ref.read(clockProvider).now().toUtc().millisecondsSinceEpoch;
-    final nextCompleted = !task.isCompleted;
     await ref
-        .read(appDatabaseProvider)
-        .taskDao
-        .setTaskCompleted(
-          task.taskId,
-          isCompleted: nextCompleted,
-          updatedAtMs: nowMs,
-          completedAtMs: nextCompleted ? nowMs : null,
-        );
+        .read(taskRepositoryProvider)
+        .toggleTaskCompleted(task.taskId, forceCompleted: !task.isCompleted);
   }
 
   /// Triggers an on-demand hybrid synchronization with OS native calendars.

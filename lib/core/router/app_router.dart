@@ -12,6 +12,9 @@ import 'package:ok_agenda/features/calendar/presentation/calendar_screen.dart';
 import 'package:ok_agenda/features/calendar/presentation/event_detail_screen.dart';
 import 'package:ok_agenda/features/calendar/presentation/event_form_sheet.dart';
 import 'package:ok_agenda/features/calendar/presentation/event_form_state.dart';
+import 'package:ok_agenda/features/tasks/presentation/task_detail_screen.dart';
+import 'package:ok_agenda/features/tasks/presentation/tasks_screen.dart';
+import 'package:ok_agenda/features/tasks/presentation/widgets/task_quick_add_sheet.dart';
 import 'package:ok_agenda/l10n/l10n_extension.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -73,15 +76,13 @@ GoRouter appRouter(Ref ref) {
             routes: <RouteBase>[
               GoRoute(
                 path: '/tasks',
-                builder: (context, state) =>
-                    _PlaceholderTabScreen(title: context.l10n.navTasks),
+                builder: (context, state) => const TasksScreen(),
                 routes: <RouteBase>[
                   GoRoute(
                     path: ':id',
                     parentNavigatorKey: _rootNavigatorKey,
-                    builder: (context, state) => _PlaceholderRouteScreen(
-                      title: context.l10n.taskDetailTitle,
-                      subtitle: state.pathParameters['id'],
+                    builder: (context, state) => TaskDetailScreen(
+                      taskId: state.pathParameters['id'] ?? '',
                     ),
                   ),
                 ],
@@ -214,7 +215,7 @@ class _OkNavigationShell extends ConsumerWidget {
       case 1:
         context.push('/event/new');
       case 2:
-        context.push('/tasks');
+        showTaskQuickAddSheet(context);
       case 3:
         context.push('/notes/new');
     }

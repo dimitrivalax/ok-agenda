@@ -564,4 +564,246 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventAttachmentZoomSemantic => 'Agrandir l\'image jointe';
+
+  @override
+  String get actionUndo => 'Annuler';
+
+  @override
+  String get tasksSmartAll => 'Tout';
+
+  @override
+  String get tasksSmartToday => 'Aujourd\'hui';
+
+  @override
+  String get tasksSmartScheduled => 'Planifiées';
+
+  @override
+  String get tasksSmartCompleted => 'Terminées';
+
+  @override
+  String get tasksDrawerTitle => 'Listes';
+
+  @override
+  String get tasksDrawerOpenSemantic => 'Ouvrir les listes';
+
+  @override
+  String get tasksSortSemantic => 'Affichage et tri';
+
+  @override
+  String get tasksCustomListsSection => 'Mes listes';
+
+  @override
+  String get tasksNewList => 'Nouvelle liste';
+
+  @override
+  String get tasksEditList => 'Modifier la liste';
+
+  @override
+  String get tasksListNameHint => 'Nom de la liste';
+
+  @override
+  String get tasksListColorLabel => 'Couleur';
+
+  @override
+  String get tasksListIconLabel => 'Icône';
+
+  @override
+  String get tasksListDeleteTitle => 'Supprimer la liste ?';
+
+  @override
+  String get tasksListDeleteKeepTasks =>
+      'Supprimer la liste et conserver les tâches (Non classées)';
+
+  @override
+  String get tasksListDeleteWithTasks =>
+      'Supprimer la liste et toutes ses tâches';
+
+  @override
+  String get tasksUncategorized => 'Non classées';
+
+  @override
+  String get tasksSectionOverdue => 'En retard';
+
+  @override
+  String get tasksSectionToday => 'Aujourd\'hui';
+
+  @override
+  String get tasksSectionTomorrow => 'Demain';
+
+  @override
+  String get tasksSectionUpcoming => 'À venir';
+
+  @override
+  String get tasksSectionNoDate => 'Aucune date';
+
+  @override
+  String get tasksSectionCompleted => 'Terminées';
+
+  @override
+  String tasksSectionHeaderWithCount(String title, int count) {
+    return '$title ($count)';
+  }
+
+  @override
+  String get tasksGroupByTitle => 'Grouper par';
+
+  @override
+  String get tasksGroupByDate => 'Par date';
+
+  @override
+  String get tasksGroupByList => 'Par liste';
+
+  @override
+  String get tasksGroupByPriority => 'Par priorité';
+
+  @override
+  String get tasksGroupByNone => 'Aucun';
+
+  @override
+  String get tasksSortByTitle => 'Trier par';
+
+  @override
+  String get tasksSortByDueDate => 'Date d\'échéance';
+
+  @override
+  String get tasksSortByPriority => 'Priorité';
+
+  @override
+  String get tasksSortByCreatedAt => 'Date de création';
+
+  @override
+  String get tasksSortByAlphabetical => 'Alphabétique';
+
+  @override
+  String get tasksSortByManual => 'Ordre manuel';
+
+  @override
+  String get tasksFilterShowCompleted => 'Afficher les tâches terminées';
+
+  @override
+  String get tasksFilterPriorityTitle => 'Filtrer par priorité';
+
+  @override
+  String get tasksFilterAllPriorities => 'Toutes';
+
+  @override
+  String get tasksFilterDueTitle => 'Échéance';
+
+  @override
+  String get tasksFilterDueAll => 'Toutes';
+
+  @override
+  String get tasksFilterDueWithDate => 'Avec échéance';
+
+  @override
+  String get tasksFilterDueWithoutDate => 'Sans échéance';
+
+  @override
+  String get tasksEmptyTitle => 'Aucune tâche';
+
+  @override
+  String get tasksEmptySubtitle =>
+      'Appuyez sur + pour ajouter une tâche ou un plan.';
+
+  @override
+  String get tasksSwipePostpone => 'Reporter';
+
+  @override
+  String get tasksSwipeList => 'Liste';
+
+  @override
+  String get tasksPostponeTitle => 'Reporter la tâche';
+
+  @override
+  String get tasksPostponeTomorrow => 'Demain';
+
+  @override
+  String get tasksPostponeNextWeek => 'Semaine prochaine';
+
+  @override
+  String get tasksPostponeThisWeekend => 'Ce week-end';
+
+  @override
+  String get tasksPostponePickDate => 'Choisir une date…';
+
+  @override
+  String get tasksMoveToListTitle => 'Déplacer vers une liste';
+
+  @override
+  String get taskCompletedSnackbar => 'Tâche terminée';
+
+  @override
+  String get taskRecurringCompletedSnackbar =>
+      'Tâche terminée · prochaine occurrence créée';
+
+  @override
+  String get taskDeletedSnackbar => 'Tâche supprimée';
+
+  @override
+  String get taskQuickAddTitleHint => 'À faire';
+
+  @override
+  String get taskQuickAddDescHint => 'Décrire cette tâche ou ce plan';
+
+  @override
+  String get taskQuickAddSetTime => 'Définir l\'heure';
+
+  @override
+  String get taskQuickAddMore => 'Plus d\'options';
+
+  @override
+  String get taskQuickAddDueTitle => 'Date et heure d\'échéance';
+
+  @override
+  String get taskTimeLabel => 'Heure';
+
+  @override
+  String get taskAddTime => 'Ajouter une heure';
+
+  @override
+  String get taskClearDate => 'Retirer la date';
+
+  @override
+  String get taskReminderLabel => 'Rappel';
+
+  @override
+  String get taskNoReminder => 'Aucun rappel';
+
+  @override
+  String get taskSetReminder => 'Définir un rappel';
+
+  @override
+  String get taskClearReminder => 'Supprimer le rappel';
+
+  @override
+  String get taskSubtasksTitle => 'Sous-tâches';
+
+  @override
+  String get taskAddSubtaskHint => 'Ajouter une sous-tâche';
+
+  @override
+  String taskSubtasksProgress(int completed, int total) {
+    return '$completed/$total';
+  }
+
+  @override
+  String get taskListLabel => 'Liste';
+
+  @override
+  String get taskConvertToEvent => 'Convertir en événement';
+
+  @override
+  String get taskConvertedToEventMessage => 'Tâche convertie en événement';
+
+  @override
+  String get taskDuplicatedMessage => 'Tâche dupliquée';
+
+  @override
+  String get taskNotFound => 'Tâche introuvable';
+
+  @override
+  String get recurrenceWeekdays => 'Jours ouvrés';
+
+  @override
+  String get taskReorderSubtaskSemantic => 'Réordonner la sous-tâche';
 }

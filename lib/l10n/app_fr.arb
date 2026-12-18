@@ -712,5 +712,333 @@
   "eventAttachmentZoomSemantic": "Agrandir l'image jointe",
   "@eventAttachmentZoomSemantic": {
     "description": "Label sémantique pour ouvrir l'image en plein écran"
+  },
+  "actionUndo": "Annuler",
+  "@actionUndo": {
+    "description": "Action d'annulation dans une SnackBar (Undo)"
+  },
+  "tasksSmartAll": "Tout",
+  "@tasksSmartAll": {
+    "description": "Vue intelligente Tout dans À faire"
+  },
+  "tasksSmartToday": "Aujourd'hui",
+  "@tasksSmartToday": {
+    "description": "Vue intelligente Aujourd'hui dans À faire"
+  },
+  "tasksSmartScheduled": "Planifiées",
+  "@tasksSmartScheduled": {
+    "description": "Vue intelligente Planifiées dans À faire"
+  },
+  "tasksSmartCompleted": "Terminées",
+  "@tasksSmartCompleted": {
+    "description": "Vue intelligente Terminées dans À faire"
+  },
+  "tasksDrawerTitle": "Listes",
+  "@tasksDrawerTitle": {
+    "description": "En-tête du tiroir latéral des listes de tâches"
+  },
+  "tasksDrawerOpenSemantic": "Ouvrir les listes",
+  "@tasksDrawerOpenSemantic": {
+    "description": "Infobulle du bouton tiroir de listes"
+  },
+  "tasksSortSemantic": "Affichage et tri",
+  "@tasksSortSemantic": {
+    "description": "Infobulle du bouton tri et groupement"
+  },
+  "tasksCustomListsSection": "Mes listes",
+  "@tasksCustomListsSection": {
+    "description": "En-tête des listes personnalisées dans le tiroir"
+  },
+  "tasksNewList": "Nouvelle liste",
+  "@tasksNewList": {
+    "description": "Bouton et titre de création de liste de tâches"
+  },
+  "tasksEditList": "Modifier la liste",
+  "@tasksEditList": {
+    "description": "Titre dialogue de modification d'une liste"
+  },
+  "tasksListNameHint": "Nom de la liste",
+  "@tasksListNameHint": {
+    "description": "Placeholder nom de liste de tâches"
+  },
+  "tasksListColorLabel": "Couleur",
+  "@tasksListColorLabel": {
+    "description": "Libellé choix couleur d'une liste"
+  },
+  "tasksListIconLabel": "Icône",
+  "@tasksListIconLabel": {
+    "description": "Libellé choix icône d'une liste"
+  },
+  "tasksListDeleteTitle": "Supprimer la liste ?",
+  "@tasksListDeleteTitle": {
+    "description": "Titre dialogue suppression de liste"
+  },
+  "tasksListDeleteKeepTasks": "Supprimer la liste et conserver les tâches (Non classées)",
+  "@tasksListDeleteKeepTasks": {
+    "description": "Option suppression liste en conservant les tâches"
+  },
+  "tasksListDeleteWithTasks": "Supprimer la liste et toutes ses tâches",
+  "@tasksListDeleteWithTasks": {
+    "description": "Option suppression liste avec ses tâches"
+  },
+  "tasksUncategorized": "Non classées",
+  "@tasksUncategorized": {
+    "description": "Libellé tâches sans liste"
+  },
+  "tasksSectionOverdue": "En retard",
+  "@tasksSectionOverdue": {
+    "description": "Section tâches en retard"
+  },
+  "tasksSectionToday": "Aujourd'hui",
+  "@tasksSectionToday": {
+    "description": "Section tâches d'aujourd'hui"
+  },
+  "tasksSectionTomorrow": "Demain",
+  "@tasksSectionTomorrow": {
+    "description": "Section tâches de demain"
+  },
+  "tasksSectionUpcoming": "À venir",
+  "@tasksSectionUpcoming": {
+    "description": "Section tâches à venir"
+  },
+  "tasksSectionNoDate": "Aucune date",
+  "@tasksSectionNoDate": {
+    "description": "Section tâches sans échéance"
+  },
+  "tasksSectionCompleted": "Terminées",
+  "@tasksSectionCompleted": {
+    "description": "Section tâches terminées"
+  },
+  "tasksSectionHeaderWithCount": "{title} ({count})",
+  "@tasksSectionHeaderWithCount": {
+    "description": "En-tête de section repliable avec compteur entre parenthèses",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksGroupByTitle": "Grouper par",
+  "@tasksGroupByTitle": {
+    "description": "En-tête choix du groupement"
+  },
+  "tasksGroupByDate": "Par date",
+  "@tasksGroupByDate": {
+    "description": "Groupement par date"
+  },
+  "tasksGroupByList": "Par liste",
+  "@tasksGroupByList": {
+    "description": "Groupement par liste"
+  },
+  "tasksGroupByPriority": "Par priorité",
+  "@tasksGroupByPriority": {
+    "description": "Groupement par priorité"
+  },
+  "tasksGroupByNone": "Aucun",
+  "@tasksGroupByNone": {
+    "description": "Sans groupement"
+  },
+  "tasksSortByTitle": "Trier par",
+  "@tasksSortByTitle": {
+    "description": "En-tête choix du tri"
+  },
+  "tasksSortByDueDate": "Date d'échéance",
+  "@tasksSortByDueDate": {
+    "description": "Tri par date d'échéance"
+  },
+  "tasksSortByPriority": "Priorité",
+  "@tasksSortByPriority": {
+    "description": "Tri par priorité"
+  },
+  "tasksSortByCreatedAt": "Date de création",
+  "@tasksSortByCreatedAt": {
+    "description": "Tri par date de création"
+  },
+  "tasksSortByAlphabetical": "Alphabétique",
+  "@tasksSortByAlphabetical": {
+    "description": "Tri alphabétique"
+  },
+  "tasksSortByManual": "Ordre manuel",
+  "@tasksSortByManual": {
+    "description": "Tri par ordre manuel"
+  },
+  "tasksFilterShowCompleted": "Afficher les tâches terminées",
+  "@tasksFilterShowCompleted": {
+    "description": "Option filtre afficher terminées"
+  },
+  "tasksFilterPriorityTitle": "Filtrer par priorité",
+  "@tasksFilterPriorityTitle": {
+    "description": "Section filtre priorité"
+  },
+  "tasksFilterAllPriorities": "Toutes",
+  "@tasksFilterAllPriorities": {
+    "description": "Toutes les priorités"
+  },
+  "tasksFilterDueTitle": "Échéance",
+  "@tasksFilterDueTitle": {
+    "description": "Section filtre échéance"
+  },
+  "tasksFilterDueAll": "Toutes",
+  "@tasksFilterDueAll": {
+    "description": "Avec ou sans échéance"
+  },
+  "tasksFilterDueWithDate": "Avec échéance",
+  "@tasksFilterDueWithDate": {
+    "description": "Uniquement avec échéance"
+  },
+  "tasksFilterDueWithoutDate": "Sans échéance",
+  "@tasksFilterDueWithoutDate": {
+    "description": "Uniquement sans échéance"
+  },
+  "tasksEmptyTitle": "Aucune tâche",
+  "@tasksEmptyTitle": {
+    "description": "Titre état vide de l'écran À faire"
+  },
+  "tasksEmptySubtitle": "Appuyez sur + pour ajouter une tâche ou un plan.",
+  "@tasksEmptySubtitle": {
+    "description": "Sous-titre état vide de l'écran À faire"
+  },
+  "tasksSwipePostpone": "Reporter",
+  "@tasksSwipePostpone": {
+    "description": "Action swipe Reporter"
+  },
+  "tasksSwipeList": "Liste",
+  "@tasksSwipeList": {
+    "description": "Action swipe changer de liste"
+  },
+  "tasksPostponeTitle": "Reporter la tâche",
+  "@tasksPostponeTitle": {
+    "description": "Titre menu rapide Reporter"
+  },
+  "tasksPostponeTomorrow": "Demain",
+  "@tasksPostponeTomorrow": {
+    "description": "Option reporter à demain"
+  },
+  "tasksPostponeNextWeek": "Semaine prochaine",
+  "@tasksPostponeNextWeek": {
+    "description": "Option reporter à la semaine prochaine"
+  },
+  "tasksPostponeThisWeekend": "Ce week-end",
+  "@tasksPostponeThisWeekend": {
+    "description": "Option raccourci ce week-end"
+  },
+  "tasksPostponePickDate": "Choisir une date…",
+  "@tasksPostponePickDate": {
+    "description": "Option choisir une date personnalisée"
+  },
+  "tasksMoveToListTitle": "Déplacer vers une liste",
+  "@tasksMoveToListTitle": {
+    "description": "Titre sélecteur déplacement vers liste"
+  },
+  "taskCompletedSnackbar": "Tâche terminée",
+  "@taskCompletedSnackbar": {
+    "description": "SnackBar après cochage d'une tâche"
+  },
+  "taskRecurringCompletedSnackbar": "Tâche terminée · prochaine occurrence créée",
+  "@taskRecurringCompletedSnackbar": {
+    "description": "SnackBar après cochage d'une tâche récurrente"
+  },
+  "taskDeletedSnackbar": "Tâche supprimée",
+  "@taskDeletedSnackbar": {
+    "description": "SnackBar après suppression d'une tâche"
+  },
+  "taskQuickAddTitleHint": "À faire",
+  "@taskQuickAddTitleHint": {
+    "description": "Placeholder champ titre ajout rapide tâche"
+  },
+  "taskQuickAddDescHint": "Décrire cette tâche ou ce plan",
+  "@taskQuickAddDescHint": {
+    "description": "Placeholder champ description ajout rapide tâche"
+  },
+  "taskQuickAddSetTime": "Définir l'heure",
+  "@taskQuickAddSetTime": {
+    "description": "Bouton pilule Définir l'heure dans ajout rapide"
+  },
+  "taskQuickAddMore": "Plus d'options",
+  "@taskQuickAddMore": {
+    "description": "Label accessibilité pilule •••"
+  },
+  "taskQuickAddDueTitle": "Date et heure d'échéance",
+  "@taskQuickAddDueTitle": {
+    "description": "Titre feuille choix date/heure dans ajout rapide"
+  },
+  "taskTimeLabel": "Heure",
+  "@taskTimeLabel": {
+    "description": "Libellé champ Heure"
+  },
+  "taskAddTime": "Ajouter une heure",
+  "@taskAddTime": {
+    "description": "Action ajouter une heure à une tâche"
+  },
+  "taskClearDate": "Retirer la date",
+  "@taskClearDate": {
+    "description": "Action supprimer la date d'échéance"
+  },
+  "taskReminderLabel": "Rappel",
+  "@taskReminderLabel": {
+    "description": "Libellé champ Rappel sur une tâche"
+  },
+  "taskNoReminder": "Aucun rappel",
+  "@taskNoReminder": {
+    "description": "Aucun rappel défini sur la tâche"
+  },
+  "taskSetReminder": "Définir un rappel",
+  "@taskSetReminder": {
+    "description": "Action définir un rappel sur la tâche"
+  },
+  "taskClearReminder": "Supprimer le rappel",
+  "@taskClearReminder": {
+    "description": "Action effacer le rappel de la tâche"
+  },
+  "taskSubtasksTitle": "Sous-tâches",
+  "@taskSubtasksTitle": {
+    "description": "Titre section sous-tâches"
+  },
+  "taskAddSubtaskHint": "Ajouter une sous-tâche",
+  "@taskAddSubtaskHint": {
+    "description": "Placeholder champ ajout sous-tâche"
+  },
+  "taskSubtasksProgress": "{completed}/{total}",
+  "@taskSubtasksProgress": {
+    "description": "Compteur de progression des sous-tâches",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "taskListLabel": "Liste",
+  "@taskListLabel": {
+    "description": "Libellé champ Liste / Catégorie"
+  },
+  "taskConvertToEvent": "Convertir en événement",
+  "@taskConvertToEvent": {
+    "description": "Action menu convertir la tâche en événement"
+  },
+  "taskConvertedToEventMessage": "Tâche convertie en événement",
+  "@taskConvertedToEventMessage": {
+    "description": "SnackBar confirmation conversion en événement"
+  },
+  "taskDuplicatedMessage": "Tâche dupliquée",
+  "@taskDuplicatedMessage": {
+    "description": "SnackBar confirmation duplication de tâche"
+  },
+  "taskNotFound": "Tâche introuvable",
+  "@taskNotFound": {
+    "description": "Message si la tâche demandée n'existe pas"
+  },
+  "recurrenceWeekdays": "Jours ouvrés",
+  "@recurrenceWeekdays": {
+    "description": "Preset récurrence jours ouvrés (lundi au vendredi)"
+  },
+  "taskReorderSubtaskSemantic": "Réordonner la sous-tâche",
+  "@taskReorderSubtaskSemantic": {
+    "description": "Label sémantique poignée de réordonnancement sous-tâche"
   }
 }

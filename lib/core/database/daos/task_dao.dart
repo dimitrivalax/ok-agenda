@@ -118,6 +118,14 @@ class TaskDao extends DatabaseAccessor<AppDatabase> with _$TaskDaoMixin {
     return (delete(tasks)..where((t) => t.id.equals(id))).go();
   }
 
+  Future<int> deleteTasksForList(String listId) {
+    return (delete(tasks)..where((t) => t.listId.equals(listId))).go();
+  }
+
+  Future<List<TaskRow>> getTasksForList(String listId) {
+    return (select(tasks)..where((t) => t.listId.equals(listId))).get();
+  }
+
   // ---------------------------------------------------------------------------
   // Subtasks
   // ---------------------------------------------------------------------------
@@ -134,6 +142,32 @@ class TaskDao extends DatabaseAccessor<AppDatabase> with _$TaskDaoMixin {
           ..where((t) => t.taskId.equals(taskId))
           ..orderBy([(t) => OrderingTerm(expression: t.sortOrder)]))
         .get();
+  }
+
+  Stream<List<SubtaskRow>> watchAllSubtasks() {
+    return (select(subtasks)..orderBy([
+          (t) => OrderingTerm(expression: t.taskId),
+          (t) => OrderingTerm(expression: t.sortOrder),
+        ]))
+        .watch();
+  }
+
+  Future<SubtaskRow?> getSubtaskById(String id) {
+    return (select(subtasks)..where((t) => t.id.equals(id))).getSingleOrNull();
+  }
+
+  Future<void> replaceSubtasksForTask(
+    String taskId,
+    List<SubtasksCompanion> entries,
+  ) {
+    return transaction(() async {
+      await (delete(subtasks)..where((t) => t.taskId.equals(taskId))).go();
+      if (entries.isNotEmpty) {
+        await batch((b) {
+          b.insertAll(subtasks, entries);
+        });
+      }
+    });
   }
 
   Future<void> upsertSubtask(SubtasksCompanion entry) {

@@ -1039,6 +1039,474 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Agrandir l\'image jointe'**
   String get eventAttachmentZoomSemantic;
+
+  /// Action d'annulation dans une SnackBar (Undo)
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get actionUndo;
+
+  /// Vue intelligente Tout dans À faire
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get tasksSmartAll;
+
+  /// Vue intelligente Aujourd'hui dans À faire
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get tasksSmartToday;
+
+  /// Vue intelligente Planifiées dans À faire
+  ///
+  /// In fr, this message translates to:
+  /// **'Planifiées'**
+  String get tasksSmartScheduled;
+
+  /// Vue intelligente Terminées dans À faire
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminées'**
+  String get tasksSmartCompleted;
+
+  /// En-tête du tiroir latéral des listes de tâches
+  ///
+  /// In fr, this message translates to:
+  /// **'Listes'**
+  String get tasksDrawerTitle;
+
+  /// Infobulle du bouton tiroir de listes
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les listes'**
+  String get tasksDrawerOpenSemantic;
+
+  /// Infobulle du bouton tri et groupement
+  ///
+  /// In fr, this message translates to:
+  /// **'Affichage et tri'**
+  String get tasksSortSemantic;
+
+  /// En-tête des listes personnalisées dans le tiroir
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes listes'**
+  String get tasksCustomListsSection;
+
+  /// Bouton et titre de création de liste de tâches
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle liste'**
+  String get tasksNewList;
+
+  /// Titre dialogue de modification d'une liste
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la liste'**
+  String get tasksEditList;
+
+  /// Placeholder nom de liste de tâches
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la liste'**
+  String get tasksListNameHint;
+
+  /// Libellé choix couleur d'une liste
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur'**
+  String get tasksListColorLabel;
+
+  /// Libellé choix icône d'une liste
+  ///
+  /// In fr, this message translates to:
+  /// **'Icône'**
+  String get tasksListIconLabel;
+
+  /// Titre dialogue suppression de liste
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer la liste ?'**
+  String get tasksListDeleteTitle;
+
+  /// Option suppression liste en conservant les tâches
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer la liste et conserver les tâches (Non classées)'**
+  String get tasksListDeleteKeepTasks;
+
+  /// Option suppression liste avec ses tâches
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer la liste et toutes ses tâches'**
+  String get tasksListDeleteWithTasks;
+
+  /// Libellé tâches sans liste
+  ///
+  /// In fr, this message translates to:
+  /// **'Non classées'**
+  String get tasksUncategorized;
+
+  /// Section tâches en retard
+  ///
+  /// In fr, this message translates to:
+  /// **'En retard'**
+  String get tasksSectionOverdue;
+
+  /// Section tâches d'aujourd'hui
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get tasksSectionToday;
+
+  /// Section tâches de demain
+  ///
+  /// In fr, this message translates to:
+  /// **'Demain'**
+  String get tasksSectionTomorrow;
+
+  /// Section tâches à venir
+  ///
+  /// In fr, this message translates to:
+  /// **'À venir'**
+  String get tasksSectionUpcoming;
+
+  /// Section tâches sans échéance
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune date'**
+  String get tasksSectionNoDate;
+
+  /// Section tâches terminées
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminées'**
+  String get tasksSectionCompleted;
+
+  /// En-tête de section repliable avec compteur entre parenthèses
+  ///
+  /// In fr, this message translates to:
+  /// **'{title} ({count})'**
+  String tasksSectionHeaderWithCount(String title, int count);
+
+  /// En-tête choix du groupement
+  ///
+  /// In fr, this message translates to:
+  /// **'Grouper par'**
+  String get tasksGroupByTitle;
+
+  /// Groupement par date
+  ///
+  /// In fr, this message translates to:
+  /// **'Par date'**
+  String get tasksGroupByDate;
+
+  /// Groupement par liste
+  ///
+  /// In fr, this message translates to:
+  /// **'Par liste'**
+  String get tasksGroupByList;
+
+  /// Groupement par priorité
+  ///
+  /// In fr, this message translates to:
+  /// **'Par priorité'**
+  String get tasksGroupByPriority;
+
+  /// Sans groupement
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun'**
+  String get tasksGroupByNone;
+
+  /// En-tête choix du tri
+  ///
+  /// In fr, this message translates to:
+  /// **'Trier par'**
+  String get tasksSortByTitle;
+
+  /// Tri par date d'échéance
+  ///
+  /// In fr, this message translates to:
+  /// **'Date d\'échéance'**
+  String get tasksSortByDueDate;
+
+  /// Tri par priorité
+  ///
+  /// In fr, this message translates to:
+  /// **'Priorité'**
+  String get tasksSortByPriority;
+
+  /// Tri par date de création
+  ///
+  /// In fr, this message translates to:
+  /// **'Date de création'**
+  String get tasksSortByCreatedAt;
+
+  /// Tri alphabétique
+  ///
+  /// In fr, this message translates to:
+  /// **'Alphabétique'**
+  String get tasksSortByAlphabetical;
+
+  /// Tri par ordre manuel
+  ///
+  /// In fr, this message translates to:
+  /// **'Ordre manuel'**
+  String get tasksSortByManual;
+
+  /// Option filtre afficher terminées
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher les tâches terminées'**
+  String get tasksFilterShowCompleted;
+
+  /// Section filtre priorité
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtrer par priorité'**
+  String get tasksFilterPriorityTitle;
+
+  /// Toutes les priorités
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get tasksFilterAllPriorities;
+
+  /// Section filtre échéance
+  ///
+  /// In fr, this message translates to:
+  /// **'Échéance'**
+  String get tasksFilterDueTitle;
+
+  /// Avec ou sans échéance
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get tasksFilterDueAll;
+
+  /// Uniquement avec échéance
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec échéance'**
+  String get tasksFilterDueWithDate;
+
+  /// Uniquement sans échéance
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans échéance'**
+  String get tasksFilterDueWithoutDate;
+
+  /// Titre état vide de l'écran À faire
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune tâche'**
+  String get tasksEmptyTitle;
+
+  /// Sous-titre état vide de l'écran À faire
+  ///
+  /// In fr, this message translates to:
+  /// **'Appuyez sur + pour ajouter une tâche ou un plan.'**
+  String get tasksEmptySubtitle;
+
+  /// Action swipe Reporter
+  ///
+  /// In fr, this message translates to:
+  /// **'Reporter'**
+  String get tasksSwipePostpone;
+
+  /// Action swipe changer de liste
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste'**
+  String get tasksSwipeList;
+
+  /// Titre menu rapide Reporter
+  ///
+  /// In fr, this message translates to:
+  /// **'Reporter la tâche'**
+  String get tasksPostponeTitle;
+
+  /// Option reporter à demain
+  ///
+  /// In fr, this message translates to:
+  /// **'Demain'**
+  String get tasksPostponeTomorrow;
+
+  /// Option reporter à la semaine prochaine
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine prochaine'**
+  String get tasksPostponeNextWeek;
+
+  /// Option raccourci ce week-end
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce week-end'**
+  String get tasksPostponeThisWeekend;
+
+  /// Option choisir une date personnalisée
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une date…'**
+  String get tasksPostponePickDate;
+
+  /// Titre sélecteur déplacement vers liste
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplacer vers une liste'**
+  String get tasksMoveToListTitle;
+
+  /// SnackBar après cochage d'une tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Tâche terminée'**
+  String get taskCompletedSnackbar;
+
+  /// SnackBar après cochage d'une tâche récurrente
+  ///
+  /// In fr, this message translates to:
+  /// **'Tâche terminée · prochaine occurrence créée'**
+  String get taskRecurringCompletedSnackbar;
+
+  /// SnackBar après suppression d'une tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Tâche supprimée'**
+  String get taskDeletedSnackbar;
+
+  /// Placeholder champ titre ajout rapide tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire'**
+  String get taskQuickAddTitleHint;
+
+  /// Placeholder champ description ajout rapide tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrire cette tâche ou ce plan'**
+  String get taskQuickAddDescHint;
+
+  /// Bouton pilule Définir l'heure dans ajout rapide
+  ///
+  /// In fr, this message translates to:
+  /// **'Définir l\'heure'**
+  String get taskQuickAddSetTime;
+
+  /// Label accessibilité pilule •••
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus d\'options'**
+  String get taskQuickAddMore;
+
+  /// Titre feuille choix date/heure dans ajout rapide
+  ///
+  /// In fr, this message translates to:
+  /// **'Date et heure d\'échéance'**
+  String get taskQuickAddDueTitle;
+
+  /// Libellé champ Heure
+  ///
+  /// In fr, this message translates to:
+  /// **'Heure'**
+  String get taskTimeLabel;
+
+  /// Action ajouter une heure à une tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une heure'**
+  String get taskAddTime;
+
+  /// Action supprimer la date d'échéance
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la date'**
+  String get taskClearDate;
+
+  /// Libellé champ Rappel sur une tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel'**
+  String get taskReminderLabel;
+
+  /// Aucun rappel défini sur la tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun rappel'**
+  String get taskNoReminder;
+
+  /// Action définir un rappel sur la tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Définir un rappel'**
+  String get taskSetReminder;
+
+  /// Action effacer le rappel de la tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le rappel'**
+  String get taskClearReminder;
+
+  /// Titre section sous-tâches
+  ///
+  /// In fr, this message translates to:
+  /// **'Sous-tâches'**
+  String get taskSubtasksTitle;
+
+  /// Placeholder champ ajout sous-tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une sous-tâche'**
+  String get taskAddSubtaskHint;
+
+  /// Compteur de progression des sous-tâches
+  ///
+  /// In fr, this message translates to:
+  /// **'{completed}/{total}'**
+  String taskSubtasksProgress(int completed, int total);
+
+  /// Libellé champ Liste / Catégorie
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste'**
+  String get taskListLabel;
+
+  /// Action menu convertir la tâche en événement
+  ///
+  /// In fr, this message translates to:
+  /// **'Convertir en événement'**
+  String get taskConvertToEvent;
+
+  /// SnackBar confirmation conversion en événement
+  ///
+  /// In fr, this message translates to:
+  /// **'Tâche convertie en événement'**
+  String get taskConvertedToEventMessage;
+
+  /// SnackBar confirmation duplication de tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Tâche dupliquée'**
+  String get taskDuplicatedMessage;
+
+  /// Message si la tâche demandée n'existe pas
+  ///
+  /// In fr, this message translates to:
+  /// **'Tâche introuvable'**
+  String get taskNotFound;
+
+  /// Preset récurrence jours ouvrés (lundi au vendredi)
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours ouvrés'**
+  String get recurrenceWeekdays;
+
+  /// Label sémantique poignée de réordonnancement sous-tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Réordonner la sous-tâche'**
+  String get taskReorderSubtaskSemantic;
 }
 
 class _AppLocalizationsDelegate
