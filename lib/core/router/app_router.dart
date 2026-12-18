@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ok_agenda/core/clock/clock.dart';
-import 'package:ok_agenda/core/theme/app_colors.dart';
 import 'package:ok_agenda/core/widgets/ok_bottom_nav_bar.dart';
 import 'package:ok_agenda/core/widgets/ok_floating_add_button.dart';
 import 'package:ok_agenda/features/calendar/presentation/calendar_controller.dart';
@@ -16,10 +15,15 @@ import 'package:ok_agenda/features/my_day/presentation/my_day_controller.dart';
 import 'package:ok_agenda/features/my_day/presentation/my_day_screen.dart';
 import 'package:ok_agenda/features/notes/presentation/note_editor_screen.dart';
 import 'package:ok_agenda/features/notes/presentation/notes_screen.dart';
+import 'package:ok_agenda/features/search/domain/search_models.dart';
+import 'package:ok_agenda/features/search/presentation/search_screen.dart';
+import 'package:ok_agenda/features/settings/presentation/calendars_settings_screen.dart';
+import 'package:ok_agenda/features/settings/presentation/holidays_settings_screen.dart';
+import 'package:ok_agenda/features/settings/presentation/settings_screen.dart';
+import 'package:ok_agenda/features/settings/presentation/weather_settings_screen.dart';
 import 'package:ok_agenda/features/tasks/presentation/task_detail_screen.dart';
 import 'package:ok_agenda/features/tasks/presentation/tasks_screen.dart';
 import 'package:ok_agenda/features/tasks/presentation/widgets/task_quick_add_sheet.dart';
-import 'package:ok_agenda/l10n/l10n_extension.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
@@ -121,21 +125,32 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: '/search',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) =>
-            _PlaceholderRouteScreen(title: context.l10n.searchTitle),
+        builder: (context, state) {
+          final initialTab = SearchTab.fromQueryParam(
+            state.uri.queryParameters['tab'],
+          );
+          return SearchScreen(initialTab: initialTab);
+        },
       ),
       GoRoute(
         path: '/settings',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) =>
-            _PlaceholderRouteScreen(title: context.l10n.settingsTitle),
+        builder: (context, state) => const SettingsScreen(),
         routes: <RouteBase>[
           GoRoute(
             path: 'calendars',
             parentNavigatorKey: _rootNavigatorKey,
-            builder: (context, state) => _PlaceholderRouteScreen(
-              title: context.l10n.calendarManageCalendars,
-            ),
+            builder: (context, state) => const CalendarsSettingsScreen(),
+          ),
+          GoRoute(
+            path: 'holidays',
+            parentNavigatorKey: _rootNavigatorKey,
+            builder: (context, state) => const HolidaysSettingsScreen(),
+          ),
+          GoRoute(
+            path: 'weather',
+            parentNavigatorKey: _rootNavigatorKey,
+            builder: (context, state) => const WeatherSettingsScreen(),
           ),
         ],
       ),
@@ -264,30 +279,6 @@ class _OkNavigationShell extends ConsumerWidget {
             initialLocation: index == currentIndex,
           );
         },
-      ),
-    );
-  }
-}
-
-class _PlaceholderRouteScreen extends StatelessWidget {
-  const _PlaceholderRouteScreen({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.okColors;
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: Center(
-        child: Text(
-          title,
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            color: colors.textPrimary,
-          ),
-        ),
       ),
     );
   }

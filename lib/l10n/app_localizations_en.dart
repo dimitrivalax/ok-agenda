@@ -1267,4 +1267,411 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weatherWmoUnknown => 'Variable conditions';
+
+  @override
+  String get permissionContinue => 'Continue';
+
+  @override
+  String get permissionOpenSettings => 'Open settings';
+
+  @override
+  String get permissionCalendarTitle => 'Calendar access';
+
+  @override
+  String get permissionCalendarRationale =>
+      'Ok-Agenda can synchronize your Google, iCloud, or Exchange calendars with this device.';
+
+  @override
+  String get permissionCalendarDeniedFallback =>
+      'The app works 100% with your local calendars (Mon agenda). You can enable sync later in system settings.';
+
+  @override
+  String get permissionNotificationsTitle => 'Notifications & reminders';
+
+  @override
+  String get permissionNotificationsRationale =>
+      'Allow notifications to receive your event, task, and note reminders on time.';
+
+  @override
+  String get permissionNotificationsDeniedFallback =>
+      'Your reminders remain visible in Calendar and My Day. Enable system notifications to receive alerts.';
+
+  @override
+  String get permissionLocationTitle => 'Location for weather';
+
+  @override
+  String get permissionLocationRationale =>
+      'Your approximate location is used to display local weather in My Day.';
+
+  @override
+  String get permissionLocationDeniedFallback =>
+      'You can choose a city manually to display the weather.';
+
+  @override
+  String get permissionContactsTitle => 'Contact data';
+
+  @override
+  String get permissionContactsRationale =>
+      'Allow contacts access to show birthdays in the calendar and suggest attendees.';
+
+  @override
+  String get permissionContactsDeniedFallback =>
+      'Contact data remains disabled. You can still enter an email address manually for attendees.';
+
+  @override
+  String get permissionPhotosTitle => 'Photos & camera';
+
+  @override
+  String get permissionPhotosRationale =>
+      'Allow photos or camera access to attach a local image to your events and notes.';
+
+  @override
+  String get permissionPhotosDeniedFallback =>
+      'Open system settings to allow access. Your note or event remains editable without an image.';
+
+  @override
+  String get searchHint => 'Search';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get searchBack => 'Back';
+
+  @override
+  String get searchTabEvents => 'Events';
+
+  @override
+  String get searchTabTasks => 'To-do';
+
+  @override
+  String get searchTabNotes => 'Notes';
+
+  @override
+  String searchTabWithCount(String label, int count) {
+    return '$label ($count)';
+  }
+
+  @override
+  String get searchRecentTitle => 'RECENT SEARCHES';
+
+  @override
+  String get searchClearRecent => 'Clear all';
+
+  @override
+  String get searchRemoveRecent => 'Remove recent search';
+
+  @override
+  String get searchUpcomingTitle => 'UPCOMING';
+
+  @override
+  String get searchRecentNotesTitle => 'RECENT NOTES';
+
+  @override
+  String searchNoResults(String query) {
+    return 'No results for \"$query\"';
+  }
+
+  @override
+  String get searchEmptyUpcoming =>
+      'Type a keyword to search your events, tasks, and notes.';
+
+  @override
+  String searchSubtaskMatch(String title) {
+    return 'Subtask: $title';
+  }
+
+  @override
+  String get settingsSectionCalendarsHolidays => 'CALENDARS & HOLIDAYS';
+
+  @override
+  String get settingsSectionCalendarDisplay => 'CALENDAR DISPLAY SETTINGS';
+
+  @override
+  String get settingsSectionTimezone => 'TIME ZONE';
+
+  @override
+  String get settingsSectionReminders => 'REMINDER SETTINGS';
+
+  @override
+  String get settingsSectionContactsWeather => 'CONTACTS & WEATHER';
+
+  @override
+  String get settingsSectionAppearanceLanguage => 'APPEARANCE & LANGUAGE';
+
+  @override
+  String get settingsSectionAbout => 'ABOUT & OPEN SOURCE LICENSE';
+
+  @override
+  String get settingsAccountsCalendars => 'Accounts & calendars';
+
+  @override
+  String settingsCalendarsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count calendars',
+      one: '1 calendar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsHolidaysTitle => 'National/regional holidays';
+
+  @override
+  String get settingsHolidaysDisabled => 'Disabled';
+
+  @override
+  String get settingsHolidaysFrance => 'France';
+
+  @override
+  String get settingsHolidaysFranceAlsace => 'France (Alsace-Moselle)';
+
+  @override
+  String get settingsNativeCalendarsSection => 'SYNCED NATIVE CALENDARS';
+
+  @override
+  String get settingsLocalCalendarsSection => 'LOCAL CALENDARS';
+
+  @override
+  String get settingsNoNativeCalendars =>
+      'No synced native calendars. Your local calendars work 100% offline.';
+
+  @override
+  String get settingsCalendarDefaultBadge => 'Default';
+
+  @override
+  String get settingsCalendarNativeSynced => 'Synced';
+
+  @override
+  String get settingsAddLocalCalendar => 'Add local calendar';
+
+  @override
+  String get settingsEditLocalCalendar => 'Edit local calendar';
+
+  @override
+  String get settingsCalendarNameHint => 'Calendar name';
+
+  @override
+  String get settingsCalendarSetDefault => 'Set as default';
+
+  @override
+  String settingsCalendarDeleteConfirm(String name) {
+    return 'Delete local calendar \"$name\"? Its events will also be deleted.';
+  }
+
+  @override
+  String get settingsAuthorizeCalendarAccess => 'Allow calendar access';
+
+  @override
+  String get settingsHolidaysEnableSwitch => 'Show public holidays';
+
+  @override
+  String get settingsHolidaysCountryTitle => 'Country';
+
+  @override
+  String get settingsHolidaysAlsaceTitle => 'Alsace-Moselle option';
+
+  @override
+  String get settingsHolidaysAlsaceSubtitle =>
+      'Adds Good Friday and St. Stephen\'s Day (December 26).';
+
+  @override
+  String settingsHolidaysPreviewSection(int year) {
+    return 'HOLIDAYS $year';
+  }
+
+  @override
+  String get settingsShowWeekNumbers => 'Show week numbers';
+
+  @override
+  String get settingsShowWeekNumbersSubtitle =>
+      'Displays the ISO week number column in Month view.';
+
+  @override
+  String get settingsShowImportantDates => 'Show important dates in month view';
+
+  @override
+  String get settingsFirstDayOfWeek => 'First day of the week';
+
+  @override
+  String get settingsCustomWeekend => 'Customize weekend';
+
+  @override
+  String get settingsWeekendNone => 'No days selected';
+
+  @override
+  String get settingsWeekendHelper =>
+      'Select 0 to 3 days tinted as weekend in the calendar.';
+
+  @override
+  String get settingsWeekendMaxReached => 'Maximum 3 days';
+
+  @override
+  String get weekdayMonday => 'Monday';
+
+  @override
+  String get weekdayTuesday => 'Tuesday';
+
+  @override
+  String get weekdayWednesday => 'Wednesday';
+
+  @override
+  String get weekdayThursday => 'Thursday';
+
+  @override
+  String get weekdayFriday => 'Friday';
+
+  @override
+  String get weekdaySaturday => 'Saturday';
+
+  @override
+  String get weekdaySunday => 'Sunday';
+
+  @override
+  String get settingsLockTimezone => 'Lock time zone';
+
+  @override
+  String get settingsLockTimezoneSubtitle =>
+      'Always display event times and dates in the selected time zone.';
+
+  @override
+  String get settingsLockedTimezoneLabel => 'Selected time zone';
+
+  @override
+  String get settingsNotificationsTitle => 'Notifications';
+
+  @override
+  String get settingsNotificationsBlockedBanner =>
+      'Notifications are blocked by the system. Your reminders remain visible in the app.';
+
+  @override
+  String get settingsDefaultReminder => 'Default reminder';
+
+  @override
+  String get settingsReminderNone => 'None';
+
+  @override
+  String get settingsAllDayReminder => 'All-day event reminder time';
+
+  @override
+  String get settingsAllDaySameDay => 'Same day';
+
+  @override
+  String get settingsAllDayOneDayBefore => '1 day before';
+
+  @override
+  String get settingsAllDayTwoDaysBefore => '2 days before';
+
+  @override
+  String settingsAllDayReminderSummary(String dayLabel, String time) {
+    return '$dayLabel ($time)';
+  }
+
+  @override
+  String get settingsAllDayReminderTimeLabel => 'Reminder time';
+
+  @override
+  String get settingsContactsData => 'Contact data';
+
+  @override
+  String get settingsContactsDataSubtitle =>
+      'Displays contact birthdays and attendee details in Calendar events.';
+
+  @override
+  String get settingsWeatherTitle => 'Weather (My Day)';
+
+  @override
+  String get settingsWeatherGpsMode => 'Automatic location (GPS)';
+
+  @override
+  String get settingsWeatherGpsSubtitle =>
+      'Uses your approximate location to display local weather.';
+
+  @override
+  String get settingsWeatherManualMode => 'Manual city';
+
+  @override
+  String get settingsWeatherManualUnset => 'No city configured';
+
+  @override
+  String get settingsWeatherModeSection => 'WEATHER LOCATION';
+
+  @override
+  String get settingsWeatherUnitSection => 'TEMPERATURE UNIT';
+
+  @override
+  String get settingsWeatherGpsDeniedHint =>
+      'Location denied — choose a city manually below.';
+
+  @override
+  String settingsWeatherSummaryGps(String unit) {
+    return 'GPS · $unit';
+  }
+
+  @override
+  String settingsWeatherSummaryCity(String city, String unit) {
+    return '$city · $unit';
+  }
+
+  @override
+  String get settingsThemeTitle => 'Theme';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsLanguageTitle => 'Language';
+
+  @override
+  String get settingsLanguageFrench => 'Français';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsAboutVersion => 'Version';
+
+  @override
+  String get settingsAboutVersionValue => 'Ok-Agenda v1.0.0';
+
+  @override
+  String get settingsAboutLicenseTitle => 'License';
+
+  @override
+  String get settingsAboutLicenseValue => 'Open Source — EUPL-1.2';
+
+  @override
+  String get settingsAboutLicenseSubtitle =>
+      'European Union Public Licence v1.2';
+
+  @override
+  String get settingsAboutSourceRepoTitle => 'Public source repository';
+
+  @override
+  String get settingsAboutSourceRepoCopied => 'Repository URL copied';
+
+  @override
+  String get settingsAboutOpenMeteoTitle => 'Open-Meteo attribution';
+
+  @override
+  String get settingsAboutOpenMeteoSubtitle =>
+      'Weather data provided by Open-Meteo.com under CC BY 4.0 license.';
+
+  @override
+  String get settingsAboutThirdPartyLicenses => 'Third-party licenses';
+
+  @override
+  String get settingsAboutThirdPartySubtitle =>
+      'Open-source packages included in Ok-Agenda';
+
+  @override
+  String get settingsEuplViewerTitle => 'EUPL-1.2 License';
 }

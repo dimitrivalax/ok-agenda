@@ -1655,5 +1655,539 @@
   "weatherWmoUnknown": "Conditions variables",
   "@weatherWmoUnknown": {
     "description": "Repli pour code WMO inconnu"
+  },
+  "permissionContinue": "Continuer",
+  "@permissionContinue": {
+    "description": "Bouton Continuer dans une boîte explicative de permission"
+  },
+  "permissionOpenSettings": "Ouvrir les réglages",
+  "@permissionOpenSettings": {
+    "description": "Bouton pour ouvrir les réglages système OS"
+  },
+  "permissionCalendarTitle": "Accès aux agendas",
+  "@permissionCalendarTitle": {
+    "description": "Titre explication permission Calendrier"
+  },
+  "permissionCalendarRationale": "Ok-Agenda peut synchroniser vos agendas Google, iCloud ou Exchange avec l'appareil.",
+  "@permissionCalendarRationale": {
+    "description": "Explication préalable avant la demande de permission Calendrier"
+  },
+  "permissionCalendarDeniedFallback": "L'application fonctionne à 100 % avec vos agendas locaux (Mon agenda). Vous pouvez activer la synchronisation plus tard dans les réglages.",
+  "@permissionCalendarDeniedFallback": {
+    "description": "Message de dégradation gracieuse si permission Calendrier refusée"
+  },
+  "permissionNotificationsTitle": "Notifications et rappels",
+  "@permissionNotificationsTitle": {
+    "description": "Titre explication permission Notifications"
+  },
+  "permissionNotificationsRationale": "Autorisez les notifications pour recevoir vos rappels d'événements, de tâches et de notes à l'heure exacte.",
+  "@permissionNotificationsRationale": {
+    "description": "Explication préalable avant la demande de permission Notifications"
+  },
+  "permissionNotificationsDeniedFallback": "Vos rappels restent visibles dans le Calendrier et Ma journée. Activez les notifications système pour recevoir des alertes.",
+  "@permissionNotificationsDeniedFallback": {
+    "description": "Message de dégradation gracieuse si permission Notifications refusée"
+  },
+  "permissionLocationTitle": "Localisation pour la météo",
+  "@permissionLocationTitle": {
+    "description": "Titre explication permission Localisation"
+  },
+  "permissionLocationRationale": "Votre position approximative permet d'afficher la météo locale dans Ma journée.",
+  "@permissionLocationRationale": {
+    "description": "Explication préalable avant la demande de permission Localisation"
+  },
+  "permissionLocationDeniedFallback": "Vous pouvez choisir une ville manuellement pour afficher la météo.",
+  "@permissionLocationDeniedFallback": {
+    "description": "Message de dégradation gracieuse si permission Localisation refusée"
+  },
+  "permissionContactsTitle": "Données de contact",
+  "@permissionContactsTitle": {
+    "description": "Titre explication permission Contacts"
+  },
+  "permissionContactsRationale": "Autorisez l'accès aux contacts pour afficher les anniversaires dans l'agenda et suggérer des participants.",
+  "@permissionContactsRationale": {
+    "description": "Explication préalable avant la demande de permission Contacts"
+  },
+  "permissionContactsDeniedFallback": "Les données de contact restent désactivées. Vous pouvez toujours saisir manuellement une adresse e-mail pour les participants.",
+  "@permissionContactsDeniedFallback": {
+    "description": "Message de dégradation gracieuse si permission Contacts refusée"
+  },
+  "permissionPhotosTitle": "Photos et caméra",
+  "@permissionPhotosTitle": {
+    "description": "Titre explication permission Photos/Caméra"
+  },
+  "permissionPhotosRationale": "Autorisez l'accès aux photos ou à la caméra pour joindre une image locale à vos événements et notes.",
+  "@permissionPhotosRationale": {
+    "description": "Explication préalable avant la demande de permission Photos/Caméra"
+  },
+  "permissionPhotosDeniedFallback": "Ouvrez les réglages système pour autoriser l'accès. Votre note ou événement reste modifiable sans image.",
+  "@permissionPhotosDeniedFallback": {
+    "description": "Message de dégradation gracieuse si permission Photos/Caméra refusée"
+  },
+  "searchHint": "Rechercher",
+  "@searchHint": {
+    "description": "Placeholder du champ de recherche unifiée"
+  },
+  "searchClear": "Effacer la recherche",
+  "@searchClear": {
+    "description": "Infobulle du bouton effacer dans la recherche"
+  },
+  "searchBack": "Retour",
+  "@searchBack": {
+    "description": "Infobulle du bouton retour"
+  },
+  "searchTabEvents": "Événements",
+  "@searchTabEvents": {
+    "description": "Onglet Événements dans la recherche unifiée"
+  },
+  "searchTabTasks": "À faire",
+  "@searchTabTasks": {
+    "description": "Onglet À faire dans la recherche unifiée"
+  },
+  "searchTabNotes": "Notes",
+  "@searchTabNotes": {
+    "description": "Onglet Notes dans la recherche unifiée"
+  },
+  "searchTabWithCount": "{label} ({count})",
+  "@searchTabWithCount": {
+    "description": "Libellé d'onglet de recherche avec compteur",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchRecentTitle": "RECHERCHES RÉCENTES",
+  "@searchRecentTitle": {
+    "description": "Titre section recherches récentes"
+  },
+  "searchClearRecent": "Tout effacer",
+  "@searchClearRecent": {
+    "description": "Action effacer toutes les recherches récentes"
+  },
+  "searchRemoveRecent": "Supprimer cette recherche récente",
+  "@searchRemoveRecent": {
+    "description": "Label accessibilité suppression d'une recherche récente"
+  },
+  "searchUpcomingTitle": "À VENIR",
+  "@searchUpcomingTitle": {
+    "description": "Titre section prochains éléments avant saisie"
+  },
+  "searchRecentNotesTitle": "NOTES RÉCENTES",
+  "@searchRecentNotesTitle": {
+    "description": "Titre section notes récentes avant saisie"
+  },
+  "searchNoResults": "Aucun résultat pour « {query} »",
+  "@searchNoResults": {
+    "description": "Message état vide lorsqu'une requête ne renvoie aucun résultat",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchEmptyUpcoming": "Tapez un mot-clé pour rechercher dans vos événements, tâches et notes.",
+  "@searchEmptyUpcoming": {
+    "description": "Message d'accueil recherche quand aucun élément à venir"
+  },
+  "searchSubtaskMatch": "Sous-tâche : {title}",
+  "@searchSubtaskMatch": {
+    "description": "Indication d'une correspondance dans une sous-tâche",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSectionCalendarsHolidays": "AGENDAS & JOURS FÉRIÉS",
+  "@settingsSectionCalendarsHolidays": {
+    "description": "Section 1 des Paramètres"
+  },
+  "settingsSectionCalendarDisplay": "PARAMÈTRES D'AFFICHAGE DE L'AGENDA",
+  "@settingsSectionCalendarDisplay": {
+    "description": "Section 2 des Paramètres"
+  },
+  "settingsSectionTimezone": "FUSEAU HORAIRE",
+  "@settingsSectionTimezone": {
+    "description": "Section 3 des Paramètres"
+  },
+  "settingsSectionReminders": "PARAMÈTRES DE RAPPEL",
+  "@settingsSectionReminders": {
+    "description": "Section 4 des Paramètres"
+  },
+  "settingsSectionContactsWeather": "CONTACTS & MÉTÉO",
+  "@settingsSectionContactsWeather": {
+    "description": "Section 5 des Paramètres"
+  },
+  "settingsSectionAppearanceLanguage": "APPARENCE & LANGUE",
+  "@settingsSectionAppearanceLanguage": {
+    "description": "Section 6 des Paramètres"
+  },
+  "settingsSectionAbout": "À PROPOS & LICENCE OPEN SOURCE",
+  "@settingsSectionAbout": {
+    "description": "Section 7 des Paramètres"
+  },
+  "settingsAccountsCalendars": "Comptes et agendas",
+  "@settingsAccountsCalendars": {
+    "description": "Entrée Comptes et agendas dans Paramètres"
+  },
+  "settingsCalendarsCount": "{count, plural, =1{1 agenda} other{{count} agendas}}",
+  "@settingsCalendarsCount": {
+    "description": "Compteur d'agendas configurés",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsHolidaysTitle": "Jours fériés nationaux/régionaux",
+  "@settingsHolidaysTitle": {
+    "description": "Entrée Jours fériés dans Paramètres"
+  },
+  "settingsHolidaysDisabled": "Désactivés",
+  "@settingsHolidaysDisabled": {
+    "description": "État jours fériés désactivés"
+  },
+  "settingsHolidaysFrance": "France",
+  "@settingsHolidaysFrance": {
+    "description": "Libellé pays France"
+  },
+  "settingsHolidaysFranceAlsace": "France (Alsace-Moselle)",
+  "@settingsHolidaysFranceAlsace": {
+    "description": "Libellé pays France avec option Alsace-Moselle"
+  },
+  "settingsNativeCalendarsSection": "AGENDAS NATIFS SYNCHRONISÉS",
+  "@settingsNativeCalendarsSection": {
+    "description": "Section agendas natifs dans /settings/calendars"
+  },
+  "settingsLocalCalendarsSection": "AGENDAS LOCAUX",
+  "@settingsLocalCalendarsSection": {
+    "description": "Section agendas locaux dans /settings/calendars"
+  },
+  "settingsNoNativeCalendars": "Aucun agenda natif synchronisé. Vos agendas locaux fonctionnent 100 % hors-ligne.",
+  "@settingsNoNativeCalendars": {
+    "description": "Message état vide agendas natifs"
+  },
+  "settingsCalendarDefaultBadge": "Par défaut",
+  "@settingsCalendarDefaultBadge": {
+    "description": "Badge agenda par défaut"
+  },
+  "settingsCalendarNativeSynced": "Synchronisé",
+  "@settingsCalendarNativeSynced": {
+    "description": "État agenda natif synchronisé"
+  },
+  "settingsAddLocalCalendar": "Ajouter un agenda local",
+  "@settingsAddLocalCalendar": {
+    "description": "Bouton ajout d'un agenda local"
+  },
+  "settingsEditLocalCalendar": "Modifier l'agenda local",
+  "@settingsEditLocalCalendar": {
+    "description": "Titre édition d'un agenda local"
+  },
+  "settingsCalendarNameHint": "Nom de l'agenda",
+  "@settingsCalendarNameHint": {
+    "description": "Placeholder nom d'agenda local"
+  },
+  "settingsCalendarSetDefault": "Définir par défaut",
+  "@settingsCalendarSetDefault": {
+    "description": "Switch définir agenda local par défaut"
+  },
+  "settingsCalendarDeleteConfirm": "Supprimer l'agenda local « {name} » ? Ses événements seront également supprimés.",
+  "@settingsCalendarDeleteConfirm": {
+    "description": "Confirmation suppression agenda local",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAuthorizeCalendarAccess": "Autoriser l'accès aux agendas",
+  "@settingsAuthorizeCalendarAccess": {
+    "description": "Bouton autoriser permission calendrier"
+  },
+  "settingsHolidaysEnableSwitch": "Afficher les jours fériés",
+  "@settingsHolidaysEnableSwitch": {
+    "description": "Switch activer/désactiver les jours fériés"
+  },
+  "settingsHolidaysCountryTitle": "Pays",
+  "@settingsHolidaysCountryTitle": {
+    "description": "Section choix du pays des jours fériés"
+  },
+  "settingsHolidaysAlsaceTitle": "Option Alsace-Moselle",
+  "@settingsHolidaysAlsaceTitle": {
+    "description": "Switch option régionale Alsace-Moselle"
+  },
+  "settingsHolidaysAlsaceSubtitle": "Ajoute le Vendredi saint et la Saint-Étienne (26 décembre).",
+  "@settingsHolidaysAlsaceSubtitle": {
+    "description": "Description option régionale Alsace-Moselle"
+  },
+  "settingsHolidaysPreviewSection": "JOURS FÉRIÉS {year}",
+  "@settingsHolidaysPreviewSection": {
+    "description": "En-tête aperçu des jours fériés de l'année",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsShowWeekNumbers": "Affichage du numéro de semaine",
+  "@settingsShowWeekNumbers": {
+    "description": "Switch affichage numéro de semaine"
+  },
+  "settingsShowWeekNumbersSubtitle": "Affiche la colonne des semaines ISO en vue Mois.",
+  "@settingsShowWeekNumbersSubtitle": {
+    "description": "Sous-titre affichage numéro de semaine"
+  },
+  "settingsShowImportantDates": "Afficher les dates importantes en vue mensuelle",
+  "@settingsShowImportantDates": {
+    "description": "Switch dates importantes en vue mensuelle"
+  },
+  "settingsFirstDayOfWeek": "Premier jour de la semaine",
+  "@settingsFirstDayOfWeek": {
+    "description": "Option premier jour de la semaine"
+  },
+  "settingsCustomWeekend": "Personnaliser le week-end",
+  "@settingsCustomWeekend": {
+    "description": "Option personnalisation du week-end"
+  },
+  "settingsWeekendNone": "Aucun jour sélectionné",
+  "@settingsWeekendNone": {
+    "description": "Résumé week-end quand 0 jour sélectionné"
+  },
+  "settingsWeekendHelper": "Sélectionnez de 0 à 3 jours teintés dans le calendrier.",
+  "@settingsWeekendHelper": {
+    "description": "Indication nombre de jours sélectionnables pour le week-end"
+  },
+  "settingsWeekendMaxReached": "3 jours maximum",
+  "@settingsWeekendMaxReached": {
+    "description": "Message si l'utilisateur tente de sélectionner plus de 3 jours"
+  },
+  "weekdayMonday": "Lundi",
+  "@weekdayMonday": {
+    "description": "Lundi"
+  },
+  "weekdayTuesday": "Mardi",
+  "@weekdayTuesday": {
+    "description": "Mardi"
+  },
+  "weekdayWednesday": "Mercredi",
+  "@weekdayWednesday": {
+    "description": "Mercredi"
+  },
+  "weekdayThursday": "Jeudi",
+  "@weekdayThursday": {
+    "description": "Jeudi"
+  },
+  "weekdayFriday": "Vendredi",
+  "@weekdayFriday": {
+    "description": "Vendredi"
+  },
+  "weekdaySaturday": "Samedi",
+  "@weekdaySaturday": {
+    "description": "Samedi"
+  },
+  "weekdaySunday": "Dimanche",
+  "@weekdaySunday": {
+    "description": "Dimanche"
+  },
+  "settingsLockTimezone": "Verrouillage fuseau horaire",
+  "@settingsLockTimezone": {
+    "description": "Switch verrouillage fuseau horaire"
+  },
+  "settingsLockTimezoneSubtitle": "Toujours afficher l'heure et la date de l'événement dans le fuseau horaire sélectionné.",
+  "@settingsLockTimezoneSubtitle": {
+    "description": "Sous-titre verrouillage fuseau horaire"
+  },
+  "settingsLockedTimezoneLabel": "Fuseau horaire sélectionné",
+  "@settingsLockedTimezoneLabel": {
+    "description": "Ligne secondaire de sélection du fuseau IANA"
+  },
+  "settingsNotificationsTitle": "Notifications",
+  "@settingsNotificationsTitle": {
+    "description": "Switch global Notifications"
+  },
+  "settingsNotificationsBlockedBanner": "Les notifications sont bloquées par le système. Vos rappels restent visibles dans l'application.",
+  "@settingsNotificationsBlockedBanner": {
+    "description": "Bandeau notifications bloquées par l'OS"
+  },
+  "settingsDefaultReminder": "Rappel par défaut",
+  "@settingsDefaultReminder": {
+    "description": "Option rappel par défaut"
+  },
+  "settingsReminderNone": "Aucun",
+  "@settingsReminderNone": {
+    "description": "Option aucun rappel par défaut"
+  },
+  "settingsAllDayReminder": "Heure de rappel pour les événements d'une journée entière",
+  "@settingsAllDayReminder": {
+    "description": "Option heure de rappel événements journée entière"
+  },
+  "settingsAllDaySameDay": "Le jour même",
+  "@settingsAllDaySameDay": {
+    "description": "Rappel journée entière le jour même"
+  },
+  "settingsAllDayOneDayBefore": "1 jour avant",
+  "@settingsAllDayOneDayBefore": {
+    "description": "Rappel journée entière 1 jour avant"
+  },
+  "settingsAllDayTwoDaysBefore": "2 jours avant",
+  "@settingsAllDayTwoDaysBefore": {
+    "description": "Rappel journée entière 2 jours avant"
+  },
+  "settingsAllDayReminderSummary": "{dayLabel} ({time})",
+  "@settingsAllDayReminderSummary": {
+    "description": "Résumé rappel journée entière",
+    "placeholders": {
+      "dayLabel": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAllDayReminderTimeLabel": "Heure du rappel",
+  "@settingsAllDayReminderTimeLabel": {
+    "description": "Libellé sélecteur d'heure de rappel journée entière"
+  },
+  "settingsContactsData": "Données de contact",
+  "@settingsContactsData": {
+    "description": "Switch Données de contact"
+  },
+  "settingsContactsDataSubtitle": "Affiche les anniversaires des contacts et les détails des participants dans les événements de l'Agenda.",
+  "@settingsContactsDataSubtitle": {
+    "description": "Sous-titre Données de contact"
+  },
+  "settingsWeatherTitle": "Météo (Ma journée)",
+  "@settingsWeatherTitle": {
+    "description": "Entrée Météo dans Paramètres"
+  },
+  "settingsWeatherGpsMode": "Position automatique (GPS)",
+  "@settingsWeatherGpsMode": {
+    "description": "Option météo GPS"
+  },
+  "settingsWeatherGpsSubtitle": "Utilise votre position approximative pour afficher la météo locale.",
+  "@settingsWeatherGpsSubtitle": {
+    "description": "Sous-titre option météo GPS"
+  },
+  "settingsWeatherManualMode": "Ville manuelle",
+  "@settingsWeatherManualMode": {
+    "description": "Option météo ville manuelle"
+  },
+  "settingsWeatherManualUnset": "Aucune ville configurée",
+  "@settingsWeatherManualUnset": {
+    "description": "Ville manuelle non configurée"
+  },
+  "settingsWeatherModeSection": "LOCALISATION MÉTÉO",
+  "@settingsWeatherModeSection": {
+    "description": "En-tête section localisation météo"
+  },
+  "settingsWeatherUnitSection": "UNITÉ DE TEMPÉRATURE",
+  "@settingsWeatherUnitSection": {
+    "description": "En-tête section unité de température"
+  },
+  "settingsWeatherGpsDeniedHint": "Localisation refusée — choisissez une ville manuellement ci-dessous.",
+  "@settingsWeatherGpsDeniedHint": {
+    "description": "Bandeau repli ville manuelle si GPS refusé"
+  },
+  "settingsWeatherSummaryGps": "GPS · {unit}",
+  "@settingsWeatherSummaryGps": {
+    "description": "Résumé météo GPS dans Paramètres",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsWeatherSummaryCity": "{city} · {unit}",
+  "@settingsWeatherSummaryCity": {
+    "description": "Résumé météo ville manuelle dans Paramètres",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsThemeTitle": "Thème",
+  "@settingsThemeTitle": {
+    "description": "Option Thème"
+  },
+  "settingsThemeSystem": "Système",
+  "@settingsThemeSystem": {
+    "description": "Thème Système"
+  },
+  "settingsThemeLight": "Clair",
+  "@settingsThemeLight": {
+    "description": "Thème Clair"
+  },
+  "settingsThemeDark": "Sombre",
+  "@settingsThemeDark": {
+    "description": "Thème Sombre"
+  },
+  "settingsLanguageTitle": "Langue",
+  "@settingsLanguageTitle": {
+    "description": "Option Langue"
+  },
+  "settingsLanguageFrench": "Français",
+  "@settingsLanguageFrench": {
+    "description": "Langue Français"
+  },
+  "settingsLanguageEnglish": "English",
+  "@settingsLanguageEnglish": {
+    "description": "Langue English"
+  },
+  "settingsAboutVersion": "Version",
+  "@settingsAboutVersion": {
+    "description": "Libellé version dans À propos"
+  },
+  "settingsAboutVersionValue": "Ok-Agenda v1.0.0",
+  "@settingsAboutVersionValue": {
+    "description": "Valeur version de l'application"
+  },
+  "settingsAboutLicenseTitle": "Licence",
+  "@settingsAboutLicenseTitle": {
+    "description": "Libellé Licence dans À propos"
+  },
+  "settingsAboutLicenseValue": "Open Source — EUPL-1.2",
+  "@settingsAboutLicenseValue": {
+    "description": "Valeur Licence EUPL-1.2"
+  },
+  "settingsAboutLicenseSubtitle": "European Union Public Licence v1.2",
+  "@settingsAboutLicenseSubtitle": {
+    "description": "Sous-titre Licence EUPL-1.2"
+  },
+  "settingsAboutSourceRepoTitle": "Dépôt source public",
+  "@settingsAboutSourceRepoTitle": {
+    "description": "Libellé lien vers le dépôt source"
+  },
+  "settingsAboutSourceRepoCopied": "URL du dépôt copiée",
+  "@settingsAboutSourceRepoCopied": {
+    "description": "Confirmation copie URL du dépôt"
+  },
+  "settingsAboutOpenMeteoTitle": "Attribution Open-Meteo",
+  "@settingsAboutOpenMeteoTitle": {
+    "description": "Titre attribution Open-Meteo"
+  },
+  "settingsAboutOpenMeteoSubtitle": "Données météo fournies par Open-Meteo.com sous licence CC BY 4.0.",
+  "@settingsAboutOpenMeteoSubtitle": {
+    "description": "Texte attribution Open-Meteo CC BY 4.0"
+  },
+  "settingsAboutThirdPartyLicenses": "Licences tierces",
+  "@settingsAboutThirdPartyLicenses": {
+    "description": "Entrée showLicensePage"
+  },
+  "settingsAboutThirdPartySubtitle": "Packages open-source intégrés dans Ok-Agenda",
+  "@settingsAboutThirdPartySubtitle": {
+    "description": "Sous-titre showLicensePage"
+  },
+  "settingsEuplViewerTitle": "Licence EUPL-1.2",
+  "@settingsEuplViewerTitle": {
+    "description": "Titre de l'écran affichant le texte complet EUPL-1.2"
   }
 }

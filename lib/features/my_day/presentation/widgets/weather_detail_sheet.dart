@@ -89,7 +89,7 @@ class _WeatherDetailSheetState extends ConsumerState<WeatherDetailSheet> {
 
   void _openSettings() {
     Navigator.of(context).pop();
-    context.push('/settings');
+    context.push('/settings/weather');
   }
 
   @override

@@ -189,9 +189,7 @@ class _TaskQuickAddSheetState extends ConsumerState<TaskQuickAddSheet> {
               _dueDateLocal!.year,
               _dueDateLocal!.month,
               _dueDateLocal!.day,
-              mins ~/ 60,
-              mins % 60,
-            ).toUtc();
+            ).add(Duration(minutes: mins)).toUtc();
           }
         }
       }

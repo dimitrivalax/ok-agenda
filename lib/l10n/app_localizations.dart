@@ -2407,6 +2407,726 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Conditions variables'**
   String get weatherWmoUnknown;
+
+  /// Bouton Continuer dans une boîte explicative de permission
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get permissionContinue;
+
+  /// Bouton pour ouvrir les réglages système OS
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les réglages'**
+  String get permissionOpenSettings;
+
+  /// Titre explication permission Calendrier
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès aux agendas'**
+  String get permissionCalendarTitle;
+
+  /// Explication préalable avant la demande de permission Calendrier
+  ///
+  /// In fr, this message translates to:
+  /// **'Ok-Agenda peut synchroniser vos agendas Google, iCloud ou Exchange avec l\'appareil.'**
+  String get permissionCalendarRationale;
+
+  /// Message de dégradation gracieuse si permission Calendrier refusée
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'application fonctionne à 100 % avec vos agendas locaux (Mon agenda). Vous pouvez activer la synchronisation plus tard dans les réglages.'**
+  String get permissionCalendarDeniedFallback;
+
+  /// Titre explication permission Notifications
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications et rappels'**
+  String get permissionNotificationsTitle;
+
+  /// Explication préalable avant la demande de permission Notifications
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorisez les notifications pour recevoir vos rappels d\'événements, de tâches et de notes à l\'heure exacte.'**
+  String get permissionNotificationsRationale;
+
+  /// Message de dégradation gracieuse si permission Notifications refusée
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos rappels restent visibles dans le Calendrier et Ma journée. Activez les notifications système pour recevoir des alertes.'**
+  String get permissionNotificationsDeniedFallback;
+
+  /// Titre explication permission Localisation
+  ///
+  /// In fr, this message translates to:
+  /// **'Localisation pour la météo'**
+  String get permissionLocationTitle;
+
+  /// Explication préalable avant la demande de permission Localisation
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre position approximative permet d\'afficher la météo locale dans Ma journée.'**
+  String get permissionLocationRationale;
+
+  /// Message de dégradation gracieuse si permission Localisation refusée
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pouvez choisir une ville manuellement pour afficher la météo.'**
+  String get permissionLocationDeniedFallback;
+
+  /// Titre explication permission Contacts
+  ///
+  /// In fr, this message translates to:
+  /// **'Données de contact'**
+  String get permissionContactsTitle;
+
+  /// Explication préalable avant la demande de permission Contacts
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorisez l\'accès aux contacts pour afficher les anniversaires dans l\'agenda et suggérer des participants.'**
+  String get permissionContactsRationale;
+
+  /// Message de dégradation gracieuse si permission Contacts refusée
+  ///
+  /// In fr, this message translates to:
+  /// **'Les données de contact restent désactivées. Vous pouvez toujours saisir manuellement une adresse e-mail pour les participants.'**
+  String get permissionContactsDeniedFallback;
+
+  /// Titre explication permission Photos/Caméra
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos et caméra'**
+  String get permissionPhotosTitle;
+
+  /// Explication préalable avant la demande de permission Photos/Caméra
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorisez l\'accès aux photos ou à la caméra pour joindre une image locale à vos événements et notes.'**
+  String get permissionPhotosRationale;
+
+  /// Message de dégradation gracieuse si permission Photos/Caméra refusée
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez les réglages système pour autoriser l\'accès. Votre note ou événement reste modifiable sans image.'**
+  String get permissionPhotosDeniedFallback;
+
+  /// Placeholder du champ de recherche unifiée
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get searchHint;
+
+  /// Infobulle du bouton effacer dans la recherche
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer la recherche'**
+  String get searchClear;
+
+  /// Infobulle du bouton retour
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get searchBack;
+
+  /// Onglet Événements dans la recherche unifiée
+  ///
+  /// In fr, this message translates to:
+  /// **'Événements'**
+  String get searchTabEvents;
+
+  /// Onglet À faire dans la recherche unifiée
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire'**
+  String get searchTabTasks;
+
+  /// Onglet Notes dans la recherche unifiée
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes'**
+  String get searchTabNotes;
+
+  /// Libellé d'onglet de recherche avec compteur
+  ///
+  /// In fr, this message translates to:
+  /// **'{label} ({count})'**
+  String searchTabWithCount(String label, int count);
+
+  /// Titre section recherches récentes
+  ///
+  /// In fr, this message translates to:
+  /// **'RECHERCHES RÉCENTES'**
+  String get searchRecentTitle;
+
+  /// Action effacer toutes les recherches récentes
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout effacer'**
+  String get searchClearRecent;
+
+  /// Label accessibilité suppression d'une recherche récente
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette recherche récente'**
+  String get searchRemoveRecent;
+
+  /// Titre section prochains éléments avant saisie
+  ///
+  /// In fr, this message translates to:
+  /// **'À VENIR'**
+  String get searchUpcomingTitle;
+
+  /// Titre section notes récentes avant saisie
+  ///
+  /// In fr, this message translates to:
+  /// **'NOTES RÉCENTES'**
+  String get searchRecentNotesTitle;
+
+  /// Message état vide lorsqu'une requête ne renvoie aucun résultat
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat pour « {query} »'**
+  String searchNoResults(String query);
+
+  /// Message d'accueil recherche quand aucun élément à venir
+  ///
+  /// In fr, this message translates to:
+  /// **'Tapez un mot-clé pour rechercher dans vos événements, tâches et notes.'**
+  String get searchEmptyUpcoming;
+
+  /// Indication d'une correspondance dans une sous-tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Sous-tâche : {title}'**
+  String searchSubtaskMatch(String title);
+
+  /// Section 1 des Paramètres
+  ///
+  /// In fr, this message translates to:
+  /// **'AGENDAS & JOURS FÉRIÉS'**
+  String get settingsSectionCalendarsHolidays;
+
+  /// Section 2 des Paramètres
+  ///
+  /// In fr, this message translates to:
+  /// **'PARAMÈTRES D\'AFFICHAGE DE L\'AGENDA'**
+  String get settingsSectionCalendarDisplay;
+
+  /// Section 3 des Paramètres
+  ///
+  /// In fr, this message translates to:
+  /// **'FUSEAU HORAIRE'**
+  String get settingsSectionTimezone;
+
+  /// Section 4 des Paramètres
+  ///
+  /// In fr, this message translates to:
+  /// **'PARAMÈTRES DE RAPPEL'**
+  String get settingsSectionReminders;
+
+  /// Section 5 des Paramètres
+  ///
+  /// In fr, this message translates to:
+  /// **'CONTACTS & MÉTÉO'**
+  String get settingsSectionContactsWeather;
+
+  /// Section 6 des Paramètres
+  ///
+  /// In fr, this message translates to:
+  /// **'APPARENCE & LANGUE'**
+  String get settingsSectionAppearanceLanguage;
+
+  /// Section 7 des Paramètres
+  ///
+  /// In fr, this message translates to:
+  /// **'À PROPOS & LICENCE OPEN SOURCE'**
+  String get settingsSectionAbout;
+
+  /// Entrée Comptes et agendas dans Paramètres
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes et agendas'**
+  String get settingsAccountsCalendars;
+
+  /// Compteur d'agendas configurés
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 agenda} other{{count} agendas}}'**
+  String settingsCalendarsCount(int count);
+
+  /// Entrée Jours fériés dans Paramètres
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours fériés nationaux/régionaux'**
+  String get settingsHolidaysTitle;
+
+  /// État jours fériés désactivés
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivés'**
+  String get settingsHolidaysDisabled;
+
+  /// Libellé pays France
+  ///
+  /// In fr, this message translates to:
+  /// **'France'**
+  String get settingsHolidaysFrance;
+
+  /// Libellé pays France avec option Alsace-Moselle
+  ///
+  /// In fr, this message translates to:
+  /// **'France (Alsace-Moselle)'**
+  String get settingsHolidaysFranceAlsace;
+
+  /// Section agendas natifs dans /settings/calendars
+  ///
+  /// In fr, this message translates to:
+  /// **'AGENDAS NATIFS SYNCHRONISÉS'**
+  String get settingsNativeCalendarsSection;
+
+  /// Section agendas locaux dans /settings/calendars
+  ///
+  /// In fr, this message translates to:
+  /// **'AGENDAS LOCAUX'**
+  String get settingsLocalCalendarsSection;
+
+  /// Message état vide agendas natifs
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun agenda natif synchronisé. Vos agendas locaux fonctionnent 100 % hors-ligne.'**
+  String get settingsNoNativeCalendars;
+
+  /// Badge agenda par défaut
+  ///
+  /// In fr, this message translates to:
+  /// **'Par défaut'**
+  String get settingsCalendarDefaultBadge;
+
+  /// État agenda natif synchronisé
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchronisé'**
+  String get settingsCalendarNativeSynced;
+
+  /// Bouton ajout d'un agenda local
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un agenda local'**
+  String get settingsAddLocalCalendar;
+
+  /// Titre édition d'un agenda local
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'agenda local'**
+  String get settingsEditLocalCalendar;
+
+  /// Placeholder nom d'agenda local
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de l\'agenda'**
+  String get settingsCalendarNameHint;
+
+  /// Switch définir agenda local par défaut
+  ///
+  /// In fr, this message translates to:
+  /// **'Définir par défaut'**
+  String get settingsCalendarSetDefault;
+
+  /// Confirmation suppression agenda local
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l\'agenda local « {name} » ? Ses événements seront également supprimés.'**
+  String settingsCalendarDeleteConfirm(String name);
+
+  /// Bouton autoriser permission calendrier
+  ///
+  /// In fr, this message translates to:
+  /// **'Autoriser l\'accès aux agendas'**
+  String get settingsAuthorizeCalendarAccess;
+
+  /// Switch activer/désactiver les jours fériés
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher les jours fériés'**
+  String get settingsHolidaysEnableSwitch;
+
+  /// Section choix du pays des jours fériés
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays'**
+  String get settingsHolidaysCountryTitle;
+
+  /// Switch option régionale Alsace-Moselle
+  ///
+  /// In fr, this message translates to:
+  /// **'Option Alsace-Moselle'**
+  String get settingsHolidaysAlsaceTitle;
+
+  /// Description option régionale Alsace-Moselle
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoute le Vendredi saint et la Saint-Étienne (26 décembre).'**
+  String get settingsHolidaysAlsaceSubtitle;
+
+  /// En-tête aperçu des jours fériés de l'année
+  ///
+  /// In fr, this message translates to:
+  /// **'JOURS FÉRIÉS {year}'**
+  String settingsHolidaysPreviewSection(int year);
+
+  /// Switch affichage numéro de semaine
+  ///
+  /// In fr, this message translates to:
+  /// **'Affichage du numéro de semaine'**
+  String get settingsShowWeekNumbers;
+
+  /// Sous-titre affichage numéro de semaine
+  ///
+  /// In fr, this message translates to:
+  /// **'Affiche la colonne des semaines ISO en vue Mois.'**
+  String get settingsShowWeekNumbersSubtitle;
+
+  /// Switch dates importantes en vue mensuelle
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher les dates importantes en vue mensuelle'**
+  String get settingsShowImportantDates;
+
+  /// Option premier jour de la semaine
+  ///
+  /// In fr, this message translates to:
+  /// **'Premier jour de la semaine'**
+  String get settingsFirstDayOfWeek;
+
+  /// Option personnalisation du week-end
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnaliser le week-end'**
+  String get settingsCustomWeekend;
+
+  /// Résumé week-end quand 0 jour sélectionné
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun jour sélectionné'**
+  String get settingsWeekendNone;
+
+  /// Indication nombre de jours sélectionnables pour le week-end
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez de 0 à 3 jours teintés dans le calendrier.'**
+  String get settingsWeekendHelper;
+
+  /// Message si l'utilisateur tente de sélectionner plus de 3 jours
+  ///
+  /// In fr, this message translates to:
+  /// **'3 jours maximum'**
+  String get settingsWeekendMaxReached;
+
+  /// Lundi
+  ///
+  /// In fr, this message translates to:
+  /// **'Lundi'**
+  String get weekdayMonday;
+
+  /// Mardi
+  ///
+  /// In fr, this message translates to:
+  /// **'Mardi'**
+  String get weekdayTuesday;
+
+  /// Mercredi
+  ///
+  /// In fr, this message translates to:
+  /// **'Mercredi'**
+  String get weekdayWednesday;
+
+  /// Jeudi
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeudi'**
+  String get weekdayThursday;
+
+  /// Vendredi
+  ///
+  /// In fr, this message translates to:
+  /// **'Vendredi'**
+  String get weekdayFriday;
+
+  /// Samedi
+  ///
+  /// In fr, this message translates to:
+  /// **'Samedi'**
+  String get weekdaySaturday;
+
+  /// Dimanche
+  ///
+  /// In fr, this message translates to:
+  /// **'Dimanche'**
+  String get weekdaySunday;
+
+  /// Switch verrouillage fuseau horaire
+  ///
+  /// In fr, this message translates to:
+  /// **'Verrouillage fuseau horaire'**
+  String get settingsLockTimezone;
+
+  /// Sous-titre verrouillage fuseau horaire
+  ///
+  /// In fr, this message translates to:
+  /// **'Toujours afficher l\'heure et la date de l\'événement dans le fuseau horaire sélectionné.'**
+  String get settingsLockTimezoneSubtitle;
+
+  /// Ligne secondaire de sélection du fuseau IANA
+  ///
+  /// In fr, this message translates to:
+  /// **'Fuseau horaire sélectionné'**
+  String get settingsLockedTimezoneLabel;
+
+  /// Switch global Notifications
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotificationsTitle;
+
+  /// Bandeau notifications bloquées par l'OS
+  ///
+  /// In fr, this message translates to:
+  /// **'Les notifications sont bloquées par le système. Vos rappels restent visibles dans l\'application.'**
+  String get settingsNotificationsBlockedBanner;
+
+  /// Option rappel par défaut
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel par défaut'**
+  String get settingsDefaultReminder;
+
+  /// Option aucun rappel par défaut
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun'**
+  String get settingsReminderNone;
+
+  /// Option heure de rappel événements journée entière
+  ///
+  /// In fr, this message translates to:
+  /// **'Heure de rappel pour les événements d\'une journée entière'**
+  String get settingsAllDayReminder;
+
+  /// Rappel journée entière le jour même
+  ///
+  /// In fr, this message translates to:
+  /// **'Le jour même'**
+  String get settingsAllDaySameDay;
+
+  /// Rappel journée entière 1 jour avant
+  ///
+  /// In fr, this message translates to:
+  /// **'1 jour avant'**
+  String get settingsAllDayOneDayBefore;
+
+  /// Rappel journée entière 2 jours avant
+  ///
+  /// In fr, this message translates to:
+  /// **'2 jours avant'**
+  String get settingsAllDayTwoDaysBefore;
+
+  /// Résumé rappel journée entière
+  ///
+  /// In fr, this message translates to:
+  /// **'{dayLabel} ({time})'**
+  String settingsAllDayReminderSummary(String dayLabel, String time);
+
+  /// Libellé sélecteur d'heure de rappel journée entière
+  ///
+  /// In fr, this message translates to:
+  /// **'Heure du rappel'**
+  String get settingsAllDayReminderTimeLabel;
+
+  /// Switch Données de contact
+  ///
+  /// In fr, this message translates to:
+  /// **'Données de contact'**
+  String get settingsContactsData;
+
+  /// Sous-titre Données de contact
+  ///
+  /// In fr, this message translates to:
+  /// **'Affiche les anniversaires des contacts et les détails des participants dans les événements de l\'Agenda.'**
+  String get settingsContactsDataSubtitle;
+
+  /// Entrée Météo dans Paramètres
+  ///
+  /// In fr, this message translates to:
+  /// **'Météo (Ma journée)'**
+  String get settingsWeatherTitle;
+
+  /// Option météo GPS
+  ///
+  /// In fr, this message translates to:
+  /// **'Position automatique (GPS)'**
+  String get settingsWeatherGpsMode;
+
+  /// Sous-titre option météo GPS
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilise votre position approximative pour afficher la météo locale.'**
+  String get settingsWeatherGpsSubtitle;
+
+  /// Option météo ville manuelle
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville manuelle'**
+  String get settingsWeatherManualMode;
+
+  /// Ville manuelle non configurée
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune ville configurée'**
+  String get settingsWeatherManualUnset;
+
+  /// En-tête section localisation météo
+  ///
+  /// In fr, this message translates to:
+  /// **'LOCALISATION MÉTÉO'**
+  String get settingsWeatherModeSection;
+
+  /// En-tête section unité de température
+  ///
+  /// In fr, this message translates to:
+  /// **'UNITÉ DE TEMPÉRATURE'**
+  String get settingsWeatherUnitSection;
+
+  /// Bandeau repli ville manuelle si GPS refusé
+  ///
+  /// In fr, this message translates to:
+  /// **'Localisation refusée — choisissez une ville manuellement ci-dessous.'**
+  String get settingsWeatherGpsDeniedHint;
+
+  /// Résumé météo GPS dans Paramètres
+  ///
+  /// In fr, this message translates to:
+  /// **'GPS · {unit}'**
+  String settingsWeatherSummaryGps(String unit);
+
+  /// Résumé météo ville manuelle dans Paramètres
+  ///
+  /// In fr, this message translates to:
+  /// **'{city} · {unit}'**
+  String settingsWeatherSummaryCity(String city, String unit);
+
+  /// Option Thème
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème'**
+  String get settingsThemeTitle;
+
+  /// Thème Système
+  ///
+  /// In fr, this message translates to:
+  /// **'Système'**
+  String get settingsThemeSystem;
+
+  /// Thème Clair
+  ///
+  /// In fr, this message translates to:
+  /// **'Clair'**
+  String get settingsThemeLight;
+
+  /// Thème Sombre
+  ///
+  /// In fr, this message translates to:
+  /// **'Sombre'**
+  String get settingsThemeDark;
+
+  /// Option Langue
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get settingsLanguageTitle;
+
+  /// Langue Français
+  ///
+  /// In fr, this message translates to:
+  /// **'Français'**
+  String get settingsLanguageFrench;
+
+  /// Langue English
+  ///
+  /// In fr, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEnglish;
+
+  /// Libellé version dans À propos
+  ///
+  /// In fr, this message translates to:
+  /// **'Version'**
+  String get settingsAboutVersion;
+
+  /// Valeur version de l'application
+  ///
+  /// In fr, this message translates to:
+  /// **'Ok-Agenda v1.0.0'**
+  String get settingsAboutVersionValue;
+
+  /// Libellé Licence dans À propos
+  ///
+  /// In fr, this message translates to:
+  /// **'Licence'**
+  String get settingsAboutLicenseTitle;
+
+  /// Valeur Licence EUPL-1.2
+  ///
+  /// In fr, this message translates to:
+  /// **'Open Source — EUPL-1.2'**
+  String get settingsAboutLicenseValue;
+
+  /// Sous-titre Licence EUPL-1.2
+  ///
+  /// In fr, this message translates to:
+  /// **'European Union Public Licence v1.2'**
+  String get settingsAboutLicenseSubtitle;
+
+  /// Libellé lien vers le dépôt source
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépôt source public'**
+  String get settingsAboutSourceRepoTitle;
+
+  /// Confirmation copie URL du dépôt
+  ///
+  /// In fr, this message translates to:
+  /// **'URL du dépôt copiée'**
+  String get settingsAboutSourceRepoCopied;
+
+  /// Titre attribution Open-Meteo
+  ///
+  /// In fr, this message translates to:
+  /// **'Attribution Open-Meteo'**
+  String get settingsAboutOpenMeteoTitle;
+
+  /// Texte attribution Open-Meteo CC BY 4.0
+  ///
+  /// In fr, this message translates to:
+  /// **'Données météo fournies par Open-Meteo.com sous licence CC BY 4.0.'**
+  String get settingsAboutOpenMeteoSubtitle;
+
+  /// Entrée showLicensePage
+  ///
+  /// In fr, this message translates to:
+  /// **'Licences tierces'**
+  String get settingsAboutThirdPartyLicenses;
+
+  /// Sous-titre showLicensePage
+  ///
+  /// In fr, this message translates to:
+  /// **'Packages open-source intégrés dans Ok-Agenda'**
+  String get settingsAboutThirdPartySubtitle;
+
+  /// Titre de l'écran affichant le texte complet EUPL-1.2
+  ///
+  /// In fr, this message translates to:
+  /// **'Licence EUPL-1.2'**
+  String get settingsEuplViewerTitle;
 }
 
 class _AppLocalizationsDelegate

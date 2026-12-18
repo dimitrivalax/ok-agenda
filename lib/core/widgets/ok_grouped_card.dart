@@ -37,11 +37,10 @@ class OkGroupedCard extends StatelessWidget {
       }
     }
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-      ),
+    return Material(
+      color: colors.surface,
+      borderRadius: BorderRadius.circular(AppRadius.card),
+      clipBehavior: Clip.antiAlias,
       child: Padding(
         padding: padding,
         child: Column(
