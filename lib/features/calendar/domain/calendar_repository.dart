@@ -28,6 +28,48 @@ final class CalendarItemsFilter {
   /// Optional explicit override of visible calendar IDs.
   /// When `null`, visibility comes from `local_calendars.is_visible`.
   final Set<String>? visibleCalendarIds;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! CalendarItemsFilter) {
+      return false;
+    }
+    if (other.showIgnoredEvents != showIgnoredEvents ||
+        other.showTasks != showTasks ||
+        other.showNotes != showNotes ||
+        other.showHolidays != showHolidays ||
+        other.holidayCountryCode != holidayCountryCode ||
+        other.holidayRegionCode != holidayRegionCode ||
+        other.showContactBirthdays != showContactBirthdays) {
+      return false;
+    }
+    final a = visibleCalendarIds;
+    final b = other.visibleCalendarIds;
+    if (a == null && b == null) {
+      return true;
+    }
+    if (a == null || b == null || a.length != b.length) {
+      return false;
+    }
+    return a.containsAll(b);
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    showIgnoredEvents,
+    showTasks,
+    showNotes,
+    showHolidays,
+    holidayCountryCode,
+    holidayRegionCode,
+    showContactBirthdays,
+    visibleCalendarIds == null
+        ? null
+        : Object.hashAllUnordered(visibleCalendarIds!),
+  );
 }
 
 /// Outcome of a hybrid native-to-local calendar reconciliation pass.

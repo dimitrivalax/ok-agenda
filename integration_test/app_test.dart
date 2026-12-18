@@ -36,6 +36,13 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const ValueKey('bootstrap_title')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('nav_tab_calendar')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey<String>('calendar_view_month')),
+      findsOneWidget,
+    );
   });
 }

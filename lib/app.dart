@@ -2,10 +2,13 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ok_agenda/core/router/app_router.dart';
+import 'package:ok_agenda/core/theme/app_theme.dart';
 import 'package:ok_agenda/features/settings/presentation/settings_providers.dart';
+import 'package:ok_agenda/l10n/app_localizations.dart';
 
-/// Root widget for Ok-Agenda, driven reactively by [appThemeModeProvider]
-/// and [appLocaleProvider].
+/// Root widget for Ok-Agenda, driven reactively by [appThemeModeProvider],
+/// [appLocaleProvider], and [appRouterProvider].
 class OkAgendaApp extends ConsumerWidget {
   const OkAgendaApp({super.key});
 
@@ -13,37 +16,21 @@ class OkAgendaApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(appThemeModeProvider);
     final locale = ref.watch(appLocaleProvider);
+    final router = ref.watch(appRouterProvider);
 
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Ok-Agenda',
       debugShowCheckedModeBanner: false,
       themeMode: themeMode,
       locale: locale,
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      supportedLocales: const [Locale('fr'), Locale('en')],
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFF2542D)),
-        useMaterial3: true,
-      ),
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFFF6E4A),
-          brightness: Brightness.dark,
-        ),
-        useMaterial3: true,
-      ),
-      home: const _BootstrapScreen(),
-    );
-  }
-}
-
-class _BootstrapScreen extends StatelessWidget {
-  const _BootstrapScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text('Ok-Agenda', key: ValueKey('bootstrap_title'))),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      routerConfig: router,
     );
   }
 }

@@ -1,0 +1,302 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Ok-Agenda",
+  "@appTitle": {
+    "description": "Nom de l'application"
+  },
+  "navEvents": "Événements",
+  "@navEvents": {
+    "description": "Onglet Calendrier / Événements de la barre de navigation inférieure"
+  },
+  "navMyDay": "Ma journée",
+  "@navMyDay": {
+    "description": "Onglet Ma journée de la barre de navigation inférieure"
+  },
+  "navTasks": "À faire",
+  "@navTasks": {
+    "description": "Onglet À faire de la barre de navigation inférieure"
+  },
+  "navNotes": "Notes",
+  "@navNotes": {
+    "description": "Onglet Notes de la barre de navigation inférieure"
+  },
+  "calendarViewYear": "Année",
+  "@calendarViewYear": {
+    "description": "Segment vue Année"
+  },
+  "calendarViewMonth": "Mois",
+  "@calendarViewMonth": {
+    "description": "Segment vue Mois"
+  },
+  "calendarViewWeek": "Semaine",
+  "@calendarViewWeek": {
+    "description": "Segment vue Semaine"
+  },
+  "calendarViewDay": "Jour",
+  "@calendarViewDay": {
+    "description": "Segment vue Jour"
+  },
+  "calendarViewAgenda": "Événements",
+  "@calendarViewAgenda": {
+    "description": "Segment vue liste Événements"
+  },
+  "actionSearch": "Rechercher",
+  "@actionSearch": {
+    "description": "Infobulle / label du bouton Rechercher"
+  },
+  "actionFilter": "Filtrer",
+  "@actionFilter": {
+    "description": "Infobulle / label du bouton Filtrer"
+  },
+  "actionMore": "Plus d'options",
+  "@actionMore": {
+    "description": "Infobulle / label du menu Plus d'options"
+  },
+  "actionAdd": "Ajouter",
+  "@actionAdd": {
+    "description": "Label d'accessibilité du bouton flottant Ajouter"
+  },
+  "actionCancel": "Annuler",
+  "@actionCancel": {
+    "description": "Bouton Annuler"
+  },
+  "actionOk": "OK",
+  "@actionOk": {
+    "description": "Bouton OK"
+  },
+  "today": "Aujourd'hui",
+  "@today": {
+    "description": "Libellé Aujourd'hui"
+  },
+  "tomorrow": "Demain",
+  "@tomorrow": {
+    "description": "Libellé Demain"
+  },
+  "yesterday": "Hier",
+  "@yesterday": {
+    "description": "Libellé Hier"
+  },
+  "allDay": "Journée entière",
+  "@allDay": {
+    "description": "Libellé événement journée entière"
+  },
+  "noEvents": "Aucun événement",
+  "@noEvents": {
+    "description": "État vide lorsqu'aucun élément n'est prévu ce jour"
+  },
+  "calendarGoToToday": "Aller à aujourd'hui",
+  "@calendarGoToToday": {
+    "description": "Action menu contextuel Aller à aujourd'hui"
+  },
+  "calendarSyncNow": "Synchroniser maintenant",
+  "@calendarSyncNow": {
+    "description": "Action menu contextuel Synchroniser maintenant"
+  },
+  "calendarManageCalendars": "Gérer les agendas",
+  "@calendarManageCalendars": {
+    "description": "Action menu contextuel Gérer les agendas"
+  },
+  "settingsTitle": "Paramètres",
+  "@settingsTitle": {
+    "description": "Titre Paramètres"
+  },
+  "searchTitle": "Recherche",
+  "@searchTitle": {
+    "description": "Titre Recherche"
+  },
+  "calendarSelectMonthYear": "Sélectionner le mois et l'année",
+  "@calendarSelectMonthYear": {
+    "description": "Titre du sélecteur rapide mois/année"
+  },
+  "calendarPreviousYear": "Année précédente",
+  "@calendarPreviousYear": {
+    "description": "Label accessibilité année précédente"
+  },
+  "calendarNextYear": "Année suivante",
+  "@calendarNextYear": {
+    "description": "Label accessibilité année suivante"
+  },
+  "calendarSyncCompleted": "Synchronisation terminée",
+  "@calendarSyncCompleted": {
+    "description": "Message après synchronisation native réussie"
+  },
+  "calendarSyncPermissionDenied": "Accès aux agendas natifs non autorisé",
+  "@calendarSyncPermissionDenied": {
+    "description": "Message si la permission calendrier est refusée"
+  },
+  "calendarSyncFailed": "Échec de la synchronisation",
+  "@calendarSyncFailed": {
+    "description": "Message d'erreur générique de synchronisation"
+  },
+  "filterShowAllEvents": "Afficher tous les événements",
+  "@filterShowAllEvents": {
+    "description": "Option filtre afficher tous les événements"
+  },
+  "filterHideIgnoredEvents": "Masquer les événements ignorés",
+  "@filterHideIgnoredEvents": {
+    "description": "Option filtre masquer les événements ignorés"
+  },
+  "filterShowTasks": "Afficher les tâches",
+  "@filterShowTasks": {
+    "description": "Option filtre afficher les tâches"
+  },
+  "filterHideTasks": "Masquer les tâches",
+  "@filterHideTasks": {
+    "description": "Option filtre masquer les tâches"
+  },
+  "filterShowNotes": "Afficher les notes",
+  "@filterShowNotes": {
+    "description": "Option filtre afficher les notes avec rappel"
+  },
+  "filterHideNotes": "Masquer les notes",
+  "@filterHideNotes": {
+    "description": "Option filtre masquer les notes avec rappel"
+  },
+  "filterCalendarsSection": "Agendas",
+  "@filterCalendarsSection": {
+    "description": "En-tête section Agendas dans le menu Filtre"
+  },
+  "weekNumberSuffix": "S",
+  "@weekNumberSuffix": {
+    "description": "Suffixe compact du numéro de semaine dans la vue Semaine (ex. 51 S)"
+  },
+  "weekNumberSemantic": "Semaine {weekNumber}",
+  "@weekNumberSemantic": {
+    "description": "Label sémantique d'un numéro de semaine",
+    "placeholders": {
+      "weekNumber": {
+        "type": "int"
+      }
+    }
+  },
+  "weekRotationTipMessage": "Vous pouvez faire pivoter l'appareil pour avoir une vue détaillée de votre semaine.",
+  "@weekRotationTipMessage": {
+    "description": "Message de la modale d'astuce rotation en vue Semaine"
+  },
+  "agendaEventsAfter": "Évènements après le {date}",
+  "@agendaEventsAfter": {
+    "description": "Bouton de pagination future en bas de la vue Événements",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "monthDrawerHandleSemantic": "Redimensionner la liste du jour",
+  "@monthDrawerHandleSemantic": {
+    "description": "Label sémantique de la poignée du tiroir mensuel"
+  },
+  "allDayToggleExpand": "Afficher tous les éléments journée entière",
+  "@allDayToggleExpand": {
+    "description": "Label sémantique pour déplier le bandeau journée entière"
+  },
+  "allDayToggleCollapse": "Replier le bandeau journée entière",
+  "@allDayToggleCollapse": {
+    "description": "Label sémantique pour replier le bandeau journée entière"
+  },
+  "recurrenceDaily": "Tous les jours",
+  "@recurrenceDaily": {
+    "description": "Libellé récurrence quotidienne"
+  },
+  "recurrenceWeekly": "Toutes les semaines",
+  "@recurrenceWeekly": {
+    "description": "Libellé récurrence hebdomadaire"
+  },
+  "recurrenceMonthly": "Tous les mois",
+  "@recurrenceMonthly": {
+    "description": "Libellé récurrence mensuelle"
+  },
+  "recurrenceYearly": "Tous les ans",
+  "@recurrenceYearly": {
+    "description": "Libellé récurrence annuelle"
+  },
+  "recurrenceEveryNDays": "Tous les {count} jours",
+  "@recurrenceEveryNDays": {
+    "description": "Libellé récurrence tous les N jours",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceEveryNWeeks": "Toutes les {count} semaines",
+  "@recurrenceEveryNWeeks": {
+    "description": "Libellé récurrence toutes les N semaines",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceEveryNMonths": "Tous les {count} mois",
+  "@recurrenceEveryNMonths": {
+    "description": "Libellé récurrence tous les N mois",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceEveryNYears": "Tous les {count} ans",
+  "@recurrenceEveryNYears": {
+    "description": "Libellé récurrence tous les N ans",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskMarkCompleted": "Marquer la tâche comme terminée",
+  "@taskMarkCompleted": {
+    "description": "Label sémantique case à cocher tâche"
+  },
+  "taskMarkIncomplete": "Marquer la tâche comme à faire",
+  "@taskMarkIncomplete": {
+    "description": "Label sémantique décocher tâche"
+  },
+  "noteReminderLabel": "Rappel de note",
+  "@noteReminderLabel": {
+    "description": "Sous-titre par défaut d'une note avec rappel"
+  },
+  "holidayLabel": "Jour férié",
+  "@holidayLabel": {
+    "description": "Label sémantique jour férié"
+  },
+  "birthdayLabel": "Anniversaire",
+  "@birthdayLabel": {
+    "description": "Label sémantique anniversaire"
+  },
+  "eventIgnoredLabel": "Ignoré",
+  "@eventIgnoredLabel": {
+    "description": "Indication visuelle d'un événement ignoré"
+  },
+  "eventFormTitleNew": "Ajouter un événement",
+  "@eventFormTitleNew": {
+    "description": "Titre de l'écran d'ajout d'événement"
+  },
+  "eventDetailTitle": "Détail de l'événement",
+  "@eventDetailTitle": {
+    "description": "Titre de l'écran de détail d'événement"
+  },
+  "taskDetailTitle": "Détail de la tâche",
+  "@taskDetailTitle": {
+    "description": "Titre de l'écran de détail de tâche"
+  },
+  "noteEditorTitle": "Note",
+  "@noteEditorTitle": {
+    "description": "Titre de l'éditeur de note"
+  },
+  "comingSoonPlaceholder": "Bientôt disponible",
+  "@comingSoonPlaceholder": {
+    "description": "Message d'attente pour les écrans des lots suivants"
+  },
+  "moreItemsCount": "+{count}",
+  "@moreItemsCount": {
+    "description": "Compteur d'éléments supplémentaires dans une cellule compacte",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}
