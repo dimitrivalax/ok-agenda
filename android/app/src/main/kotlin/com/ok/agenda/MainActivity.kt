@@ -1,4 +1,4 @@
-package com.ok.agenda.ok_agenda
+package com.ok.agenda
 
 import io.flutter.embedding.android.FlutterActivity
 
