@@ -339,11 +339,10 @@ class _NoteCalendarLinkSheetState extends ConsumerState<NoteCalendarLinkSheet> {
                   ),
                 ),
               ] else ...<Widget>[
-                Container(
-                  decoration: BoxDecoration(
-                    color: colors.surfaceVariant,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                Material(
+                  color: colors.surfaceVariant,
+                  borderRadius: BorderRadius.circular(16),
+                  clipBehavior: Clip.antiAlias,
                   child: ListTile(
                     key: const ValueKey<String>('note_link_date_picker_button'),
                     leading: Icon(
@@ -366,11 +365,10 @@ class _NoteCalendarLinkSheetState extends ConsumerState<NoteCalendarLinkSheet> {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                Container(
-                  decoration: BoxDecoration(
-                    color: colors.surfaceVariant,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                Material(
+                  color: colors.surfaceVariant,
+                  borderRadius: BorderRadius.circular(16),
+                  clipBehavior: Clip.antiAlias,
                   child: SwitchListTile(
                     key: const ValueKey<String>(
                       'note_link_show_in_calendar_switch',

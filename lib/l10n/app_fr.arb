@@ -1376,5 +1376,284 @@
   "noteLinkRemovedMessage": "Lien calendrier supprimé",
   "@noteLinkRemovedMessage": {
     "description": "SnackBar confirmation lien calendrier supprimé"
+  },
+  "myDayGoCalendarSemantic": "Ouvrir le calendrier",
+  "@myDayGoCalendarSemantic": {
+    "description": "Label sémantique du bouton Calendrier dans l'AppBar de Ma journée"
+  },
+  "myDayRefreshWeather": "Actualiser la météo",
+  "@myDayRefreshWeather": {
+    "description": "Action menu Actualiser la météo"
+  },
+  "myDaySyncAction": "Synchroniser",
+  "@myDaySyncAction": {
+    "description": "Action menu Synchroniser dans Ma journée"
+  },
+  "myDayGreetingMorning": "Bonjour, passez une bonne journée !",
+  "@myDayGreetingMorning": {
+    "description": "Salutation matinale (05:00 - 11:59)"
+  },
+  "myDayGreetingAfternoon": "Bon après-midi !",
+  "@myDayGreetingAfternoon": {
+    "description": "Salutation après-midi (12:00 - 17:59)"
+  },
+  "myDayGreetingEvening": "Bonsoir !",
+  "@myDayGreetingEvening": {
+    "description": "Salutation soirée (18:00 - 21:59)"
+  },
+  "myDayGreetingNight": "Bonne nuit !",
+  "@myDayGreetingNight": {
+    "description": "Salutation nuit (22:00 - 04:59)"
+  },
+  "myDayTomorrowSubtitle": "Aperçu de votre journée de demain",
+  "@myDayTomorrowSubtitle": {
+    "description": "Message principal dans la bannière de la vue Demain"
+  },
+  "weatherTapToSetup": "Appuyez pour la météo",
+  "@weatherTapToSetup": {
+    "description": "Invite affichée quand la météo n'est pas encore configurée"
+  },
+  "weatherOfflineUnavailable": "Météo indisponible hors ligne",
+  "@weatherOfflineUnavailable": {
+    "description": "Message hors-ligne sans cache météo disponible"
+  },
+  "weatherPermissionDeniedShort": "Localisation refusée · Choisir une ville",
+  "@weatherPermissionDeniedShort": {
+    "description": "Message affiché quand la permission GPS est refusée"
+  },
+  "weatherUpdatedAt": "Mis à jour à {time}",
+  "@weatherUpdatedAt": {
+    "description": "Horodatage de dernière mise à jour météo en cache",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherMyLocation": "Ma position",
+  "@weatherMyLocation": {
+    "description": "Libellé de localisation GPS par défaut quand la ville n'est pas résolue"
+  },
+  "weatherDetailTitle": "Météo du jour",
+  "@weatherDetailTitle": {
+    "description": "Titre de la feuille détail météo"
+  },
+  "weatherDetailTomorrowTitle": "Prévision de demain",
+  "@weatherDetailTomorrowTitle": {
+    "description": "Titre de la feuille détail météo en vue Demain"
+  },
+  "weatherFeelsLike": "Ressentie {temp}",
+  "@weatherFeelsLike": {
+    "description": "Température ressentie dans la feuille détail météo",
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherMinMaxLabel": "Min / Max",
+  "@weatherMinMaxLabel": {
+    "description": "Libellé températures minimale et maximale"
+  },
+  "weatherChangeCity": "Changer de ville",
+  "@weatherChangeCity": {
+    "description": "Bouton pour ouvrir la recherche de ville manuelle"
+  },
+  "weatherUseGps": "Utiliser ma position GPS",
+  "@weatherUseGps": {
+    "description": "Option pour réactiver la géolocalisation GPS"
+  },
+  "weatherSettingsLink": "Paramètres météo",
+  "@weatherSettingsLink": {
+    "description": "Lien vers les paramètres météo"
+  },
+  "weatherCitySearchTitle": "Choisir une ville",
+  "@weatherCitySearchTitle": {
+    "description": "Titre de la feuille de recherche de ville manuelle"
+  },
+  "weatherCitySearchHint": "Rechercher une ville (ex. Paris, Lyon)…",
+  "@weatherCitySearchHint": {
+    "description": "Placeholder du champ de recherche de ville"
+  },
+  "weatherCityNoResults": "Aucune ville trouvée",
+  "@weatherCityNoResults": {
+    "description": "Message quand la recherche de ville ne renvoie aucun résultat"
+  },
+  "weatherCitySearchError": "Recherche impossible hors ligne",
+  "@weatherCitySearchError": {
+    "description": "Message d'erreur lors d'une recherche de ville sans connexion"
+  },
+  "weatherRefreshedMessage": "Météo actualisée",
+  "@weatherRefreshedMessage": {
+    "description": "Confirmation SnackBar après actualisation météo"
+  },
+  "weatherTomorrowForecastLabel": "Demain",
+  "@weatherTomorrowForecastLabel": {
+    "description": "Libellé prévision du lendemain dans la feuille météo"
+  },
+  "weatherUnitLabel": "Unité de température",
+  "@weatherUnitLabel": {
+    "description": "Libellé sélecteur °C / °F"
+  },
+  "myDayOverduePostponeAll": "Tout reporter à aujourd'hui",
+  "@myDayOverduePostponeAll": {
+    "description": "Action rapide pour reporter toutes les tâches en retard à aujourd'hui"
+  },
+  "myDayOverduePostponedMessage": "{count, plural, =1{1 tâche reportée à aujourd'hui} other{{count} tâches reportées à aujourd'hui}}",
+  "@myDayOverduePostponedMessage": {
+    "description": "Confirmation après report des tâches en retard",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myDaySectionSchedule": "Programme du jour",
+  "@myDaySectionSchedule": {
+    "description": "En-tête section chronologique du jour"
+  },
+  "myDaySectionTomorrowSchedule": "Programme de demain",
+  "@myDaySectionTomorrowSchedule": {
+    "description": "En-tête section chronologique de demain"
+  },
+  "myDayEmptyTitle": "Quelle est votre tâche aujourd'hui ?",
+  "@myDayEmptyTitle": {
+    "description": "Titre état vide de Ma journée"
+  },
+  "myDayEmptySubtitle": "Appuyez sur \"+\" pour noter vos événements.",
+  "@myDayEmptySubtitle": {
+    "description": "Sous-titre état vide de Ma journée"
+  },
+  "myDayTomorrowEmptyTitle": "Rien de prévu demain",
+  "@myDayTomorrowEmptyTitle": {
+    "description": "Titre état vide de la vue Demain"
+  },
+  "myDayTomorrowEmptySubtitle": "Profitez d'une journée libre ou appuyez sur \"+\" pour planifier.",
+  "@myDayTomorrowEmptySubtitle": {
+    "description": "Sous-titre état vide de la vue Demain"
+  },
+  "myDaySwipeUpTomorrowHint": "Faites glisser votre doigt vers le haut pour voir les événements du lendemain",
+  "@myDaySwipeUpTomorrowHint": {
+    "description": "Indicateur bas d'écran vers la vue Demain"
+  },
+  "myDaySwipeDownTodayHint": "Glisser vers le bas pour revenir à aujourd'hui",
+  "@myDaySwipeDownTodayHint": {
+    "description": "Indicateur haut d'écran dans la vue Demain pour revenir à aujourd'hui"
+  },
+  "weatherWmoClearSky": "Ciel dégagé",
+  "@weatherWmoClearSky": {
+    "description": "Code WMO 0"
+  },
+  "weatherWmoMainlyClear": "Plutôt dégagé",
+  "@weatherWmoMainlyClear": {
+    "description": "Code WMO 1"
+  },
+  "weatherWmoPartlyCloudy": "Éclaircies",
+  "@weatherWmoPartlyCloudy": {
+    "description": "Code WMO 2"
+  },
+  "weatherWmoOvercast": "Couvert",
+  "@weatherWmoOvercast": {
+    "description": "Code WMO 3"
+  },
+  "weatherWmoFog": "Brouillard",
+  "@weatherWmoFog": {
+    "description": "Code WMO 45"
+  },
+  "weatherWmoDepositingRimeFog": "Brouillard givrant",
+  "@weatherWmoDepositingRimeFog": {
+    "description": "Code WMO 48"
+  },
+  "weatherWmoDrizzleLight": "Bruine légère",
+  "@weatherWmoDrizzleLight": {
+    "description": "Code WMO 51"
+  },
+  "weatherWmoDrizzleModerate": "Bruine modérée",
+  "@weatherWmoDrizzleModerate": {
+    "description": "Code WMO 53"
+  },
+  "weatherWmoDrizzleDense": "Bruine dense",
+  "@weatherWmoDrizzleDense": {
+    "description": "Code WMO 55"
+  },
+  "weatherWmoFreezingDrizzleLight": "Bruine verglaçante légère",
+  "@weatherWmoFreezingDrizzleLight": {
+    "description": "Code WMO 56"
+  },
+  "weatherWmoFreezingDrizzleDense": "Bruine verglaçante dense",
+  "@weatherWmoFreezingDrizzleDense": {
+    "description": "Code WMO 57"
+  },
+  "weatherWmoRainSlight": "Pluie faible",
+  "@weatherWmoRainSlight": {
+    "description": "Code WMO 61"
+  },
+  "weatherWmoRainModerate": "Pluie modérée",
+  "@weatherWmoRainModerate": {
+    "description": "Code WMO 63"
+  },
+  "weatherWmoRainHeavy": "Pluie forte",
+  "@weatherWmoRainHeavy": {
+    "description": "Code WMO 65"
+  },
+  "weatherWmoFreezingRainLight": "Pluie verglaçante légère",
+  "@weatherWmoFreezingRainLight": {
+    "description": "Code WMO 66"
+  },
+  "weatherWmoFreezingRainHeavy": "Pluie verglaçante forte",
+  "@weatherWmoFreezingRainHeavy": {
+    "description": "Code WMO 67"
+  },
+  "weatherWmoSnowSlight": "Neige faible",
+  "@weatherWmoSnowSlight": {
+    "description": "Code WMO 71"
+  },
+  "weatherWmoSnowModerate": "Neige modérée",
+  "@weatherWmoSnowModerate": {
+    "description": "Code WMO 73"
+  },
+  "weatherWmoSnowHeavy": "Neige forte",
+  "@weatherWmoSnowHeavy": {
+    "description": "Code WMO 75"
+  },
+  "weatherWmoSnowGrains": "Grains de neige",
+  "@weatherWmoSnowGrains": {
+    "description": "Code WMO 77"
+  },
+  "weatherWmoRainShowersSlight": "Averses faibles",
+  "@weatherWmoRainShowersSlight": {
+    "description": "Code WMO 80"
+  },
+  "weatherWmoRainShowersModerate": "Averses modérées",
+  "@weatherWmoRainShowersModerate": {
+    "description": "Code WMO 81"
+  },
+  "weatherWmoRainShowersViolent": "Averses violentes",
+  "@weatherWmoRainShowersViolent": {
+    "description": "Code WMO 82"
+  },
+  "weatherWmoSnowShowersSlight": "Averses de neige faibles",
+  "@weatherWmoSnowShowersSlight": {
+    "description": "Code WMO 85"
+  },
+  "weatherWmoSnowShowersHeavy": "Averses de neige fortes",
+  "@weatherWmoSnowShowersHeavy": {
+    "description": "Code WMO 86"
+  },
+  "weatherWmoThunderstorm": "Orage",
+  "@weatherWmoThunderstorm": {
+    "description": "Code WMO 95"
+  },
+  "weatherWmoThunderstormHailSlight": "Orage avec grêle",
+  "@weatherWmoThunderstormHailSlight": {
+    "description": "Code WMO 96"
+  },
+  "weatherWmoThunderstormHailHeavy": "Orage avec forte grêle",
+  "@weatherWmoThunderstormHailHeavy": {
+    "description": "Code WMO 99"
+  },
+  "weatherWmoUnknown": "Conditions variables",
+  "@weatherWmoUnknown": {
+    "description": "Repli pour code WMO inconnu"
   }
 }

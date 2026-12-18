@@ -1055,4 +1055,216 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noteLinkRemovedMessage => 'Calendar link removed';
+
+  @override
+  String get myDayGoCalendarSemantic => 'Open calendar';
+
+  @override
+  String get myDayRefreshWeather => 'Refresh weather';
+
+  @override
+  String get myDaySyncAction => 'Sync';
+
+  @override
+  String get myDayGreetingMorning => 'Good morning, have a great day!';
+
+  @override
+  String get myDayGreetingAfternoon => 'Good afternoon!';
+
+  @override
+  String get myDayGreetingEvening => 'Good evening!';
+
+  @override
+  String get myDayGreetingNight => 'Good night!';
+
+  @override
+  String get myDayTomorrowSubtitle => 'Preview of your day tomorrow';
+
+  @override
+  String get weatherTapToSetup => 'Tap for weather';
+
+  @override
+  String get weatherOfflineUnavailable => 'Weather unavailable offline';
+
+  @override
+  String get weatherPermissionDeniedShort => 'Location denied · Choose a city';
+
+  @override
+  String weatherUpdatedAt(String time) {
+    return 'Updated at $time';
+  }
+
+  @override
+  String get weatherMyLocation => 'My location';
+
+  @override
+  String get weatherDetailTitle => 'Today\'s weather';
+
+  @override
+  String get weatherDetailTomorrowTitle => 'Tomorrow\'s forecast';
+
+  @override
+  String weatherFeelsLike(String temp) {
+    return 'Feels like $temp';
+  }
+
+  @override
+  String get weatherMinMaxLabel => 'Low / High';
+
+  @override
+  String get weatherChangeCity => 'Change city';
+
+  @override
+  String get weatherUseGps => 'Use GPS location';
+
+  @override
+  String get weatherSettingsLink => 'Weather settings';
+
+  @override
+  String get weatherCitySearchTitle => 'Choose a city';
+
+  @override
+  String get weatherCitySearchHint => 'Search a city (e.g. Paris, London)…';
+
+  @override
+  String get weatherCityNoResults => 'No cities found';
+
+  @override
+  String get weatherCitySearchError => 'Search unavailable offline';
+
+  @override
+  String get weatherRefreshedMessage => 'Weather refreshed';
+
+  @override
+  String get weatherTomorrowForecastLabel => 'Tomorrow';
+
+  @override
+  String get weatherUnitLabel => 'Temperature unit';
+
+  @override
+  String get myDayOverduePostponeAll => 'Postpone all to today';
+
+  @override
+  String myDayOverduePostponedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks postponed to today',
+      one: '1 task postponed to today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myDaySectionSchedule => 'Today\'s schedule';
+
+  @override
+  String get myDaySectionTomorrowSchedule => 'Tomorrow\'s schedule';
+
+  @override
+  String get myDayEmptyTitle => 'What is your plan for today?';
+
+  @override
+  String get myDayEmptySubtitle => 'Tap \"+\" to add your events.';
+
+  @override
+  String get myDayTomorrowEmptyTitle => 'Nothing planned for tomorrow';
+
+  @override
+  String get myDayTomorrowEmptySubtitle =>
+      'Enjoy a free day or tap \"+\" to schedule something.';
+
+  @override
+  String get myDaySwipeUpTomorrowHint => 'Swipe up to see tomorrow\'s events';
+
+  @override
+  String get myDaySwipeDownTodayHint => 'Swipe down to return to today';
+
+  @override
+  String get weatherWmoClearSky => 'Clear sky';
+
+  @override
+  String get weatherWmoMainlyClear => 'Mainly clear';
+
+  @override
+  String get weatherWmoPartlyCloudy => 'Partly cloudy';
+
+  @override
+  String get weatherWmoOvercast => 'Overcast';
+
+  @override
+  String get weatherWmoFog => 'Fog';
+
+  @override
+  String get weatherWmoDepositingRimeFog => 'Rime fog';
+
+  @override
+  String get weatherWmoDrizzleLight => 'Light drizzle';
+
+  @override
+  String get weatherWmoDrizzleModerate => 'Moderate drizzle';
+
+  @override
+  String get weatherWmoDrizzleDense => 'Dense drizzle';
+
+  @override
+  String get weatherWmoFreezingDrizzleLight => 'Light freezing drizzle';
+
+  @override
+  String get weatherWmoFreezingDrizzleDense => 'Dense freezing drizzle';
+
+  @override
+  String get weatherWmoRainSlight => 'Light rain';
+
+  @override
+  String get weatherWmoRainModerate => 'Moderate rain';
+
+  @override
+  String get weatherWmoRainHeavy => 'Heavy rain';
+
+  @override
+  String get weatherWmoFreezingRainLight => 'Light freezing rain';
+
+  @override
+  String get weatherWmoFreezingRainHeavy => 'Heavy freezing rain';
+
+  @override
+  String get weatherWmoSnowSlight => 'Light snow';
+
+  @override
+  String get weatherWmoSnowModerate => 'Moderate snow';
+
+  @override
+  String get weatherWmoSnowHeavy => 'Heavy snow';
+
+  @override
+  String get weatherWmoSnowGrains => 'Snow grains';
+
+  @override
+  String get weatherWmoRainShowersSlight => 'Light showers';
+
+  @override
+  String get weatherWmoRainShowersModerate => 'Moderate showers';
+
+  @override
+  String get weatherWmoRainShowersViolent => 'Violent showers';
+
+  @override
+  String get weatherWmoSnowShowersSlight => 'Light snow showers';
+
+  @override
+  String get weatherWmoSnowShowersHeavy => 'Heavy snow showers';
+
+  @override
+  String get weatherWmoThunderstorm => 'Thunderstorm';
+
+  @override
+  String get weatherWmoThunderstormHailSlight =>
+      'Thunderstorm with slight hail';
+
+  @override
+  String get weatherWmoThunderstormHailHeavy => 'Thunderstorm with heavy hail';
+
+  @override
+  String get weatherWmoUnknown => 'Variable conditions';
 }

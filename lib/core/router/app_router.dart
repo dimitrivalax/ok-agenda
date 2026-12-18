@@ -12,6 +12,8 @@ import 'package:ok_agenda/features/calendar/presentation/calendar_screen.dart';
 import 'package:ok_agenda/features/calendar/presentation/event_detail_screen.dart';
 import 'package:ok_agenda/features/calendar/presentation/event_form_sheet.dart';
 import 'package:ok_agenda/features/calendar/presentation/event_form_state.dart';
+import 'package:ok_agenda/features/my_day/presentation/my_day_controller.dart';
+import 'package:ok_agenda/features/my_day/presentation/my_day_screen.dart';
 import 'package:ok_agenda/features/notes/presentation/note_editor_screen.dart';
 import 'package:ok_agenda/features/notes/presentation/notes_screen.dart';
 import 'package:ok_agenda/features/tasks/presentation/task_detail_screen.dart';
@@ -69,8 +71,7 @@ GoRouter appRouter(Ref ref) {
             routes: <RouteBase>[
               GoRoute(
                 path: '/my-day',
-                builder: (context, state) =>
-                    _PlaceholderTabScreen(title: context.l10n.navMyDay),
+                builder: (context, state) => const MyDayScreen(),
               ),
             ],
           ),
@@ -209,11 +210,29 @@ class _OkNavigationShell extends ConsumerWidget {
 
   final StatefulNavigationShell navigationShell;
 
-  void _handleFabPressed(BuildContext context, int tabIndex) {
+  void _handleFabPressed(BuildContext context, WidgetRef ref, int tabIndex) {
     switch (tabIndex) {
       case 0:
-      case 1:
         context.push('/event/new');
+      case 1:
+        final showingTomorrow = ref
+            .read(myDayControllerProvider)
+            .showingTomorrow;
+        if (showingTomorrow) {
+          final now = ref.read(clockProvider).now();
+          final start = DateTime(now.year, now.month, now.day + 1, 9, 0);
+          final end = start.add(const Duration(hours: 1));
+          final uri = Uri(
+            path: '/event/new',
+            queryParameters: <String, String>{
+              'start': start.toUtc().toIso8601String(),
+              'end': end.toUtc().toIso8601String(),
+            },
+          );
+          context.push(uri.toString());
+        } else {
+          context.push('/event/new');
+        }
       case 2:
         showTaskQuickAddSheet(context);
       case 3:
@@ -229,7 +248,7 @@ class _OkNavigationShell extends ConsumerWidget {
     return Scaffold(
       body: navigationShell,
       floatingActionButton: OkFloatingAddButton(
-        onPressed: () => _handleFabPressed(context, currentIndex),
+        onPressed: () => _handleFabPressed(context, ref, currentIndex),
       ),
       bottomNavigationBar: OkBottomNavBar(
         currentIndex: currentIndex,
@@ -237,46 +256,14 @@ class _OkNavigationShell extends ConsumerWidget {
         onTap: (index) {
           if (index == currentIndex && index == 0) {
             ref.read(calendarControllerProvider.notifier).goToToday();
+          } else if (index == currentIndex && index == 1) {
+            ref.read(myDayControllerProvider.notifier).showToday();
           }
           navigationShell.goBranch(
             index,
             initialLocation: index == currentIndex,
           );
         },
-      ),
-    );
-  }
-}
-
-class _PlaceholderTabScreen extends StatelessWidget {
-  const _PlaceholderTabScreen({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.okColors;
-    return ColoredBox(
-      color: colors.background,
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: colors.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              context.l10n.comingSoonPlaceholder,
-              style: TextStyle(color: colors.textSecondary),
-            ),
-          ],
-        ),
       ),
     );
   }

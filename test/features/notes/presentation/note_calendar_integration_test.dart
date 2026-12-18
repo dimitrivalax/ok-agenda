@@ -169,6 +169,14 @@ void main() {
           find.byKey(const ValueKey<String>('calendar_view_agenda')),
         );
         await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          monthNoteFinder,
+          200,
+          scrollable: find.descendant(
+            of: find.byKey(const ValueKey<String>('calendar_agenda_list')),
+            matching: find.byType(Scrollable),
+          ),
+        );
         expect(monthNoteFinder, findsOneWidget);
 
         // Open OkFilterMenu -> hide notes -> note disappears from Calendar!
@@ -193,7 +201,13 @@ void main() {
         await tester.pumpAndSettle();
         expect(monthNoteFinder, findsOneWidget);
 
-        // Tapping the note in Calendar opens NoteEditorScreen directly!
+        // Switch back to Month view and tap the note card to open NoteEditorScreen directly!
+        await tester.tap(
+          find.byKey(const ValueKey<String>('calendar_view_month')),
+        );
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(monthNoteFinder);
+        await tester.pumpAndSettle();
         await tester.tap(monthNoteFinder);
         await tester.pumpAndSettle();
         expect(

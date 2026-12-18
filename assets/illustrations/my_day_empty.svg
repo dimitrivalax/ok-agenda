@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 176" fill="none">
+  <!-- Soft sky backdrop halo -->
+  <circle cx="110" cy="86" r="64" fill="#EAF1FC"/>
+  <circle cx="164" cy="48" r="18" fill="#FFEAE4"/>
+
+  <!-- Subtle floating accent dots -->
+  <circle cx="44" cy="56" r="5" fill="#6994DB" opacity="0.45"/>
+  <circle cx="178" cy="112" r="4" fill="#F2542D" opacity="0.5"/>
+  <circle cx="52" cy="128" r="3.5" fill="#F2542D" opacity="0.35"/>
+
+  <!-- Back tilted note sheet (coral tint) -->
+  <g transform="rotate(7 132 82)">
+    <rect x="86" y="34" width="76" height="92" rx="14" fill="#FCE0D8"/>
+    <rect x="100" y="54" width="44" height="5" rx="2.5" fill="#F2542D" opacity="0.35"/>
+    <rect x="100" y="67" width="32" height="5" rx="2.5" fill="#F2542D" opacity="0.22"/>
+  </g>
+
+  <!-- Main rounded calendar card -->
+  <rect x="56" y="42" width="96" height="96" rx="18" fill="#FFFFFF" stroke="#D7E2F3" stroke-width="2.5"/>
+
+  <!-- Calendar coral header bar -->
+  <path d="M56 60C56 50.0589 64.0589 42 74 42H134C143.941 42 152 50.0589 152 60V68H56V60Z" fill="#3568C9"/>
+
+  <!-- Binding rings -->
+  <rect x="78" y="33" width="8" height="18" rx="4" fill="#6994DB"/>
+  <rect x="122" y="33" width="8" height="18" rx="4" fill="#6994DB"/>
+
+  <!-- Minimal checklist lines inside card -->
+  <circle cx="76" cy="88" r="6" fill="#FFEAE4" stroke="#F2542D" stroke-width="2"/>
+  <path d="M73.5 88L75.3 89.8L78.8 86.2" stroke="#F2542D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="90" y="85" width="44" height="6" rx="3" fill="#D7E2F3"/>
+
+  <circle cx="76" cy="108" r="6" fill="#EAF1FC" stroke="#6994DB" stroke-width="2"/>
+  <rect x="90" y="105" width="34" height="6" rx="3" fill="#E5E9F2"/>
+
+  <!-- Sun / sparkle badge in bottom-right -->
+  <circle cx="152" cy="128" r="17" fill="#F2542D"/>
+  <path d="M152 121V135M145 128H159" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

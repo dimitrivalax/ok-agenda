@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ok_agenda/core/clock/clock.dart';
 import 'package:ok_agenda/core/database/app_database.dart';
+import 'package:ok_agenda/core/database/database_defaults.dart';
 import 'package:ok_agenda/core/storage/local_media_storage.dart';
 import 'package:ok_agenda/features/calendar/domain/rrule_engine.dart';
 import 'package:ok_agenda/features/notes/data/note_repository_impl.dart';
@@ -218,6 +219,18 @@ void main() {
       expect(cleared.notificationId, isNull);
       expect(canceledNotifications, contains(previousNotifId));
 
+      await db.calendarDao.upsertEvent(
+        EventsCompanion.insert(
+          id: 'evt-42',
+          calendarId: DatabaseDefaults.defaultCalendarId,
+          title: 'Réunion équipe',
+          startAt: DateTime.utc(2026, 12, 19, 10, 0).millisecondsSinceEpoch,
+          endAt: DateTime.utc(2026, 12, 19, 11, 0).millisecondsSinceEpoch,
+          timezoneId: 'Europe/Paris',
+          updatedAt: clock.now().toUtc().millisecondsSinceEpoch,
+        ),
+      );
+
       final linkedEvent = await noteRepo.setNoteCalendarLink(
         'note-cal-1',
         linkedEventId: 'evt-42',
@@ -235,61 +248,5 @@ void main() {
       expect(linkedDate!.linkedEventId, isNull);
       expect(linkedDate.linkedDate, DateTime.utc(2026, 12, 24));
     });
-  });
-
-  group('NoteRepositoryImpl — reminders & calendar links', () {
-    test(
-      'sets and clears note reminders with notification cancellation and links note to event or date',
-      () async {
-        await noteRepo.saveNote(
-          NoteItem(
-            id: 'note-cal-1',
-            title: 'Ordre du jour',
-            createdAt: clock.now().toUtc(),
-            updatedAt: clock.now().toUtc(),
-          ),
-        );
-
-        final withReminder = await noteRepo.setNoteReminder(
-          'note-cal-1',
-          reminderAt: DateTime.utc(2026, 12, 19, 14, 0),
-          reminderRrule: 'FREQ=WEEKLY',
-          showInCalendar: true,
-        );
-        expect(withReminder, isNotNull);
-        expect(withReminder!.reminderAt, DateTime.utc(2026, 12, 19, 14, 0));
-        expect(withReminder.reminderRrule, 'FREQ=WEEKLY');
-        expect(withReminder.showInCalendar, isTrue);
-        expect(withReminder.notificationId, isNotNull);
-
-        final previousNotifId = withReminder.notificationId!;
-        final cleared = await noteRepo.setNoteReminder(
-          'note-cal-1',
-          reminderAt: null,
-          showInCalendar: true,
-        );
-        expect(cleared!.reminderAt, isNull);
-        expect(cleared.reminderRrule, isNull);
-        expect(cleared.notificationId, isNull);
-        expect(canceledNotifications, contains(previousNotifId));
-
-        final linkedEvent = await noteRepo.setNoteCalendarLink(
-          'note-cal-1',
-          linkedEventId: 'evt-42',
-          linkedDate: null,
-        );
-        expect(linkedEvent!.linkedEventId, 'evt-42');
-        expect(linkedEvent.linkedDate, isNull);
-
-        final linkedDate = await noteRepo.setNoteCalendarLink(
-          'note-cal-1',
-          linkedEventId: null,
-          linkedDate: DateTime.utc(2026, 12, 24, 15, 30),
-          showInCalendar: true,
-        );
-        expect(linkedDate!.linkedEventId, isNull);
-        expect(linkedDate.linkedDate, DateTime.utc(2026, 12, 24));
-      },
-    );
   });
 }

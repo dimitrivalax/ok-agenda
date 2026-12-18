@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ok_agenda/core/notifications/local_notification_service.dart';
 import 'package:ok_agenda/core/notifications/notification_models.dart';
 import 'package:ok_agenda/core/notifications/notification_providers.dart';
 import 'package:ok_agenda/core/router/app_router.dart';
@@ -27,7 +28,7 @@ class _OkAgendaAppState extends ConsumerState<OkAgendaApp> {
   void initState() {
     super.initState();
     final notificationService = ref.read(localNotificationServiceProvider);
-    unawaited(notificationService.initialize());
+    unawaited(_initNotificationsSafely(notificationService));
     _notificationTapSub = notificationService.onNotificationTapped.listen((
       payload,
     ) {
@@ -36,6 +37,16 @@ class _OkAgendaAppState extends ConsumerState<OkAgendaApp> {
       }
       ref.read(appRouterProvider).push(payload.toRoutePath());
     });
+  }
+
+  Future<void> _initNotificationsSafely(
+    LocalNotificationService service,
+  ) async {
+    try {
+      await service.initialize();
+    } catch (_) {
+      // Headless/unsupported platforms without notification plugin registration.
+    }
   }
 
   @override

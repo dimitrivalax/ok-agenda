@@ -453,49 +453,46 @@ void main() {
       expect(scheduled.map((r) => r.id).toSet(), hasLength(4));
     });
 
-    test(
-      'expands recurring note reminders on ok_agenda_notes and skips archived notes',
-      () async {
-        final scheduled = await service.rescheduleFromSources(
-          notificationsEnabled: true,
-          calendars: const <CalendarAccount>[],
-          events: const <CalendarEvent>[],
-          notes: <NoteReminderSource>[
-            NoteReminderSource(
-              noteId: 'note-weekly',
-              title: 'Revue hebdo',
-              body: 'Préparer ordre du jour',
-              reminderAt: DateTime.utc(2026, 12, 19, 9, 0),
-              reminderRrule: 'FREQ=WEEKLY;COUNT=4',
-            ),
-            NoteReminderSource(
-              noteId: 'note-archived',
-              title: 'Archivée',
-              body: 'Ne doit pas sonner',
-              reminderAt: DateTime.utc(2026, 12, 19, 10, 0),
-              isArchived: true,
-            ),
-          ],
-        );
+    test('expands recurring note reminders on ok_agenda_notes and skips archived notes', () async {
+      final scheduled = await service.rescheduleFromSources(
+        notificationsEnabled: true,
+        calendars: const <CalendarAccount>[],
+        events: const <CalendarEvent>[],
+        notes: <NoteReminderSource>[
+          NoteReminderSource(
+            noteId: 'note-weekly',
+            title: 'Revue hebdo',
+            body: 'Préparer ordre du jour',
+            reminderAt: DateTime.utc(2026, 12, 19, 9, 0),
+            reminderRrule: 'FREQ=WEEKLY;COUNT=4',
+          ),
+          NoteReminderSource(
+            noteId: 'note-archived',
+            title: 'Archivée',
+            body: 'Ne doit pas sonner',
+            reminderAt: DateTime.utc(2026, 12, 19, 10, 0),
+            isArchived: true,
+          ),
+        ],
+      );
 
-        expect(scheduled, hasLength(4));
-        for (final req in scheduled) {
-          expect(req.channel, NotificationChannelType.notes);
-          expect(req.channel.channelId, 'ok_agenda_notes');
-          expect(req.title, 'Revue hebdo');
-          expect(req.body, 'Préparer ordre du jour');
-          expect(req.payload.type, NotificationTargetType.note);
-          expect(req.payload.toRoutePath(), '/notes/note-weekly');
-        }
-        expect(scheduled.map((r) => r.scheduledAt).toList(), <DateTime>[
-          DateTime.utc(2026, 12, 19, 9, 0),
-          DateTime.utc(2026, 12, 26, 9, 0),
-          DateTime.utc(2027, 1, 2, 9, 0),
-          DateTime.utc(2027, 1, 9, 9, 0),
-        ]);
-        // Each recurring occurrence has a unique notification ID.
-        expect(scheduled.map((r) => r.id).toSet(), hasLength(4));
-      },
-    );
+      expect(scheduled, hasLength(4));
+      for (final req in scheduled) {
+        expect(req.channel, NotificationChannelType.notes);
+        expect(req.channel.channelId, 'ok_agenda_notes');
+        expect(req.title, 'Revue hebdo');
+        expect(req.body, 'Préparer ordre du jour');
+        expect(req.payload.type, NotificationTargetType.note);
+        expect(req.payload.toRoutePath(), '/notes/note-weekly');
+      }
+      expect(scheduled.map((r) => r.scheduledAt).toList(), <DateTime>[
+        DateTime.utc(2026, 12, 19, 9, 0),
+        DateTime.utc(2026, 12, 26, 9, 0),
+        DateTime.utc(2027, 1, 2, 9, 0),
+        DateTime.utc(2027, 1, 9, 9, 0),
+      ]);
+      // Each recurring occurrence has a unique notification ID.
+      expect(scheduled.map((r) => r.id).toSet(), hasLength(4));
+    });
   });
 }

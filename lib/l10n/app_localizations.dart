@@ -2011,6 +2011,402 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Lien calendrier supprimé'**
   String get noteLinkRemovedMessage;
+
+  /// Label sémantique du bouton Calendrier dans l'AppBar de Ma journée
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le calendrier'**
+  String get myDayGoCalendarSemantic;
+
+  /// Action menu Actualiser la météo
+  ///
+  /// In fr, this message translates to:
+  /// **'Actualiser la météo'**
+  String get myDayRefreshWeather;
+
+  /// Action menu Synchroniser dans Ma journée
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchroniser'**
+  String get myDaySyncAction;
+
+  /// Salutation matinale (05:00 - 11:59)
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour, passez une bonne journée !'**
+  String get myDayGreetingMorning;
+
+  /// Salutation après-midi (12:00 - 17:59)
+  ///
+  /// In fr, this message translates to:
+  /// **'Bon après-midi !'**
+  String get myDayGreetingAfternoon;
+
+  /// Salutation soirée (18:00 - 21:59)
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonsoir !'**
+  String get myDayGreetingEvening;
+
+  /// Salutation nuit (22:00 - 04:59)
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonne nuit !'**
+  String get myDayGreetingNight;
+
+  /// Message principal dans la bannière de la vue Demain
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçu de votre journée de demain'**
+  String get myDayTomorrowSubtitle;
+
+  /// Invite affichée quand la météo n'est pas encore configurée
+  ///
+  /// In fr, this message translates to:
+  /// **'Appuyez pour la météo'**
+  String get weatherTapToSetup;
+
+  /// Message hors-ligne sans cache météo disponible
+  ///
+  /// In fr, this message translates to:
+  /// **'Météo indisponible hors ligne'**
+  String get weatherOfflineUnavailable;
+
+  /// Message affiché quand la permission GPS est refusée
+  ///
+  /// In fr, this message translates to:
+  /// **'Localisation refusée · Choisir une ville'**
+  String get weatherPermissionDeniedShort;
+
+  /// Horodatage de dernière mise à jour météo en cache
+  ///
+  /// In fr, this message translates to:
+  /// **'Mis à jour à {time}'**
+  String weatherUpdatedAt(String time);
+
+  /// Libellé de localisation GPS par défaut quand la ville n'est pas résolue
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma position'**
+  String get weatherMyLocation;
+
+  /// Titre de la feuille détail météo
+  ///
+  /// In fr, this message translates to:
+  /// **'Météo du jour'**
+  String get weatherDetailTitle;
+
+  /// Titre de la feuille détail météo en vue Demain
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévision de demain'**
+  String get weatherDetailTomorrowTitle;
+
+  /// Température ressentie dans la feuille détail météo
+  ///
+  /// In fr, this message translates to:
+  /// **'Ressentie {temp}'**
+  String weatherFeelsLike(String temp);
+
+  /// Libellé températures minimale et maximale
+  ///
+  /// In fr, this message translates to:
+  /// **'Min / Max'**
+  String get weatherMinMaxLabel;
+
+  /// Bouton pour ouvrir la recherche de ville manuelle
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer de ville'**
+  String get weatherChangeCity;
+
+  /// Option pour réactiver la géolocalisation GPS
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser ma position GPS'**
+  String get weatherUseGps;
+
+  /// Lien vers les paramètres météo
+  ///
+  /// In fr, this message translates to:
+  /// **'Paramètres météo'**
+  String get weatherSettingsLink;
+
+  /// Titre de la feuille de recherche de ville manuelle
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une ville'**
+  String get weatherCitySearchTitle;
+
+  /// Placeholder du champ de recherche de ville
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une ville (ex. Paris, Lyon)…'**
+  String get weatherCitySearchHint;
+
+  /// Message quand la recherche de ville ne renvoie aucun résultat
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune ville trouvée'**
+  String get weatherCityNoResults;
+
+  /// Message d'erreur lors d'une recherche de ville sans connexion
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche impossible hors ligne'**
+  String get weatherCitySearchError;
+
+  /// Confirmation SnackBar après actualisation météo
+  ///
+  /// In fr, this message translates to:
+  /// **'Météo actualisée'**
+  String get weatherRefreshedMessage;
+
+  /// Libellé prévision du lendemain dans la feuille météo
+  ///
+  /// In fr, this message translates to:
+  /// **'Demain'**
+  String get weatherTomorrowForecastLabel;
+
+  /// Libellé sélecteur °C / °F
+  ///
+  /// In fr, this message translates to:
+  /// **'Unité de température'**
+  String get weatherUnitLabel;
+
+  /// Action rapide pour reporter toutes les tâches en retard à aujourd'hui
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout reporter à aujourd\'hui'**
+  String get myDayOverduePostponeAll;
+
+  /// Confirmation après report des tâches en retard
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 tâche reportée à aujourd\'hui} other{{count} tâches reportées à aujourd\'hui}}'**
+  String myDayOverduePostponedMessage(int count);
+
+  /// En-tête section chronologique du jour
+  ///
+  /// In fr, this message translates to:
+  /// **'Programme du jour'**
+  String get myDaySectionSchedule;
+
+  /// En-tête section chronologique de demain
+  ///
+  /// In fr, this message translates to:
+  /// **'Programme de demain'**
+  String get myDaySectionTomorrowSchedule;
+
+  /// Titre état vide de Ma journée
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelle est votre tâche aujourd\'hui ?'**
+  String get myDayEmptyTitle;
+
+  /// Sous-titre état vide de Ma journée
+  ///
+  /// In fr, this message translates to:
+  /// **'Appuyez sur \"+\" pour noter vos événements.'**
+  String get myDayEmptySubtitle;
+
+  /// Titre état vide de la vue Demain
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien de prévu demain'**
+  String get myDayTomorrowEmptyTitle;
+
+  /// Sous-titre état vide de la vue Demain
+  ///
+  /// In fr, this message translates to:
+  /// **'Profitez d\'une journée libre ou appuyez sur \"+\" pour planifier.'**
+  String get myDayTomorrowEmptySubtitle;
+
+  /// Indicateur bas d'écran vers la vue Demain
+  ///
+  /// In fr, this message translates to:
+  /// **'Faites glisser votre doigt vers le haut pour voir les événements du lendemain'**
+  String get myDaySwipeUpTomorrowHint;
+
+  /// Indicateur haut d'écran dans la vue Demain pour revenir à aujourd'hui
+  ///
+  /// In fr, this message translates to:
+  /// **'Glisser vers le bas pour revenir à aujourd\'hui'**
+  String get myDaySwipeDownTodayHint;
+
+  /// Code WMO 0
+  ///
+  /// In fr, this message translates to:
+  /// **'Ciel dégagé'**
+  String get weatherWmoClearSky;
+
+  /// Code WMO 1
+  ///
+  /// In fr, this message translates to:
+  /// **'Plutôt dégagé'**
+  String get weatherWmoMainlyClear;
+
+  /// Code WMO 2
+  ///
+  /// In fr, this message translates to:
+  /// **'Éclaircies'**
+  String get weatherWmoPartlyCloudy;
+
+  /// Code WMO 3
+  ///
+  /// In fr, this message translates to:
+  /// **'Couvert'**
+  String get weatherWmoOvercast;
+
+  /// Code WMO 45
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillard'**
+  String get weatherWmoFog;
+
+  /// Code WMO 48
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillard givrant'**
+  String get weatherWmoDepositingRimeFog;
+
+  /// Code WMO 51
+  ///
+  /// In fr, this message translates to:
+  /// **'Bruine légère'**
+  String get weatherWmoDrizzleLight;
+
+  /// Code WMO 53
+  ///
+  /// In fr, this message translates to:
+  /// **'Bruine modérée'**
+  String get weatherWmoDrizzleModerate;
+
+  /// Code WMO 55
+  ///
+  /// In fr, this message translates to:
+  /// **'Bruine dense'**
+  String get weatherWmoDrizzleDense;
+
+  /// Code WMO 56
+  ///
+  /// In fr, this message translates to:
+  /// **'Bruine verglaçante légère'**
+  String get weatherWmoFreezingDrizzleLight;
+
+  /// Code WMO 57
+  ///
+  /// In fr, this message translates to:
+  /// **'Bruine verglaçante dense'**
+  String get weatherWmoFreezingDrizzleDense;
+
+  /// Code WMO 61
+  ///
+  /// In fr, this message translates to:
+  /// **'Pluie faible'**
+  String get weatherWmoRainSlight;
+
+  /// Code WMO 63
+  ///
+  /// In fr, this message translates to:
+  /// **'Pluie modérée'**
+  String get weatherWmoRainModerate;
+
+  /// Code WMO 65
+  ///
+  /// In fr, this message translates to:
+  /// **'Pluie forte'**
+  String get weatherWmoRainHeavy;
+
+  /// Code WMO 66
+  ///
+  /// In fr, this message translates to:
+  /// **'Pluie verglaçante légère'**
+  String get weatherWmoFreezingRainLight;
+
+  /// Code WMO 67
+  ///
+  /// In fr, this message translates to:
+  /// **'Pluie verglaçante forte'**
+  String get weatherWmoFreezingRainHeavy;
+
+  /// Code WMO 71
+  ///
+  /// In fr, this message translates to:
+  /// **'Neige faible'**
+  String get weatherWmoSnowSlight;
+
+  /// Code WMO 73
+  ///
+  /// In fr, this message translates to:
+  /// **'Neige modérée'**
+  String get weatherWmoSnowModerate;
+
+  /// Code WMO 75
+  ///
+  /// In fr, this message translates to:
+  /// **'Neige forte'**
+  String get weatherWmoSnowHeavy;
+
+  /// Code WMO 77
+  ///
+  /// In fr, this message translates to:
+  /// **'Grains de neige'**
+  String get weatherWmoSnowGrains;
+
+  /// Code WMO 80
+  ///
+  /// In fr, this message translates to:
+  /// **'Averses faibles'**
+  String get weatherWmoRainShowersSlight;
+
+  /// Code WMO 81
+  ///
+  /// In fr, this message translates to:
+  /// **'Averses modérées'**
+  String get weatherWmoRainShowersModerate;
+
+  /// Code WMO 82
+  ///
+  /// In fr, this message translates to:
+  /// **'Averses violentes'**
+  String get weatherWmoRainShowersViolent;
+
+  /// Code WMO 85
+  ///
+  /// In fr, this message translates to:
+  /// **'Averses de neige faibles'**
+  String get weatherWmoSnowShowersSlight;
+
+  /// Code WMO 86
+  ///
+  /// In fr, this message translates to:
+  /// **'Averses de neige fortes'**
+  String get weatherWmoSnowShowersHeavy;
+
+  /// Code WMO 95
+  ///
+  /// In fr, this message translates to:
+  /// **'Orage'**
+  String get weatherWmoThunderstorm;
+
+  /// Code WMO 96
+  ///
+  /// In fr, this message translates to:
+  /// **'Orage avec grêle'**
+  String get weatherWmoThunderstormHailSlight;
+
+  /// Code WMO 99
+  ///
+  /// In fr, this message translates to:
+  /// **'Orage avec forte grêle'**
+  String get weatherWmoThunderstormHailHeavy;
+
+  /// Repli pour code WMO inconnu
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions variables'**
+  String get weatherWmoUnknown;
 }
 
 class _AppLocalizationsDelegate

@@ -277,12 +277,16 @@ class _NoteBadgePill extends StatelessWidget {
         children: <Widget>[
           Icon(icon, size: 12.5, color: foreground),
           const SizedBox(width: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w500,
-              color: foreground,
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w500,
+                color: foreground,
+              ),
             ),
           ),
         ],

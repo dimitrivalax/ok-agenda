@@ -246,7 +246,10 @@ class _NoteReminderSheetState extends State<NoteReminderSheet> {
           AppSpacing.screenHorizontal,
           AppSpacing.lg + bottomInset,
         ),
-        child: SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.86,
+          ),
           child: Column(
             key: const ValueKey<String>('note_reminder_sheet'),
             mainAxisSize: MainAxisSize.min,
@@ -259,163 +262,182 @@ class _NoteReminderSheetState extends State<NoteReminderSheet> {
                     .copyWith(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: AppSpacing.md),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: <Widget>[
-                  _ReminderShortcutChip(
-                    chipKey: const ValueKey<String>(
-                      'note_reminder_shortcut_1h',
-                    ),
-                    label: l10n.noteReminderInOneHour,
-                    selected: _selectedDateTime == inOneHour,
-                    onTap: () => setState(() => _selectedDateTime = inOneHour),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: <Widget>[
+                          _ReminderShortcutChip(
+                            chipKey: const ValueKey<String>(
+                              'note_reminder_shortcut_1h',
+                            ),
+                            label: l10n.noteReminderInOneHour,
+                            selected: _selectedDateTime == inOneHour,
+                            onTap: () =>
+                                setState(() => _selectedDateTime = inOneHour),
+                          ),
+                          _ReminderShortcutChip(
+                            chipKey: const ValueKey<String>(
+                              'note_reminder_shortcut_tonight',
+                            ),
+                            label: l10n.noteReminderTonight,
+                            selected: _selectedDateTime == tonight,
+                            onTap: () =>
+                                setState(() => _selectedDateTime = tonight),
+                          ),
+                          _ReminderShortcutChip(
+                            chipKey: const ValueKey<String>(
+                              'note_reminder_shortcut_tomorrow',
+                            ),
+                            label: l10n.noteReminderTomorrowMorning,
+                            selected: _selectedDateTime == tomorrowMorning,
+                            onTap: () => setState(
+                              () => _selectedDateTime = tomorrowMorning,
+                            ),
+                          ),
+                          _ReminderShortcutChip(
+                            chipKey: const ValueKey<String>(
+                              'note_reminder_shortcut_next_week',
+                            ),
+                            label: l10n.noteReminderNextWeek,
+                            selected: _selectedDateTime == nextWeek,
+                            onTap: () =>
+                                setState(() => _selectedDateTime = nextWeek),
+                          ),
+                          ActionChip(
+                            key: const ValueKey<String>(
+                              'note_reminder_shortcut_custom',
+                            ),
+                            avatar: Icon(
+                              Icons.edit_calendar_outlined,
+                              size: 16,
+                              color: colors.brandPrimary,
+                            ),
+                            label: Text(l10n.noteReminderCustomDateTime),
+                            onPressed: _pickCustomDateTime,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      Material(
+                        color: colors.surfaceVariant,
+                        borderRadius: BorderRadius.circular(16),
+                        clipBehavior: Clip.antiAlias,
+                        child: Column(
+                          children: <Widget>[
+                            ListTile(
+                              key: const ValueKey<String>(
+                                'note_reminder_date_button',
+                              ),
+                              leading: Icon(
+                                Icons.calendar_today_outlined,
+                                size: 20,
+                                color: colors.textSecondary,
+                              ),
+                              title: Text(
+                                l10n.noteReminderDateLabel,
+                                style: AppTypography.body(colors),
+                              ),
+                              trailing: Text(
+                                CalendarDateUtils.formatLongDate(
+                                  _selectedDateTime,
+                                  locale,
+                                ),
+                                style: AppTypography.body(colors).copyWith(
+                                  color: colors.brandPrimary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              onTap: _pickDate,
+                            ),
+                            Divider(
+                              height: 1,
+                              indent: 16,
+                              endIndent: 16,
+                              color: colors.divider,
+                            ),
+                            ListTile(
+                              key: const ValueKey<String>(
+                                'note_reminder_time_button',
+                              ),
+                              leading: Icon(
+                                Icons.access_time_rounded,
+                                size: 20,
+                                color: colors.textSecondary,
+                              ),
+                              title: Text(
+                                l10n.noteReminderTimeLabel,
+                                style: AppTypography.body(colors),
+                              ),
+                              trailing: Text(
+                                CalendarDateUtils.formatTime(_selectedDateTime),
+                                style: AppTypography.body(colors).copyWith(
+                                  color: colors.brandPrimary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              onTap: _pickTime,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      Text(
+                        l10n.eventRecurrenceLabel,
+                        style: AppTypography.sectionHeader(colors),
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: <Widget>[
+                          for (final preset in _rrulePresets)
+                            ChoiceChip(
+                              key: ValueKey<String>(
+                                'note_reminder_rrule_${preset ?? 'never'}',
+                              ),
+                              label: Text(_rruleLabel(context, preset)),
+                              selected: _selectedRrule == preset,
+                              onSelected: (_) =>
+                                  setState(() => _selectedRrule = preset),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      Material(
+                        color: colors.surfaceVariant,
+                        borderRadius: BorderRadius.circular(16),
+                        clipBehavior: Clip.antiAlias,
+                        child: SwitchListTile(
+                          key: const ValueKey<String>(
+                            'note_show_in_calendar_switch',
+                          ),
+                          value: _showInCalendar,
+                          activeThumbColor: Colors.white,
+                          activeTrackColor: colors.brandPrimary,
+                          title: Text(
+                            l10n.noteShowInCalendarLabel,
+                            style: AppTypography.body(colors)
+                                .copyWith(fontWeight: FontWeight.w500),
+                          ),
+                          subtitle: Text(
+                            l10n.noteShowInCalendarSubtitle,
+                            style: AppTypography.caption(colors),
+                          ),
+                          onChanged: (value) =>
+                              setState(() => _showInCalendar = value),
+                        ),
+                      ),
+                    ],
                   ),
-                  _ReminderShortcutChip(
-                    chipKey: const ValueKey<String>(
-                      'note_reminder_shortcut_tonight',
-                    ),
-                    label: l10n.noteReminderTonight,
-                    selected: _selectedDateTime == tonight,
-                    onTap: () => setState(() => _selectedDateTime = tonight),
-                  ),
-                  _ReminderShortcutChip(
-                    chipKey: const ValueKey<String>(
-                      'note_reminder_shortcut_tomorrow',
-                    ),
-                    label: l10n.noteReminderTomorrowMorning,
-                    selected: _selectedDateTime == tomorrowMorning,
-                    onTap: () =>
-                        setState(() => _selectedDateTime = tomorrowMorning),
-                  ),
-                  _ReminderShortcutChip(
-                    chipKey: const ValueKey<String>(
-                      'note_reminder_shortcut_next_week',
-                    ),
-                    label: l10n.noteReminderNextWeek,
-                    selected: _selectedDateTime == nextWeek,
-                    onTap: () => setState(() => _selectedDateTime = nextWeek),
-                  ),
-                  ActionChip(
-                    key: const ValueKey<String>(
-                      'note_reminder_shortcut_custom',
-                    ),
-                    avatar: Icon(
-                      Icons.edit_calendar_outlined,
-                      size: 16,
-                      color: colors.brandPrimary,
-                    ),
-                    label: Text(l10n.noteReminderCustomDateTime),
-                    onPressed: _pickCustomDateTime,
-                  ),
-                ],
+                ),
               ),
               const SizedBox(height: AppSpacing.md),
-              Container(
-                decoration: BoxDecoration(
-                  color: colors.surfaceVariant,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Column(
-                  children: <Widget>[
-                    ListTile(
-                      key: const ValueKey<String>('note_reminder_date_button'),
-                      leading: Icon(
-                        Icons.calendar_today_outlined,
-                        size: 20,
-                        color: colors.textSecondary,
-                      ),
-                      title: Text(
-                        l10n.noteReminderDateLabel,
-                        style: AppTypography.body(colors),
-                      ),
-                      trailing: Text(
-                        CalendarDateUtils.formatLongDate(
-                          _selectedDateTime,
-                          locale,
-                        ),
-                        style: AppTypography.body(colors).copyWith(
-                          color: colors.brandPrimary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      onTap: _pickDate,
-                    ),
-                    Divider(
-                      height: 1,
-                      indent: 16,
-                      endIndent: 16,
-                      color: colors.divider,
-                    ),
-                    ListTile(
-                      key: const ValueKey<String>('note_reminder_time_button'),
-                      leading: Icon(
-                        Icons.access_time_rounded,
-                        size: 20,
-                        color: colors.textSecondary,
-                      ),
-                      title: Text(
-                        l10n.noteReminderTimeLabel,
-                        style: AppTypography.body(colors),
-                      ),
-                      trailing: Text(
-                        CalendarDateUtils.formatTime(_selectedDateTime),
-                        style: AppTypography.body(colors).copyWith(
-                          color: colors.brandPrimary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      onTap: _pickTime,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                l10n.eventRecurrenceLabel,
-                style: AppTypography.sectionHeader(colors),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: <Widget>[
-                  for (final preset in _rrulePresets)
-                    ChoiceChip(
-                      key: ValueKey<String>(
-                        'note_reminder_rrule_${preset ?? 'never'}',
-                      ),
-                      label: Text(_rruleLabel(context, preset)),
-                      selected: _selectedRrule == preset,
-                      onSelected: (_) =>
-                          setState(() => _selectedRrule = preset),
-                    ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Container(
-                decoration: BoxDecoration(
-                  color: colors.surfaceVariant,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: SwitchListTile(
-                  key: const ValueKey<String>('note_show_in_calendar_switch'),
-                  value: _showInCalendar,
-                  activeThumbColor: Colors.white,
-                  activeTrackColor: colors.brandPrimary,
-                  title: Text(
-                    l10n.noteShowInCalendarLabel,
-                    style: AppTypography.body(colors)
-                        .copyWith(fontWeight: FontWeight.w500),
-                  ),
-                  subtitle: Text(
-                    l10n.noteShowInCalendarSubtitle,
-                    style: AppTypography.caption(colors),
-                  ),
-                  onChanged: (value) => setState(() => _showInCalendar = value),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.lg),
               Row(
                 children: <Widget>[
                   if (_hasExistingReminder) ...<Widget>[
