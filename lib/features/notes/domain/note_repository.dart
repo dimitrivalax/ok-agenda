@@ -59,6 +59,24 @@ abstract interface class NoteRepository {
   /// Updates the accent color of [noteId] (or `null` for default surface).
   Future<void> setNoteColor(String noteId, int? colorHex);
 
+  /// Sets or clears a reminder (`reminderAt`, `reminderRrule`, `showInCalendar`)
+  /// on [noteId] and schedules/cancels the corresponding local notification.
+  Future<NoteItem?> setNoteReminder(
+    String noteId, {
+    required DateTime? reminderAt,
+    String? reminderRrule,
+    required bool showInCalendar,
+  });
+
+  /// Links or unlinks [noteId] to a calendar event (`linkedEventId`) or date
+  /// (`linkedDate`), optionally controlling [showInCalendar].
+  Future<NoteItem?> setNoteCalendarLink(
+    String noteId, {
+    String? linkedEventId,
+    DateTime? linkedDate,
+    bool? showInCalendar,
+  });
+
   /// Duplicates [noteId] (including content blocks and tags) into a new note.
   Future<NoteItem?> duplicateNote(String noteId);
 

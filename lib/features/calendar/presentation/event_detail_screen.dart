@@ -850,7 +850,9 @@ class _LinkedNotesCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Text(
-                          note.title,
+                          note.title.trim().isNotEmpty
+                              ? note.title.trim()
+                              : l10n.notesUntitled,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTypography.body(colors)

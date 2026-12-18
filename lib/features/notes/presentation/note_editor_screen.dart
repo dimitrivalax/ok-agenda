@@ -16,12 +16,15 @@ import 'package:ok_agenda/core/theme/app_spacing.dart';
 import 'package:ok_agenda/core/theme/app_typography.dart';
 import 'package:ok_agenda/core/widgets/ok_sheet_handle.dart';
 import 'package:ok_agenda/features/calendar/presentation/calendar_date_utils.dart';
+import 'package:ok_agenda/features/calendar/presentation/event_detail_providers.dart';
 import 'package:ok_agenda/features/notes/data/note_providers.dart';
 import 'package:ok_agenda/features/notes/domain/note_block.dart';
 import 'package:ok_agenda/features/notes/domain/note_models.dart';
 import 'package:ok_agenda/features/notes/presentation/notes_controller.dart';
+import 'package:ok_agenda/features/notes/presentation/widgets/note_calendar_link_sheet.dart';
 import 'package:ok_agenda/features/notes/presentation/widgets/note_editor_toolbar.dart';
 import 'package:ok_agenda/features/notes/presentation/widgets/note_pickers.dart';
+import 'package:ok_agenda/features/notes/presentation/widgets/note_reminder_sheet.dart';
 import 'package:ok_agenda/l10n/l10n_extension.dart';
 import 'package:uuid/uuid.dart';
 
@@ -595,6 +598,72 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
     await _persistNow(forceEvenIfEmpty: true);
   }
 
+  Future<void> _openReminderSheet() async {
+    final result = await showNoteReminderSheet(
+      context,
+      now: ref.read(clockProvider).now(),
+      initialReminderAt: _reminderAt,
+      initialRrule: _reminderRrule,
+      initialShowInCalendar: _showInCalendar,
+    );
+    if (result == null || !mounted) {
+      return;
+    }
+    setState(() {
+      _reminderAt = result.isDeleted ? null : result.reminderAt;
+      _reminderRrule = result.isDeleted ? null : result.reminderRrule;
+      _showInCalendar = result.showInCalendar;
+    });
+    await _persistNow(forceEvenIfEmpty: true);
+    if (mounted) {
+      final l10n = context.l10n;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              result.isDeleted
+                  ? l10n.noteReminderDeletedMessage
+                  : l10n.noteReminderSavedMessage,
+            ),
+          ),
+        );
+    }
+  }
+
+  Future<void> _openCalendarLinkSheet() async {
+    final result = await showNoteCalendarLinkSheet(
+      context,
+      now: ref.read(clockProvider).now(),
+      initialLinkedEventId: _linkedEventId,
+      initialLinkedDate: _linkedDate,
+      initialShowInCalendar: _showInCalendar,
+    );
+    if (result == null || !mounted) {
+      return;
+    }
+    setState(() {
+      _linkedEventId = result.isRemoved ? null : result.linkedEventId;
+      _linkedDate = result.isRemoved ? null : result.linkedDate;
+      _showInCalendar = result.showInCalendar;
+    });
+    await _persistNow(forceEvenIfEmpty: true);
+    if (mounted) {
+      final l10n = context.l10n;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              result.isRemoved
+                  ? l10n.noteLinkRemovedMessage
+                  : l10n.noteLinkSavedMessage,
+            ),
+          ),
+        );
+    }
+  }
+
   Future<void> _pickFolder() async {
     final folders =
         ref.read(noteFoldersProvider).asData?.value ?? const <NoteFolder>[];
@@ -815,6 +884,8 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
 
   Future<void> _handleOverflowAction(String action) async {
     switch (action) {
+      case 'link_calendar':
+        await _openCalendarLinkSheet();
       case 'folder':
         await _pickFolder();
       case 'tags':
@@ -912,11 +983,7 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
               key: const ValueKey<String>('note_reminder_button'),
               tooltip: l10n.noteReminderAction,
               constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.comingSoonPlaceholder)),
-                );
-              },
+              onPressed: _openReminderSheet,
               icon: Icon(
                 Icons.notifications_active_outlined,
                 color: _reminderAt != null
@@ -929,6 +996,11 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
               tooltip: l10n.actionMore,
               onSelected: _handleOverflowAction,
               itemBuilder: (menuContext) => <PopupMenuEntry<String>>[
+                PopupMenuItem<String>(
+                  key: const ValueKey<String>('note_editor_menu_link_calendar'),
+                  value: 'link_calendar',
+                  child: Text(l10n.noteLinkCalendarAction),
+                ),
                 PopupMenuItem<String>(
                   key: const ValueKey<String>('note_editor_menu_folder'),
                   value: 'folder',
@@ -1001,11 +1073,13 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
                     _NoteMetadataChipsBar(
                       folder: currentFolder,
                       reminderAt: _reminderAt,
+                      showInCalendar: _showInCalendar,
                       linkedEventId: _linkedEventId,
                       linkedDate: _linkedDate,
                       tags: _tags,
                       locale: locale,
                       onTapFolder: _pickFolder,
+                      onTapReminder: _openReminderSheet,
                       onTapTags: _pickTags,
                       onTapLinkedEvent: () {
                         if (_linkedEventId != null &&
@@ -1013,6 +1087,8 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
                           context.push(
                             '/calendar/event/${Uri.encodeComponent(_linkedEventId!)}',
                           );
+                        } else {
+                          unawaited(_openCalendarLinkSheet());
                         }
                       },
                     ),
@@ -1164,33 +1240,51 @@ class _RichParagraphController extends TextEditingController {
   }
 }
 
-class _NoteMetadataChipsBar extends StatelessWidget {
+class _NoteMetadataChipsBar extends ConsumerWidget {
   const _NoteMetadataChipsBar({
     required this.folder,
     required this.reminderAt,
+    required this.showInCalendar,
     required this.linkedEventId,
     required this.linkedDate,
     required this.tags,
     required this.locale,
     required this.onTapFolder,
+    required this.onTapReminder,
     required this.onTapTags,
     required this.onTapLinkedEvent,
   });
 
   final NoteFolder? folder;
   final DateTime? reminderAt;
+  final bool showInCalendar;
   final String? linkedEventId;
   final DateTime? linkedDate;
   final List<NoteTag> tags;
   final Locale locale;
   final VoidCallback onTapFolder;
+  final VoidCallback onTapReminder;
   final VoidCallback onTapTags;
   final VoidCallback onTapLinkedEvent;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.okColors;
     final l10n = context.l10n;
+    final linkedEvent = (linkedEventId != null && linkedEventId!.isNotEmpty)
+        ? ref.watch(eventDetailProvider(linkedEventId!)).asData?.value
+        : null;
+    final linkedLabel = linkedEvent != null
+        ? (linkedEvent.emoji != null && linkedEvent.emoji!.isNotEmpty
+              ? '${linkedEvent.emoji} ${linkedEvent.title}'
+              : linkedEvent.title)
+        : (linkedDate != null
+              ? CalendarDateUtils.formatLongDate(linkedDate!.toLocal(), locale)
+              : l10n.noteLinkedCalendarBadge);
+
+    final reminderLabel = reminderAt != null
+        ? '${DateFormat('d MMM', locale.toLanguageTag()).format(reminderAt!.toLocal())} · ${CalendarDateUtils.formatTime(reminderAt!.toLocal())}${showInCalendar ? ' · ${l10n.noteShownInCalendarShort}' : ''}'
+        : null;
 
     return Wrap(
       spacing: 8,
@@ -1209,8 +1303,8 @@ class _NoteMetadataChipsBar extends StatelessWidget {
             side: BorderSide(color: colors.divider),
             onPressed: onTapFolder,
           ),
-        if (reminderAt != null)
-          Chip(
+        if (reminderLabel != null)
+          ActionChip(
             key: const ValueKey<String>('note_meta_reminder_chip'),
             avatar: Icon(
               Icons.notifications_active_outlined,
@@ -1218,12 +1312,13 @@ class _NoteMetadataChipsBar extends StatelessWidget {
               color: colors.brandPrimary,
             ),
             label: Text(
-              '${DateFormat('d MMM', locale.toLanguageTag()).format(reminderAt!.toLocal())} · ${CalendarDateUtils.formatTime(reminderAt!.toLocal())}',
+              reminderLabel,
               style: AppTypography.caption(colors)
                   .copyWith(color: colors.brandPrimary),
             ),
             backgroundColor: colors.brandPrimaryContainer,
             side: BorderSide.none,
+            onPressed: onTapReminder,
           ),
         if ((linkedEventId != null && linkedEventId!.isNotEmpty) ||
             linkedDate != null)
@@ -1234,18 +1329,10 @@ class _NoteMetadataChipsBar extends StatelessWidget {
               size: 15,
               color: colors.textSecondary,
             ),
-            label: Text(
-              linkedDate != null
-                  ? CalendarDateUtils.formatLongDate(
-                      linkedDate!.toLocal(),
-                      locale,
-                    )
-                  : l10n.noteLinkedCalendarBadge,
-              style: AppTypography.caption(colors),
-            ),
+            label: Text(linkedLabel, style: AppTypography.caption(colors)),
             backgroundColor: colors.surface,
             side: BorderSide(color: colors.divider),
-            onPressed: linkedEventId != null ? onTapLinkedEvent : null,
+            onPressed: onTapLinkedEvent,
           ),
         for (final tag in tags)
           ActionChip(

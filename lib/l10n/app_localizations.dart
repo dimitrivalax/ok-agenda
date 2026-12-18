@@ -1873,6 +1873,144 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Réinitialiser les filtres'**
   String get noteClearFilters;
+
+  /// Titre du bottom sheet de rappel de note
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel de note'**
+  String get noteReminderSheetTitle;
+
+  /// Raccourci rappel dans 1 heure
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans 1 heure'**
+  String get noteReminderInOneHour;
+
+  /// Raccourci rappel ce soir à 18:00
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce soir (18:00)'**
+  String get noteReminderTonight;
+
+  /// Raccourci rappel demain matin à 09:00
+  ///
+  /// In fr, this message translates to:
+  /// **'Demain matin (09:00)'**
+  String get noteReminderTomorrowMorning;
+
+  /// Raccourci rappel la semaine prochaine
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine prochaine'**
+  String get noteReminderNextWeek;
+
+  /// Raccourci date et heure personnalisées
+  ///
+  /// In fr, this message translates to:
+  /// **'Date & heure personnalisées'**
+  String get noteReminderCustomDateTime;
+
+  /// Libellé date du rappel
+  ///
+  /// In fr, this message translates to:
+  /// **'Date'**
+  String get noteReminderDateLabel;
+
+  /// Libellé heure du rappel
+  ///
+  /// In fr, this message translates to:
+  /// **'Heure'**
+  String get noteReminderTimeLabel;
+
+  /// Switch afficher la note dans le calendrier et Ma journée
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher dans le calendrier'**
+  String get noteShowInCalendarLabel;
+
+  /// Sous-titre du switch afficher dans le calendrier
+  ///
+  /// In fr, this message translates to:
+  /// **'Visible dans le Calendrier et Ma journée'**
+  String get noteShowInCalendarSubtitle;
+
+  /// Texte court dans le chip rappel lorsque affiché dans le calendrier
+  ///
+  /// In fr, this message translates to:
+  /// **'Affiché dans le calendrier'**
+  String get noteShownInCalendarShort;
+
+  /// SnackBar après enregistrement du rappel de note
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel enregistré'**
+  String get noteReminderSavedMessage;
+
+  /// SnackBar après suppression du rappel de note
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel supprimé'**
+  String get noteReminderDeletedMessage;
+
+  /// Option menu pour lier la note à un événement ou une date
+  ///
+  /// In fr, this message translates to:
+  /// **'Lier à un événement ou une date'**
+  String get noteLinkCalendarAction;
+
+  /// Titre du bottom sheet lien calendrier
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien avec le calendrier'**
+  String get noteLinkCalendarTitle;
+
+  /// Onglet lier à un événement
+  ///
+  /// In fr, this message translates to:
+  /// **'Événement'**
+  String get noteLinkToEventTab;
+
+  /// Onglet lier à une date
+  ///
+  /// In fr, this message translates to:
+  /// **'Date'**
+  String get noteLinkToDateTab;
+
+  /// Placeholder recherche d'événement à lier
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un événement…'**
+  String get noteLinkSearchEventHint;
+
+  /// État vide sélecteur d'événement
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun événement disponible'**
+  String get noteLinkNoEvents;
+
+  /// Action choisir une date liée
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une date'**
+  String get noteLinkPickDate;
+
+  /// Bouton supprimer le lien calendrier d'une note
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le lien'**
+  String get noteLinkRemove;
+
+  /// SnackBar confirmation lien calendrier enregistré
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien calendrier enregistré'**
+  String get noteLinkSavedMessage;
+
+  /// SnackBar confirmation lien calendrier supprimé
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien calendrier supprimé'**
+  String get noteLinkRemovedMessage;
 }
 
 class _AppLocalizationsDelegate

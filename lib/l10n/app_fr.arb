@@ -1284,5 +1284,97 @@
   "noteClearFilters": "Réinitialiser les filtres",
   "@noteClearFilters": {
     "description": "Bouton effacer les filtres actifs"
+  },
+  "noteReminderSheetTitle": "Rappel de note",
+  "@noteReminderSheetTitle": {
+    "description": "Titre du bottom sheet de rappel de note"
+  },
+  "noteReminderInOneHour": "Dans 1 heure",
+  "@noteReminderInOneHour": {
+    "description": "Raccourci rappel dans 1 heure"
+  },
+  "noteReminderTonight": "Ce soir (18:00)",
+  "@noteReminderTonight": {
+    "description": "Raccourci rappel ce soir à 18:00"
+  },
+  "noteReminderTomorrowMorning": "Demain matin (09:00)",
+  "@noteReminderTomorrowMorning": {
+    "description": "Raccourci rappel demain matin à 09:00"
+  },
+  "noteReminderNextWeek": "Semaine prochaine",
+  "@noteReminderNextWeek": {
+    "description": "Raccourci rappel la semaine prochaine"
+  },
+  "noteReminderCustomDateTime": "Date & heure personnalisées",
+  "@noteReminderCustomDateTime": {
+    "description": "Raccourci date et heure personnalisées"
+  },
+  "noteReminderDateLabel": "Date",
+  "@noteReminderDateLabel": {
+    "description": "Libellé date du rappel"
+  },
+  "noteReminderTimeLabel": "Heure",
+  "@noteReminderTimeLabel": {
+    "description": "Libellé heure du rappel"
+  },
+  "noteShowInCalendarLabel": "Afficher dans le calendrier",
+  "@noteShowInCalendarLabel": {
+    "description": "Switch afficher la note dans le calendrier et Ma journée"
+  },
+  "noteShowInCalendarSubtitle": "Visible dans le Calendrier et Ma journée",
+  "@noteShowInCalendarSubtitle": {
+    "description": "Sous-titre du switch afficher dans le calendrier"
+  },
+  "noteShownInCalendarShort": "Affiché dans le calendrier",
+  "@noteShownInCalendarShort": {
+    "description": "Texte court dans le chip rappel lorsque affiché dans le calendrier"
+  },
+  "noteReminderSavedMessage": "Rappel enregistré",
+  "@noteReminderSavedMessage": {
+    "description": "SnackBar après enregistrement du rappel de note"
+  },
+  "noteReminderDeletedMessage": "Rappel supprimé",
+  "@noteReminderDeletedMessage": {
+    "description": "SnackBar après suppression du rappel de note"
+  },
+  "noteLinkCalendarAction": "Lier à un événement ou une date",
+  "@noteLinkCalendarAction": {
+    "description": "Option menu pour lier la note à un événement ou une date"
+  },
+  "noteLinkCalendarTitle": "Lien avec le calendrier",
+  "@noteLinkCalendarTitle": {
+    "description": "Titre du bottom sheet lien calendrier"
+  },
+  "noteLinkToEventTab": "Événement",
+  "@noteLinkToEventTab": {
+    "description": "Onglet lier à un événement"
+  },
+  "noteLinkToDateTab": "Date",
+  "@noteLinkToDateTab": {
+    "description": "Onglet lier à une date"
+  },
+  "noteLinkSearchEventHint": "Rechercher un événement…",
+  "@noteLinkSearchEventHint": {
+    "description": "Placeholder recherche d'événement à lier"
+  },
+  "noteLinkNoEvents": "Aucun événement disponible",
+  "@noteLinkNoEvents": {
+    "description": "État vide sélecteur d'événement"
+  },
+  "noteLinkPickDate": "Choisir une date",
+  "@noteLinkPickDate": {
+    "description": "Action choisir une date liée"
+  },
+  "noteLinkRemove": "Supprimer le lien",
+  "@noteLinkRemove": {
+    "description": "Bouton supprimer le lien calendrier d'une note"
+  },
+  "noteLinkSavedMessage": "Lien calendrier enregistré",
+  "@noteLinkSavedMessage": {
+    "description": "SnackBar confirmation lien calendrier enregistré"
+  },
+  "noteLinkRemovedMessage": "Lien calendrier supprimé",
+  "@noteLinkRemovedMessage": {
+    "description": "SnackBar confirmation lien calendrier supprimé"
   }
 }

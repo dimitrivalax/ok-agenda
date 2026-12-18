@@ -260,12 +260,60 @@ final class LocalNotificationService {
       );
     }
 
-    // 4. Notes with active reminder.
+    // 4. Notes with active reminder (single-shot or recurring via `reminderRrule`).
     for (final note in notes) {
       final reminderAt = note.reminderAt?.toUtc();
-      if (note.isArchived ||
-          reminderAt == null ||
-          !reminderAt.isAfter(nowUtc)) {
+      if (note.isArchived || reminderAt == null) {
+        continue;
+      }
+      final trimmedRrule = note.reminderRrule?.trim();
+      final isRecurring = trimmedRrule != null && trimmedRrule.isNotEmpty;
+      final displayTitle = note.title.trim().isNotEmpty
+          ? note.title.trim()
+          : 'Note';
+
+      if (isRecurring) {
+        final syntheticEvent = CalendarEvent(
+          id: 'note:${note.noteId}',
+          calendarId: 'notes',
+          title: displayTitle,
+          startAt: reminderAt,
+          endAt: reminderAt.add(const Duration(minutes: 30)),
+          timezoneId: resolvedDeviceTz,
+          rrule: trimmedRrule,
+          updatedAt: nowUtc,
+        );
+        final occurrences = _rruleEngine.expand(
+          syntheticEvent,
+          nowUtc,
+          horizonEndUtc,
+        );
+        for (final occurrence in occurrences) {
+          final triggerAt = occurrence.startAt.toUtc();
+          if (!triggerAt.isAfter(nowUtc)) {
+            continue;
+          }
+          candidates.add(
+            ScheduledNotificationRequest(
+              id: generateNotificationId(
+                'note:${note.noteId}:${occurrence.dateIso}',
+              ),
+              channel: NotificationChannelType.notes,
+              title: displayTitle,
+              body: note.body,
+              scheduledAt: triggerAt,
+              timezoneId: resolvedDeviceTz,
+              payload: NotificationPayload(
+                type: NotificationTargetType.note,
+                id: note.noteId,
+              ),
+            ),
+          );
+        }
+        continue;
+      }
+
+      if (!reminderAt.isAfter(nowUtc)) {
         continue;
       }
       candidates.add(
@@ -274,7 +322,7 @@ final class LocalNotificationService {
               note.notificationId ??
               generateNotificationId('note:${note.noteId}'),
           channel: NotificationChannelType.notes,
-          title: note.title,
+          title: displayTitle,
           body: note.body,
           scheduledAt: reminderAt,
           timezoneId: resolvedDeviceTz,
@@ -368,6 +416,7 @@ final class LocalNotificationService {
                     isUtc: true,
                   )
                 : null,
+            reminderRrule: n.reminderRrule,
             notificationId: n.notificationId,
             isArchived: n.isArchived,
           ),

@@ -91,8 +91,8 @@ class NoteDao extends DatabaseAccessor<AppDatabase> with _$NoteDaoMixin {
     return query.watch();
   }
 
-  /// Watches non-archived notes visible in the calendar whose reminder or
-  /// linked date falls inside `[rangeStartMs, rangeEndMs]`.
+  /// Watches non-archived notes visible in the calendar whose reminder,
+  /// recurring reminder series, or linked date falls inside `[rangeStartMs, rangeEndMs]`.
   Stream<List<NoteRow>> watchCalendarNotesInRange(
     int rangeStartMs,
     int rangeEndMs,
@@ -103,13 +103,17 @@ class NoteDao extends DatabaseAccessor<AppDatabase> with _$NoteDaoMixin {
                 t.reminderAt.isNotNull() &
                 t.reminderAt.isBiggerOrEqualValue(rangeStartMs) &
                 t.reminderAt.isSmallerOrEqualValue(rangeEndMs);
+            final recurringReminder =
+                t.reminderRrule.isNotNull() &
+                t.reminderAt.isNotNull() &
+                t.reminderAt.isSmallerOrEqualValue(rangeEndMs);
             final linkedDateInRange =
                 t.linkedDate.isNotNull() &
                 t.linkedDate.isBiggerOrEqualValue(rangeStartMs) &
                 t.linkedDate.isSmallerOrEqualValue(rangeEndMs);
             return t.isArchived.equals(false) &
                 t.showInCalendar.equals(true) &
-                (reminderInRange | linkedDateInRange);
+                (reminderInRange | recurringReminder | linkedDateInRange);
           })
           ..orderBy([
             (t) => OrderingTerm(expression: t.reminderAt),

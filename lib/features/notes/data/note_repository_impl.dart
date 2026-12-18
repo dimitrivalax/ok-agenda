@@ -401,6 +401,52 @@ final class NoteRepositoryImpl implements NoteRepository {
   }
 
   @override
+  Future<NoteItem?> setNoteReminder(
+    String noteId, {
+    required DateTime? reminderAt,
+    String? reminderRrule,
+    required bool showInCalendar,
+  }) async {
+    final existing = await getNoteById(noteId);
+    if (existing == null) {
+      return null;
+    }
+    return saveNote(
+      existing.copyWith(
+        reminderAt: reminderAt?.toUtc(),
+        reminderRrule: reminderAt != null ? reminderRrule : null,
+        showInCalendar: showInCalendar,
+      ),
+    );
+  }
+
+  @override
+  Future<NoteItem?> setNoteCalendarLink(
+    String noteId, {
+    String? linkedEventId,
+    DateTime? linkedDate,
+    bool? showInCalendar,
+  }) async {
+    final existing = await getNoteById(noteId);
+    if (existing == null) {
+      return null;
+    }
+    final normalizedEventId = linkedEventId?.trim().isEmpty == true
+        ? null
+        : linkedEventId?.trim();
+    final normalizedDate = linkedDate != null
+        ? DateTime.utc(linkedDate.year, linkedDate.month, linkedDate.day)
+        : null;
+    return saveNote(
+      existing.copyWith(
+        linkedEventId: normalizedEventId,
+        linkedDate: normalizedDate,
+        showInCalendar: showInCalendar ?? existing.showInCalendar,
+      ),
+    );
+  }
+
+  @override
   Future<NoteItem?> duplicateNote(String noteId) async {
     final existing = await getNoteById(noteId);
     if (existing == null) {

@@ -338,6 +338,247 @@ void main() {
       expect(eventsOnly.whereType<HolidayCalendarItem>(), isEmpty);
       expect(eventsOnly.whereType<ContactBirthdayCalendarItem>(), isEmpty);
     });
+
+    test('projects recurring note reminders, linked_date all-day notes, folder/default Amber color fallback, and respects show_in_calendar', () async {
+      // Folder with emerald color for fallback test.
+      await db.noteDao.upsertFolder(
+        NoteFoldersCompanion.insert(
+          id: 'folder-1',
+          name: 'Projet',
+          colorHex: 0xFF2EAD6B,
+        ),
+      );
+
+      // 1. Recurring weekly note reminder with custom color.
+      await db.noteDao.upsertNote(
+        NotesCompanion.insert(
+          id: 'note-recurring',
+          title: 'Bilan hebdo',
+          contentJson: '[]',
+          plainText: 'Points clés',
+          colorHex: const Value(0xFF7E7DF0),
+          reminderAt: Value(
+            DateTime.utc(2026, 12, 5, 14, 0).millisecondsSinceEpoch,
+          ),
+          reminderRrule: const Value('FREQ=WEEKLY'),
+          showInCalendar: const Value(true),
+          createdAt: clock.now().millisecondsSinceEpoch,
+          updatedAt: clock.now().millisecondsSinceEpoch,
+        ),
+      );
+
+      // 2. Date-linked note (no reminder) inheriting folder color.
+      await db.noteDao.upsertNote(
+        NotesCompanion.insert(
+          id: 'note-linked-date',
+          folderId: const Value('folder-1'),
+          title: 'Livraison V1',
+          contentJson: '[]',
+          plainText: 'Checklist déploiement',
+          linkedDate: Value(DateTime.utc(2026, 12, 20).millisecondsSinceEpoch),
+          showInCalendar: const Value(true),
+          createdAt: clock.now().millisecondsSinceEpoch,
+          updatedAt: clock.now().millisecondsSinceEpoch,
+        ),
+      );
+
+      // 3. Note with reminder, no color & no folder -> default Amber 0xFFF59E0B.
+      await db.noteDao.upsertNote(
+        NotesCompanion.insert(
+          id: 'note-amber',
+          title: 'Rappel simple',
+          contentJson: '[]',
+          plainText: '',
+          reminderAt: Value(
+            DateTime.utc(2026, 12, 18, 11, 0).millisecondsSinceEpoch,
+          ),
+          showInCalendar: const Value(true),
+          createdAt: clock.now().millisecondsSinceEpoch,
+          updatedAt: clock.now().millisecondsSinceEpoch,
+        ),
+      );
+
+      // 4. Note with showInCalendar = false -> must NOT appear in Calendar.
+      await db.noteDao.upsertNote(
+        NotesCompanion.insert(
+          id: 'note-hidden',
+          title: 'Privé',
+          contentJson: '[]',
+          plainText: '',
+          reminderAt: Value(
+            DateTime.utc(2026, 12, 18, 12, 0).millisecondsSinceEpoch,
+          ),
+          showInCalendar: const Value(false),
+          createdAt: clock.now().millisecondsSinceEpoch,
+          updatedAt: clock.now().millisecondsSinceEpoch,
+        ),
+      );
+
+      final items = await repository
+          .watchCalendarItems(
+            DateTime.utc(2026, 12, 1),
+            DateTime.utc(2026, 12, 31, 23, 59),
+            filter: const CalendarItemsFilter(
+              showTasks: false,
+              showNotes: true,
+              showHolidays: false,
+              showContactBirthdays: false,
+            ),
+          )
+          .first;
+
+      final noteItems = items.whereType<NoteReminderCalendarItem>().toList();
+
+      // Weekly from Dec 5 -> Dec 5, 12, 19, 26 (4 occurrences).
+      final recurring = noteItems
+          .where((n) => n.noteId == 'note-recurring')
+          .toList();
+      expect(recurring, hasLength(4));
+      expect(recurring.first.colorHex, 0xFF7E7DF0);
+      expect(recurring.first.hasReminder, isTrue);
+      expect(recurring.first.isAllDay, isFalse);
+      expect(
+        recurring.first.endAt.difference(recurring.first.startAt),
+        const Duration(minutes: 30),
+      );
+
+      // Date-linked note is all-day with folder color.
+      final linked = noteItems.singleWhere(
+        (n) => n.noteId == 'note-linked-date',
+      );
+      expect(linked.isAllDay, isTrue);
+      expect(linked.hasReminder, isFalse);
+      expect(linked.colorHex, 0xFF2EAD6B);
+
+      // Default Amber color when neither note nor folder defines color.
+      final amber = noteItems.singleWhere((n) => n.noteId == 'note-amber');
+      expect(amber.colorHex, 0xFFF59E0B);
+
+      // Note with showInCalendar == false is excluded.
+      expect(noteItems.any((n) => n.noteId == 'note-hidden'), isFalse);
+    });
+
+    test(
+      'projects recurring note reminders, linked_date all-day notes, folder/default Amber color fallback, and respects show_in_calendar',
+      () async {
+        // Folder with emerald color for fallback test.
+        await db.noteDao.upsertFolder(
+          NoteFoldersCompanion.insert(
+            id: 'folder-1',
+            name: 'Projet',
+            colorHex: 0xFF2EAD6B,
+          ),
+        );
+
+        // 1. Recurring weekly note reminder with custom color.
+        await db.noteDao.upsertNote(
+          NotesCompanion.insert(
+            id: 'note-recurring',
+            title: 'Bilan hebdo',
+            contentJson: '[]',
+            plainText: 'Points clés',
+            colorHex: const Value(0xFF7E7DF0),
+            reminderAt: Value(
+              DateTime.utc(2026, 12, 5, 14, 0).millisecondsSinceEpoch,
+            ),
+            reminderRrule: const Value('FREQ=WEEKLY'),
+            showInCalendar: const Value(true),
+            createdAt: clock.now().millisecondsSinceEpoch,
+            updatedAt: clock.now().millisecondsSinceEpoch,
+          ),
+        );
+
+        // 2. Date-linked note (no reminder) inheriting folder color.
+        await db.noteDao.upsertNote(
+          NotesCompanion.insert(
+            id: 'note-linked-date',
+            folderId: const Value('folder-1'),
+            title: 'Livraison V1',
+            contentJson: '[]',
+            plainText: 'Checklist déploiement',
+            linkedDate: Value(DateTime.utc(2026, 12, 20).millisecondsSinceEpoch),
+            showInCalendar: const Value(true),
+            createdAt: clock.now().millisecondsSinceEpoch,
+            updatedAt: clock.now().millisecondsSinceEpoch,
+          ),
+        );
+
+        // 3. Note with reminder, no color & no folder -> default Amber 0xFFF59E0B.
+        await db.noteDao.upsertNote(
+          NotesCompanion.insert(
+            id: 'note-amber',
+            title: 'Rappel simple',
+            contentJson: '[]',
+            plainText: '',
+            reminderAt: Value(
+              DateTime.utc(2026, 12, 18, 11, 0).millisecondsSinceEpoch,
+            ),
+            showInCalendar: const Value(true),
+            createdAt: clock.now().millisecondsSinceEpoch,
+            updatedAt: clock.now().millisecondsSinceEpoch,
+          ),
+        );
+
+        // 4. Note with showInCalendar = false -> must NOT appear in Calendar.
+        await db.noteDao.upsertNote(
+          NotesCompanion.insert(
+            id: 'note-hidden',
+            title: 'Privé',
+            contentJson: '[]',
+            plainText: '',
+            reminderAt: Value(
+              DateTime.utc(2026, 12, 18, 12, 0).millisecondsSinceEpoch,
+            ),
+            showInCalendar: const Value(false),
+            createdAt: clock.now().millisecondsSinceEpoch,
+            updatedAt: clock.now().millisecondsSinceEpoch,
+          ),
+        );
+
+        final items = await repository
+            .watchCalendarItems(
+              DateTime.utc(2026, 12, 1),
+              DateTime.utc(2026, 12, 31, 23, 59),
+              filter: const CalendarItemsFilter(
+                showTasks: false,
+                showNotes: true,
+                showHolidays: false,
+                showContactBirthdays: false,
+              ),
+            )
+            .first;
+
+        final noteItems = items.whereType<NoteReminderCalendarItem>().toList();
+
+        // Weekly from Dec 5 -> Dec 5, 12, 19, 26 (4 occurrences).
+        final recurring = noteItems
+            .where((n) => n.noteId == 'note-recurring')
+            .toList();
+        expect(recurring, hasLength(4));
+        expect(recurring.first.colorHex, 0xFF7E7DF0);
+        expect(recurring.first.hasReminder, isTrue);
+        expect(recurring.first.isAllDay, isFalse);
+        expect(
+          recurring.first.endAt.difference(recurring.first.startAt),
+          const Duration(minutes: 30),
+        );
+
+        // Date-linked note is all-day with folder color.
+        final linked = noteItems.singleWhere(
+          (n) => n.noteId == 'note-linked-date',
+        );
+        expect(linked.isAllDay, isTrue);
+        expect(linked.hasReminder, isFalse);
+        expect(linked.colorHex, 0xFF2EAD6B);
+
+        // Default Amber color when neither note nor folder defines color.
+        final amber = noteItems.singleWhere((n) => n.noteId == 'note-amber');
+        expect(amber.colorHex, 0xFFF59E0B);
+
+        // Note with showInCalendar == false is excluded.
+        expect(noteItems.any((n) => n.noteId == 'note-hidden'), isFalse);
+      },
+    );
   });
 
   group('Local & native event write behavior & notification hooks', () {

@@ -114,6 +114,11 @@ class CalendarItemCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadius.card),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
+        key: item is NoteReminderCalendarItem
+            ? ValueKey<String>(
+                'calendar_note_item_${(item as NoteReminderCalendarItem).noteId}',
+              )
+            : null,
         onTap: onTap,
         child: Padding(
           padding: EdgeInsets.fromLTRB(
@@ -187,18 +192,9 @@ class _CalendarItemLeading extends StatelessWidget {
         ),
         child: Icon(Icons.cake_outlined, size: 16, color: barColor),
       ),
-      NoteReminderCalendarItem() => Container(
-        width: 28,
-        height: 28,
-        decoration: BoxDecoration(
-          color: barColor.withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Icon(
-          Icons.notifications_active_outlined,
-          size: 16,
-          color: barColor,
-        ),
+      NoteReminderCalendarItem(:final hasReminder) => _NoteCalendarBadgeIcon(
+        color: barColor,
+        hasReminder: hasReminder,
       ),
       HolidayCalendarItem() || EventCalendarItem() => Container(
         width: 4,
@@ -274,6 +270,8 @@ class _CalendarItemBody extends StatelessWidget {
       EventCalendarItem(:final event)
           when event.emoji != null && event.emoji!.isNotEmpty =>
         '${event.emoji} ${event.title}',
+      NoteReminderCalendarItem() when item.title.trim().isEmpty =>
+        l10n.notesUntitled,
       _ => item.title,
     };
 
@@ -389,6 +387,57 @@ class _CalendarItemTrailing extends StatelessWidget {
           height: 1.25,
           color: colors.textSecondary,
         ),
+      ),
+    );
+  }
+}
+
+class _NoteCalendarBadgeIcon extends StatelessWidget {
+  const _NoteCalendarBadgeIcon({
+    required this.color,
+    required this.hasReminder,
+  });
+
+  final Color color;
+  final bool hasReminder;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.okColors;
+    return SizedBox(
+      width: 28,
+      height: 28,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          Container(
+            width: 28,
+            height: 28,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(Icons.sticky_note_2_outlined, size: 16, color: color),
+          ),
+          if (hasReminder)
+            Positioned(
+              right: -2,
+              bottom: -2,
+              child: Container(
+                width: 14,
+                height: 14,
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.notifications_active_rounded,
+                  size: 11,
+                  color: color,
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

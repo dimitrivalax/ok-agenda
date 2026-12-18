@@ -175,6 +175,7 @@ final class NoteReminderSource {
     required this.title,
     required this.reminderAt,
     this.body = '',
+    this.reminderRrule,
     this.notificationId,
     this.isArchived = false,
   });
@@ -183,6 +184,7 @@ final class NoteReminderSource {
   final String title;
   final String body;
   final DateTime? reminderAt;
+  final String? reminderRrule;
   final int? notificationId;
   final bool isArchived;
 }

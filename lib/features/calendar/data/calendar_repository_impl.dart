@@ -753,6 +753,7 @@ final class CalendarRepositoryImpl implements CalendarRepository {
     List<TaskRow>? latestTasks;
     List<TaskListRow>? latestTaskLists;
     List<NoteRow>? latestNotes;
+    List<NoteFolderRow>? latestNoteFolders;
     List<ContactBirthday> latestBirthdays = const <ContactBirthday>[];
     var birthdaysLoaded = !filter.showContactBirthdays;
 
@@ -776,7 +777,8 @@ final class CalendarRepositoryImpl implements CalendarRepository {
           (latestTasks == null || latestTaskLists == null)) {
         return;
       }
-      if (filter.showNotes && latestNotes == null) {
+      if (filter.showNotes &&
+          (latestNotes == null || latestNoteFolders == null)) {
         return;
       }
       if (!birthdaysLoaded) {
@@ -792,6 +794,7 @@ final class CalendarRepositoryImpl implements CalendarRepository {
         tasks: latestTasks ?? const <TaskRow>[],
         taskLists: latestTaskLists ?? const <TaskListRow>[],
         notes: latestNotes ?? const <NoteRow>[],
+        noteFolders: latestNoteFolders ?? const <NoteFolderRow>[],
         holidays: holidayItems,
         birthdays: latestBirthdays,
       );
@@ -839,6 +842,12 @@ final class CalendarRepositoryImpl implements CalendarRepository {
           subscriptions.add(
             _noteDao.watchCalendarNotesInRange(startMs, endMs).listen((rows) {
               latestNotes = rows;
+              emitIfReady();
+            }, onError: controller.addError),
+          );
+          subscriptions.add(
+            _noteDao.watchFolders().listen((rows) {
+              latestNoteFolders = rows;
               emitIfReady();
             }, onError: controller.addError),
           );
@@ -927,6 +936,7 @@ final class CalendarRepositoryImpl implements CalendarRepository {
     required List<TaskRow> tasks,
     required List<TaskListRow> taskLists,
     required List<NoteRow> notes,
+    required List<NoteFolderRow> noteFolders,
     required List<HolidayCalendarItem> holidays,
     required List<ContactBirthday> birthdays,
   }) {
@@ -1009,39 +1019,101 @@ final class CalendarRepositoryImpl implements CalendarRepository {
       }
     }
 
-    // 3. Notes with reminderAt or linkedDate in range.
+    // 3. Notes with reminderAt (one-shot or recurring) or linkedDate in range.
     if (filter.showNotes) {
+      final folderColorById = <String, int>{
+        for (final folder in noteFolders) folder.id: folder.colorHex,
+      };
       for (final note in notes) {
-        final hasReminder = note.reminderAt != null;
-        final anchorMs = note.reminderAt ?? note.linkedDate;
-        if (anchorMs == null) {
+        final resolvedColor =
+            note.colorHex ??
+            (note.folderId != null ? folderColorById[note.folderId!] : null) ??
+            _defaultNoteCalendarColorHex;
+        final resolvedTitle = _resolveNoteCalendarTitle(note);
+
+        if (note.reminderAt != null) {
+          final reminderStart = DateTime.fromMillisecondsSinceEpoch(
+            note.reminderAt!,
+            isUtc: true,
+          );
+          final trimmedRrule = note.reminderRrule?.trim();
+          if (trimmedRrule != null && trimmedRrule.isNotEmpty) {
+            final synthetic = CalendarEvent(
+              id: 'note:${note.id}',
+              calendarId: 'notes',
+              title: resolvedTitle,
+              startAt: reminderStart,
+              endAt: reminderStart.add(const Duration(minutes: 30)),
+              timezoneId: 'UTC',
+              rrule: trimmedRrule,
+              updatedAt: reminderStart,
+            );
+            final occurrences = _rruleEngine.expand(
+              synthetic,
+              rangeStartUtc,
+              rangeEndUtc,
+            );
+            for (final occurrence in occurrences) {
+              items.add(
+                NoteReminderCalendarItem(
+                  id: 'note:${note.id}@${occurrence.startAt.toUtc().millisecondsSinceEpoch}',
+                  noteId: note.id,
+                  title: resolvedTitle,
+                  startAt: occurrence.startAt,
+                  endAt: occurrence.endAt,
+                  isAllDay: false,
+                  colorHex: resolvedColor,
+                  hasReminder: true,
+                  linkedEventId: note.linkedEventId,
+                  previewText: note.plainText,
+                ),
+              );
+            }
+          } else {
+            final end = reminderStart.add(const Duration(minutes: 30));
+            if (!reminderStart.isAfter(rangeEndUtc) &&
+                !end.isBefore(rangeStartUtc)) {
+              items.add(
+                NoteReminderCalendarItem(
+                  id: 'note:${note.id}',
+                  noteId: note.id,
+                  title: resolvedTitle,
+                  startAt: reminderStart,
+                  endAt: end,
+                  isAllDay: false,
+                  colorHex: resolvedColor,
+                  hasReminder: true,
+                  linkedEventId: note.linkedEventId,
+                  previewText: note.plainText,
+                ),
+              );
+            }
+          }
           continue;
         }
-        final start = DateTime.fromMillisecondsSinceEpoch(
-          anchorMs,
-          isUtc: true,
-        );
-        final end = hasReminder
-            ? start.add(const Duration(minutes: 30))
-            : DateTime.utc(
-                start.year,
-                start.month,
-                start.day,
-              ).add(const Duration(days: 1));
-        items.add(
-          NoteReminderCalendarItem(
-            id: 'note:${note.id}',
-            noteId: note.id,
-            title: note.title,
-            startAt: start,
-            endAt: end,
-            isAllDay: !hasReminder,
-            colorHex: note.colorHex ?? _defaultNoteCalendarColorHex,
-            hasReminder: hasReminder,
-            linkedEventId: note.linkedEventId,
-            previewText: note.plainText,
-          ),
-        );
+
+        if (note.linkedDate != null) {
+          final start = DateTime.fromMillisecondsSinceEpoch(
+            note.linkedDate!,
+            isUtc: true,
+          );
+          final dayStart = DateTime.utc(start.year, start.month, start.day);
+          final end = dayStart.add(const Duration(days: 1));
+          items.add(
+            NoteReminderCalendarItem(
+              id: 'note:${note.id}',
+              noteId: note.id,
+              title: resolvedTitle,
+              startAt: dayStart,
+              endAt: end,
+              isAllDay: true,
+              colorHex: resolvedColor,
+              hasReminder: false,
+              linkedEventId: note.linkedEventId,
+              previewText: note.plainText,
+            ),
+          );
+        }
       }
     }
 
@@ -1072,5 +1144,17 @@ final class CalendarRepositoryImpl implements CalendarRepository {
       return a.title.compareTo(b.title);
     });
     return items;
+  }
+
+  static String _resolveNoteCalendarTitle(NoteRow note) {
+    final cleanTitle = note.title.trim();
+    if (cleanTitle.isNotEmpty) {
+      return cleanTitle;
+    }
+    final firstLine = note.plainText
+        .split('\n')
+        .map((line) => line.trim())
+        .firstWhere((line) => line.isNotEmpty, orElse: () => '');
+    return firstLine;
   }
 }

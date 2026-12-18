@@ -990,4 +990,74 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noteClearFilters => 'Réinitialiser les filtres';
+
+  @override
+  String get noteReminderSheetTitle => 'Rappel de note';
+
+  @override
+  String get noteReminderInOneHour => 'Dans 1 heure';
+
+  @override
+  String get noteReminderTonight => 'Ce soir (18:00)';
+
+  @override
+  String get noteReminderTomorrowMorning => 'Demain matin (09:00)';
+
+  @override
+  String get noteReminderNextWeek => 'Semaine prochaine';
+
+  @override
+  String get noteReminderCustomDateTime => 'Date & heure personnalisées';
+
+  @override
+  String get noteReminderDateLabel => 'Date';
+
+  @override
+  String get noteReminderTimeLabel => 'Heure';
+
+  @override
+  String get noteShowInCalendarLabel => 'Afficher dans le calendrier';
+
+  @override
+  String get noteShowInCalendarSubtitle =>
+      'Visible dans le Calendrier et Ma journée';
+
+  @override
+  String get noteShownInCalendarShort => 'Affiché dans le calendrier';
+
+  @override
+  String get noteReminderSavedMessage => 'Rappel enregistré';
+
+  @override
+  String get noteReminderDeletedMessage => 'Rappel supprimé';
+
+  @override
+  String get noteLinkCalendarAction => 'Lier à un événement ou une date';
+
+  @override
+  String get noteLinkCalendarTitle => 'Lien avec le calendrier';
+
+  @override
+  String get noteLinkToEventTab => 'Événement';
+
+  @override
+  String get noteLinkToDateTab => 'Date';
+
+  @override
+  String get noteLinkSearchEventHint => 'Rechercher un événement…';
+
+  @override
+  String get noteLinkNoEvents => 'Aucun événement disponible';
+
+  @override
+  String get noteLinkPickDate => 'Choisir une date';
+
+  @override
+  String get noteLinkRemove => 'Supprimer le lien';
+
+  @override
+  String get noteLinkSavedMessage => 'Lien calendrier enregistré';
+
+  @override
+  String get noteLinkRemovedMessage => 'Lien calendrier supprimé';
 }

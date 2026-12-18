@@ -1,19 +1,51 @@
 // SPDX-License-Identifier: EUPL-1.2
 
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ok_agenda/core/notifications/notification_models.dart';
+import 'package:ok_agenda/core/notifications/notification_providers.dart';
 import 'package:ok_agenda/core/router/app_router.dart';
 import 'package:ok_agenda/core/theme/app_theme.dart';
 import 'package:ok_agenda/features/settings/presentation/settings_providers.dart';
 import 'package:ok_agenda/l10n/app_localizations.dart';
 
 /// Root widget for Ok-Agenda, driven reactively by [appThemeModeProvider],
-/// [appLocaleProvider], and [appRouterProvider].
-class OkAgendaApp extends ConsumerWidget {
+/// [appLocaleProvider], [appRouterProvider], and local notification tap routing.
+class OkAgendaApp extends ConsumerStatefulWidget {
   const OkAgendaApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<OkAgendaApp> createState() => _OkAgendaAppState();
+}
+
+class _OkAgendaAppState extends ConsumerState<OkAgendaApp> {
+  StreamSubscription<NotificationPayload>? _notificationTapSub;
+
+  @override
+  void initState() {
+    super.initState();
+    final notificationService = ref.read(localNotificationServiceProvider);
+    unawaited(notificationService.initialize());
+    _notificationTapSub = notificationService.onNotificationTapped.listen((
+      payload,
+    ) {
+      if (!mounted) {
+        return;
+      }
+      ref.read(appRouterProvider).push(payload.toRoutePath());
+    });
+  }
+
+  @override
+  void dispose() {
+    unawaited(_notificationTapSub?.cancel());
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final themeMode = ref.watch(appThemeModeProvider);
     final locale = ref.watch(appLocaleProvider);
     final router = ref.watch(appRouterProvider);

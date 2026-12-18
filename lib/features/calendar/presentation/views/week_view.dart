@@ -733,10 +733,23 @@ class _WeekAllDayStrip extends StatelessWidget {
                                     ),
                                   ),
                                   const SizedBox(width: 2),
+                                ] else if (item
+                                    is NoteReminderCalendarItem) ...<Widget>[
+                                  Icon(
+                                    item.hasReminder
+                                        ? Icons.notifications_active_outlined
+                                        : Icons.sticky_note_2_outlined,
+                                    size: 11,
+                                    color: Color(item.colorHex),
+                                  ),
+                                  const SizedBox(width: 2),
                                 ],
                                 Expanded(
                                   child: Text(
-                                    item.title,
+                                    item is NoteReminderCalendarItem &&
+                                            item.title.trim().isEmpty
+                                        ? l10n.notesUntitled
+                                        : item.title,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
@@ -1025,10 +1038,25 @@ class _WeekTimedBlock extends StatelessWidget {
                             ),
                           ),
                         ),
+                      ] else if (block.item
+                          is NoteReminderCalendarItem) ...<Widget>[
+                        Padding(
+                          padding: const EdgeInsets.only(top: 1, right: 2),
+                          child: Icon(
+                            (block.item as NoteReminderCalendarItem).hasReminder
+                                ? Icons.notifications_active_outlined
+                                : Icons.sticky_note_2_outlined,
+                            size: isWide ? 12 : 10,
+                            color: accent,
+                          ),
+                        ),
                       ],
                       Expanded(
                         child: Text(
-                          block.item.title,
+                          block.item is NoteReminderCalendarItem &&
+                                  block.item.title.trim().isEmpty
+                              ? context.l10n.notesUntitled
+                              : block.item.title,
                           maxLines: isWide ? 2 : 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -1052,10 +1080,13 @@ class _WeekTimedBlock extends StatelessWidget {
                   ),
                   if (isWide && height >= 36)
                     Text(
-                      CalendarDateUtils.formatTimeRange(
-                        startDisplay,
-                        endDisplay,
-                      ),
+                      block.item is NoteReminderCalendarItem ||
+                              block.item is TaskCalendarItem
+                          ? CalendarDateUtils.formatTime(startDisplay)
+                          : CalendarDateUtils.formatTimeRange(
+                              startDisplay,
+                              endDisplay,
+                            ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(

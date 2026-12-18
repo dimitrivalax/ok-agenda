@@ -356,6 +356,9 @@ class _DayAllDaySection extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppRadius.pill),
               clipBehavior: Clip.antiAlias,
               child: InkWell(
+                key: item is NoteReminderCalendarItem
+                    ? ValueKey<String>('calendar_note_allday_${item.noteId}')
+                    : null,
                 onTap: () => onTapItem(item),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
@@ -414,7 +417,10 @@ class _DayAllDaySection extends StatelessWidget {
                         const SizedBox(width: 6),
                       ],
                       Text(
-                        item.title,
+                        item is NoteReminderCalendarItem &&
+                                item.title.trim().isEmpty
+                            ? l10n.notesUntitled
+                            : item.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -640,6 +646,8 @@ class _DayTimedEventCard extends StatelessWidget {
       EventCalendarItem(:final event)
           when event.emoji != null && event.emoji!.isNotEmpty =>
         '${event.emoji} ${event.title}',
+      NoteReminderCalendarItem() when block.item.title.trim().isEmpty =>
+        context.l10n.notesUntitled,
       _ => block.item.title,
     };
     final location = switch (block.item) {
@@ -662,6 +670,11 @@ class _DayTimedEventCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
+          key: block.item is NoteReminderCalendarItem
+              ? ValueKey<String>(
+                  'calendar_note_day_${(block.item as NoteReminderCalendarItem).noteId}',
+                )
+              : null,
           onTap: onTap,
           child: Container(
             decoration: BoxDecoration(
@@ -707,11 +720,20 @@ class _DayTimedEventCard extends StatelessWidget {
                       ] else if (block.item
                           is NoteReminderCalendarItem) ...<Widget>[
                         Icon(
-                          Icons.notifications_active_outlined,
-                          size: 15,
+                          Icons.sticky_note_2_outlined,
+                          size: 14,
                           color: accent,
                         ),
-                        const SizedBox(width: 6),
+                        if ((block.item as NoteReminderCalendarItem)
+                            .hasReminder) ...<Widget>[
+                          const SizedBox(width: 2),
+                          Icon(
+                            Icons.notifications_active_outlined,
+                            size: 13,
+                            color: accent,
+                          ),
+                        ],
+                        const SizedBox(width: 5),
                       ],
                       Expanded(
                         child: Text(
