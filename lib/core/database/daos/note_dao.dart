@@ -114,6 +114,13 @@ class NoteDao extends DatabaseAccessor<AppDatabase> with _$NoteDaoMixin {
     return (select(notes)..where((t) => t.id.equals(id))).getSingleOrNull();
   }
 
+  Future<List<NoteRow>> getNotesWithReminders() {
+    return (select(notes)
+          ..where((t) => t.isArchived.equals(false) & t.reminderAt.isNotNull())
+          ..orderBy([(t) => OrderingTerm(expression: t.reminderAt)]))
+        .get();
+  }
+
   Future<void> upsertNote(NotesCompanion entry) {
     return into(notes).insertOnConflictUpdate(entry);
   }

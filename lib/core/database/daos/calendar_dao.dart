@@ -57,6 +57,18 @@ class CalendarDao extends DatabaseAccessor<AppDatabase>
     return (delete(localCalendars)..where((t) => t.id.equals(id))).go();
   }
 
+  Future<int> setCalendarVisibility(String id, {required bool isVisible}) {
+    return (update(localCalendars)..where((t) => t.id.equals(id))).write(
+      LocalCalendarsCompanion(isVisible: Value(isVisible)),
+    );
+  }
+
+  Future<int> setCalendarReadOnly(String id, {required bool isReadOnly}) {
+    return (update(localCalendars)..where((t) => t.id.equals(id))).write(
+      LocalCalendarsCompanion(isReadOnly: Value(isReadOnly)),
+    );
+  }
+
   // ---------------------------------------------------------------------------
   // Events
   // ---------------------------------------------------------------------------
@@ -109,6 +121,55 @@ class CalendarDao extends DatabaseAccessor<AppDatabase>
 
   Future<EventRow?> getEventById(String id) {
     return (select(events)..where((t) => t.id.equals(id))).getSingleOrNull();
+  }
+
+  Future<EventRow?> getEventByNativeId(
+    String calendarId,
+    String nativeEventId,
+  ) {
+    return (select(events)..where(
+          (t) =>
+              t.calendarId.equals(calendarId) &
+              t.nativeEventId.equals(nativeEventId),
+        ))
+        .getSingleOrNull();
+  }
+
+  Future<List<EventRow>> getEventsForCalendar(
+    String calendarId, {
+    bool includeDeleted = false,
+  }) {
+    final query = select(events)
+      ..where((t) {
+        Expression<bool> predicate = t.calendarId.equals(calendarId);
+        if (!includeDeleted) {
+          predicate = predicate & t.isDeleted.equals(false);
+        }
+        return predicate;
+      })
+      ..orderBy([(t) => OrderingTerm(expression: t.startAt)]);
+    return query.get();
+  }
+
+  Future<List<EventRow>> getAllActiveEvents({bool includeIgnored = false}) {
+    final query = select(events)
+      ..where((t) {
+        Expression<bool> predicate = t.isDeleted.equals(false);
+        if (!includeIgnored) {
+          predicate = predicate & t.isIgnored.equals(false);
+        }
+        return predicate;
+      })
+      ..orderBy([(t) => OrderingTerm(expression: t.startAt)]);
+    return query.get();
+  }
+
+  Future<List<EventExtensionRow>> getAllEventExtensions() {
+    return select(eventExtensions).get();
+  }
+
+  Future<List<ReminderRow>> getAllReminders() {
+    return select(reminders).get();
   }
 
   Future<void> upsertEvent(EventsCompanion entry) {

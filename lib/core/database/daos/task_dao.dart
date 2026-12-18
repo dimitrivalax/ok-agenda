@@ -88,6 +88,13 @@ class TaskDao extends DatabaseAccessor<AppDatabase> with _$TaskDaoMixin {
     return (select(tasks)..where((t) => t.id.equals(id))).getSingleOrNull();
   }
 
+  Future<List<TaskRow>> getTasksWithReminders() {
+    return (select(tasks)
+          ..where((t) => t.isCompleted.equals(false) & t.reminderAt.isNotNull())
+          ..orderBy([(t) => OrderingTerm(expression: t.reminderAt)]))
+        .get();
+  }
+
   Future<void> upsertTask(TasksCompanion entry) {
     return into(tasks).insertOnConflictUpdate(entry);
   }
