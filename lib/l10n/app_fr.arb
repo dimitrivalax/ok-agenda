@@ -1040,5 +1040,13 @@
   "taskReorderSubtaskSemantic": "Réordonner la sous-tâche",
   "@taskReorderSubtaskSemantic": {
     "description": "Label sémantique poignée de réordonnancement sous-tâche"
+  },
+  "taskClearTime": "Retirer l'heure",
+  "@taskClearTime": {
+    "description": "Action supprimer l'heure d'échéance tout en conservant la date"
+  },
+  "taskEditSubtaskTitle": "Modifier la sous-tâche",
+  "@taskEditSubtaskTitle": {
+    "description": "Titre dialogue de modification d'une sous-tâche"
   }
 }

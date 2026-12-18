@@ -71,8 +71,13 @@ abstract class TaskItem with _$TaskItem {
 /// Outcome of toggling a task's completion state, carrying any automatically
 /// spawned next occurrence so `Undo` can revert the operation atomically.
 final class TaskCompletionResult {
-  const TaskCompletionResult({required this.task, this.nextRecurringTask});
+  const TaskCompletionResult({
+    required this.task,
+    this.nextRecurringTask,
+    this.previousCompletedAt,
+  });
 
   final TaskItem task;
   final TaskItem? nextRecurringTask;
+  final DateTime? previousCompletedAt;
 }

@@ -1507,6 +1507,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Réordonner la sous-tâche'**
   String get taskReorderSubtaskSemantic;
+
+  /// Action supprimer l'heure d'échéance tout en conservant la date
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer l\'heure'**
+  String get taskClearTime;
+
+  /// Titre dialogue de modification d'une sous-tâche
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la sous-tâche'**
+  String get taskEditSubtaskTitle;
 }
 
 class _AppLocalizationsDelegate

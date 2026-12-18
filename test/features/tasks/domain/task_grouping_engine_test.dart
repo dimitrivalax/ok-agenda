@@ -303,7 +303,158 @@ void main() {
           't-high-due',
           't-low-due',
         ]);
+
+        final withoutDate = TaskGroupingEngine.buildSections(
+          allTasks: tasks,
+          lists: lists,
+          config: const TaskFilterConfig(
+            dueFilter: TaskDueFilter.withoutDueDate,
+            groupBy: TaskGroupBy.none,
+          ),
+          now: now,
+        );
+        expect(withoutDate.single.tasks.map((t) => t.id), <String>[
+          't-high-nodue',
+        ]);
       },
     );
+
+    test('scopes Today, Completed, and Custom list views accurately', () {
+      final tasks = <TaskItem>[
+        _task(
+          id: 't-overdue',
+          title: 'Overdue',
+          listId: 'list-work',
+          dueAt: DateTime.utc(2026, 12, 17),
+        ),
+        _task(
+          id: 't-today',
+          title: 'Today',
+          listId: 'list-work',
+          dueAt: DateTime.utc(2026, 12, 18),
+        ),
+        _task(
+          id: 't-future',
+          title: 'Future',
+          listId: 'list-work',
+          dueAt: DateTime.utc(2026, 12, 24),
+        ),
+        _task(
+          id: 't-done',
+          title: 'Done',
+          listId: 'list-work',
+          isCompleted: true,
+          completedAt: DateTime.utc(2026, 12, 18, 9, 0),
+        ),
+      ];
+
+      final todaySections = TaskGroupingEngine.buildSections(
+        allTasks: tasks,
+        lists: lists,
+        config: const TaskFilterConfig(smartView: TaskSmartView.today),
+        now: now,
+      );
+      expect(todaySections.map((s) => s.dateBucket), <TaskDateBucket>[
+        TaskDateBucket.overdue,
+        TaskDateBucket.today,
+      ]);
+
+      final completedSections = TaskGroupingEngine.buildSections(
+        allTasks: tasks,
+        lists: lists,
+        config: const TaskFilterConfig(smartView: TaskSmartView.completed),
+        now: now,
+      );
+      expect(completedSections.length, 1);
+      expect(completedSections.single.defaultCollapsed, isFalse);
+      expect(completedSections.single.tasks.map((t) => t.id), <String>[
+        't-done',
+      ]);
+
+      final workHiddenCompleted = TaskGroupingEngine.buildSections(
+        allTasks: tasks,
+        lists: lists,
+        config: const TaskFilterConfig(
+          selectedListId: 'list-work',
+          showCompleted: false,
+          groupBy: TaskGroupBy.none,
+        ),
+        now: now,
+      );
+      expect(workHiddenCompleted.single.tasks.map((t) => t.id), <String>[
+        't-overdue',
+        't-today',
+        't-future',
+      ]);
+    });
+
+    test('scopes Today, Completed, and Custom list views accurately', () {
+      final tasks = <TaskItem>[
+        _task(
+          id: 't-overdue',
+          title: 'Overdue',
+          listId: 'list-work',
+          dueAt: DateTime.utc(2026, 12, 17),
+        ),
+        _task(
+          id: 't-today',
+          title: 'Today',
+          listId: 'list-work',
+          dueAt: DateTime.utc(2026, 12, 18),
+        ),
+        _task(
+          id: 't-future',
+          title: 'Future',
+          listId: 'list-work',
+          dueAt: DateTime.utc(2026, 12, 24),
+        ),
+        _task(
+          id: 't-done',
+          title: 'Done',
+          listId: 'list-work',
+          isCompleted: true,
+          completedAt: DateTime.utc(2026, 12, 18, 9, 0),
+        ),
+      ];
+
+      final todaySections = TaskGroupingEngine.buildSections(
+        allTasks: tasks,
+        lists: lists,
+        config: const TaskFilterConfig(smartView: TaskSmartView.today),
+        now: now,
+      );
+      expect(todaySections.map((s) => s.dateBucket), <TaskDateBucket>[
+        TaskDateBucket.overdue,
+        TaskDateBucket.today,
+      ]);
+
+      final completedSections = TaskGroupingEngine.buildSections(
+        allTasks: tasks,
+        lists: lists,
+        config: const TaskFilterConfig(smartView: TaskSmartView.completed),
+        now: now,
+      );
+      expect(completedSections.length, 1);
+      expect(completedSections.single.defaultCollapsed, isFalse);
+      expect(completedSections.single.tasks.map((t) => t.id), <String>[
+        't-done',
+      ]);
+
+      final workHiddenCompleted = TaskGroupingEngine.buildSections(
+        allTasks: tasks,
+        lists: lists,
+        config: const TaskFilterConfig(
+          selectedListId: 'list-work',
+          showCompleted: false,
+          groupBy: TaskGroupBy.none,
+        ),
+        now: now,
+      );
+      expect(workHiddenCompleted.single.tasks.map((t) => t.id), <String>[
+        't-overdue',
+        't-today',
+        't-future',
+      ]);
+    });
   });
 }

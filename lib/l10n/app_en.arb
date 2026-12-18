@@ -234,5 +234,7 @@
   "taskDuplicatedMessage": "Task duplicated",
   "taskNotFound": "Task not found",
   "recurrenceWeekdays": "Weekdays",
-  "taskReorderSubtaskSemantic": "Reorder subtask"
+  "taskReorderSubtaskSemantic": "Reorder subtask",
+  "taskClearTime": "Clear time",
+  "taskEditSubtaskTitle": "Edit subtask"
 }

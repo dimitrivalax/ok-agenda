@@ -310,6 +310,11 @@ class _WeekGridPage extends ConsumerWidget {
             isExpanded: allDayExpanded,
             onToggleExpanded: onToggleAllDayExpanded,
             onTapItem: (item) => openCalendarItemDetail(context, item),
+            onToggleTask: (task) => unawaited(
+              ref
+                  .read(calendarControllerProvider.notifier)
+                  .toggleTaskCompleted(task),
+            ),
           ),
         Expanded(
           child: ClipRRect(
@@ -361,6 +366,13 @@ class _WeekGridPage extends ConsumerWidget {
                                       ),
                                   onTapItem: (item) =>
                                       openCalendarItemDetail(context, item),
+                                  onToggleTask: (task) => unawaited(
+                                    ref
+                                        .read(
+                                          calendarControllerProvider.notifier,
+                                        )
+                                        .toggleTaskCompleted(task),
+                                  ),
                                 ),
                               ),
                           ],
@@ -596,6 +608,7 @@ class _WeekAllDayStrip extends StatelessWidget {
     required this.isExpanded,
     required this.onToggleExpanded,
     required this.onTapItem,
+    required this.onToggleTask,
   });
 
   final List<DateTime> days;
@@ -605,6 +618,7 @@ class _WeekAllDayStrip extends StatelessWidget {
   final bool isExpanded;
   final VoidCallback onToggleExpanded;
   final ValueChanged<CalendarItem> onTapItem;
+  final ValueChanged<TaskCalendarItem> onToggleTask;
 
   @override
   Widget build(BuildContext context) {
@@ -691,15 +705,57 @@ class _WeekAllDayStrip extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            child: Text(
-                              item.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w500,
-                                color: colors.textPrimary,
-                              ),
+                            child: Row(
+                              children: <Widget>[
+                                if (item is TaskCalendarItem) ...<Widget>[
+                                  Semantics(
+                                    button: true,
+                                    checked: item.isCompleted,
+                                    label: item.isCompleted
+                                        ? l10n.taskMarkIncomplete
+                                        : l10n.taskMarkCompleted,
+                                    child: GestureDetector(
+                                      key: ValueKey<String>(
+                                        'calendar_task_checkbox_${item.taskId}',
+                                      ),
+                                      behavior: HitTestBehavior.opaque,
+                                      onTap: () => onToggleTask(item),
+                                      child: Icon(
+                                        item.isCompleted
+                                            ? Icons.check_circle_rounded
+                                            : Icons
+                                                  .radio_button_unchecked_rounded,
+                                        size: 11,
+                                        color: item.isCompleted
+                                            ? colors.success
+                                            : Color(item.colorHex),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 2),
+                                ],
+                                Expanded(
+                                  child: Text(
+                                    item.title,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w500,
+                                      color:
+                                          item is TaskCalendarItem &&
+                                              item.isCompleted
+                                          ? colors.textSecondary
+                                          : colors.textPrimary,
+                                      decoration:
+                                          item is TaskCalendarItem &&
+                                              item.isCompleted
+                                          ? TextDecoration.lineThrough
+                                          : null,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
@@ -779,6 +835,7 @@ class _WeekDayColumn extends StatelessWidget {
     required this.isWide,
     required this.onTapEmptyHour,
     required this.onTapItem,
+    required this.onToggleTask,
   });
 
   final DateTime day;
@@ -792,6 +849,7 @@ class _WeekDayColumn extends StatelessWidget {
   final bool isWide;
   final ValueChanged<int> onTapEmptyHour;
   final ValueChanged<CalendarItem> onTapItem;
+  final ValueChanged<TaskCalendarItem> onToggleTask;
 
   @override
   Widget build(BuildContext context) {
@@ -843,6 +901,7 @@ class _WeekDayColumn extends StatelessWidget {
                   timezoneService: timezoneService,
                   deviceTimezoneId: deviceTimezoneId,
                   onTap: () => onTapItem(block.item),
+                  onToggleTask: onToggleTask,
                 ),
               // Current time line on today's column
               if (isToday)
@@ -870,6 +929,7 @@ class _WeekTimedBlock extends StatelessWidget {
     required this.timezoneService,
     required this.deviceTimezoneId,
     required this.onTap,
+    required this.onToggleTask,
   });
 
   final PositionedTimedBlock block;
@@ -880,6 +940,7 @@ class _WeekTimedBlock extends StatelessWidget {
   final TimezoneService timezoneService;
   final String deviceTimezoneId;
   final VoidCallback onTap;
+  final ValueChanged<TaskCalendarItem> onToggleTask;
 
   @override
   Widget build(BuildContext context) {
@@ -932,16 +993,62 @@ class _WeekTimedBlock extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  Text(
-                    block.item.title,
-                    maxLines: isWide ? 2 : 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: isWide ? 11.5 : 10,
-                      fontWeight: FontWeight.w600,
-                      color: colors.textPrimary,
-                      height: 1.15,
-                    ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      if (block.item is TaskCalendarItem) ...<Widget>[
+                        Semantics(
+                          button: true,
+                          checked: (block.item as TaskCalendarItem).isCompleted,
+                          label: (block.item as TaskCalendarItem).isCompleted
+                              ? context.l10n.taskMarkIncomplete
+                              : context.l10n.taskMarkCompleted,
+                          child: GestureDetector(
+                            key: ValueKey<String>(
+                              'calendar_task_checkbox_${(block.item as TaskCalendarItem).taskId}',
+                            ),
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () =>
+                                onToggleTask(block.item as TaskCalendarItem),
+                            child: Padding(
+                              padding: const EdgeInsets.only(top: 1, right: 2),
+                              child: Icon(
+                                (block.item as TaskCalendarItem).isCompleted
+                                    ? Icons.check_circle_rounded
+                                    : Icons.radio_button_unchecked_rounded,
+                                size: isWide ? 12 : 10,
+                                color:
+                                    (block.item as TaskCalendarItem).isCompleted
+                                    ? colors.success
+                                    : accent,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                      Expanded(
+                        child: Text(
+                          block.item.title,
+                          maxLines: isWide ? 2 : 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: isWide ? 11.5 : 10,
+                            fontWeight: FontWeight.w600,
+                            color:
+                                block.item is TaskCalendarItem &&
+                                    (block.item as TaskCalendarItem).isCompleted
+                                ? colors.textSecondary
+                                : colors.textPrimary,
+                            decoration:
+                                block.item is TaskCalendarItem &&
+                                    (block.item as TaskCalendarItem).isCompleted
+                                ? TextDecoration.lineThrough
+                                : null,
+                            height: 1.15,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                   if (isWide && height >= 36)
                     Text(

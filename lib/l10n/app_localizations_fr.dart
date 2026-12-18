@@ -806,4 +806,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get taskReorderSubtaskSemantic => 'Réordonner la sous-tâche';
+
+  @override
+  String get taskClearTime => 'Retirer l\'heure';
+
+  @override
+  String get taskEditSubtaskTitle => 'Modifier la sous-tâche';
 }

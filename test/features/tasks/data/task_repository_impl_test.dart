@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ok_agenda/core/clock/clock.dart';
 import 'package:ok_agenda/core/database/app_database.dart';
 import 'package:ok_agenda/core/database/database_defaults.dart';
+import 'package:ok_agenda/core/notifications/local_notification_service.dart';
 import 'package:ok_agenda/features/calendar/data/calendar_repository_impl.dart';
 import 'package:ok_agenda/features/calendar/domain/calendar_enums.dart';
 import 'package:ok_agenda/features/calendar/domain/calendar_item.dart';
@@ -117,6 +118,140 @@ void main() {
       expect(restored!.subtasks.length, 1);
       expect(restored.subtasks.single.title, 'Préparer RIB');
     });
+
+    test('deleteTaskList with deleteTasks=true removes tasks and cancels notifications; notification ID matches LocalNotificationService', () async {
+      final list = await taskRepo.saveTaskList(
+        TaskList(
+          id: 'list-purge',
+          name: 'À purger',
+          colorHex: 0xFF06B6D4,
+          iconName: 'folder',
+          sortOrder: 6,
+          createdAt: clock.now().toUtc(),
+        ),
+      );
+      final saved = await taskRepo.saveTask(
+        TaskItem(
+          id: 't-purge-1',
+          listId: list.id,
+          title: 'Tâche temporaire',
+          reminderAt: DateTime.utc(2026, 12, 19, 10, 0),
+          createdAt: clock.now().toUtc(),
+          updatedAt: clock.now().toUtc(),
+        ),
+      );
+
+      expect(
+        saved.notificationId,
+        LocalNotificationService.generateNotificationId('task:t-purge-1'),
+      );
+
+      await taskRepo.deleteTaskList(list.id, deleteTasks: true);
+      expect(await taskRepo.getTaskById(saved.id), isNull);
+      expect(canceledNotifications, contains(saved.notificationId));
+    });
+
+    test('duplicates a task resetting completion & subtasks and moves between lists', () async {
+      await taskRepo.saveTask(
+        TaskItem(
+          id: 't-dup-src',
+          listId: DatabaseDefaults.defaultTaskListPersonalId,
+          title: 'Routine matin',
+          isCompleted: true,
+          completedAt: clock.now().toUtc(),
+          createdAt: clock.now().toUtc(),
+          updatedAt: clock.now().toUtc(),
+          subtasks: const <SubTask>[
+            SubTask(
+              id: 's-dup-1',
+              taskId: 't-dup-src',
+              title: 'Étirements',
+              isCompleted: true,
+            ),
+          ],
+        ),
+      );
+
+      final duplicated = await taskRepo.duplicateTask('t-dup-src');
+      expect(duplicated, isNotNull);
+      expect(duplicated!.id, isNot('t-dup-src'));
+      expect(duplicated.isCompleted, isFalse);
+      expect(duplicated.subtasks.single.isCompleted, isFalse);
+
+      await taskRepo.moveTaskToList(
+        duplicated.id,
+        DatabaseDefaults.defaultTaskListWorkId,
+      );
+      final moved = await taskRepo.getTaskById(duplicated.id);
+      expect(moved!.listId, DatabaseDefaults.defaultTaskListWorkId);
+    });
+
+    test('deleteTaskList with deleteTasks=true removes tasks and cancels notifications; notification ID matches LocalNotificationService', () async {
+      final list = await taskRepo.saveTaskList(
+        TaskList(
+          id: 'list-purge',
+          name: 'À purger',
+          colorHex: 0xFF06B6D4,
+          iconName: 'folder',
+          sortOrder: 6,
+          createdAt: clock.now().toUtc(),
+        ),
+      );
+      final saved = await taskRepo.saveTask(
+        TaskItem(
+          id: 't-purge-1',
+          listId: list.id,
+          title: 'Tâche temporaire',
+          reminderAt: DateTime.utc(2026, 12, 19, 10, 0),
+          createdAt: clock.now().toUtc(),
+          updatedAt: clock.now().toUtc(),
+        ),
+      );
+
+      expect(
+        saved.notificationId,
+        LocalNotificationService.generateNotificationId('task:t-purge-1'),
+      );
+
+      await taskRepo.deleteTaskList(list.id, deleteTasks: true);
+      expect(await taskRepo.getTaskById(saved.id), isNull);
+      expect(canceledNotifications, contains(saved.notificationId));
+    });
+
+    test('duplicates a task resetting completion & subtasks and moves between lists', () async {
+      await taskRepo.saveTask(
+        TaskItem(
+          id: 't-dup-src',
+          listId: DatabaseDefaults.defaultTaskListPersonalId,
+          title: 'Routine matin',
+          isCompleted: true,
+          completedAt: clock.now().toUtc(),
+          createdAt: clock.now().toUtc(),
+          updatedAt: clock.now().toUtc(),
+          subtasks: const <SubTask>[
+            SubTask(
+              id: 's-dup-1',
+              taskId: 't-dup-src',
+              title: 'Étirements',
+              isCompleted: true,
+            ),
+          ],
+        ),
+      );
+
+      final duplicated = await taskRepo.duplicateTask('t-dup-src');
+      expect(duplicated, isNotNull);
+      expect(duplicated!.id, isNot('t-dup-src'));
+      expect(duplicated.isCompleted, isFalse);
+      expect(duplicated.subtasks.single.isCompleted, isFalse);
+
+      await taskRepo.moveTaskToList(
+        duplicated.id,
+        DatabaseDefaults.defaultTaskListWorkId,
+      );
+      final moved = await taskRepo.getTaskById(duplicated.id);
+      expect(moved!.listId, DatabaseDefaults.defaultTaskListWorkId);
+    });
   });
 
   group('TaskRepositoryImpl — recurring completion & Undo', () {
@@ -190,6 +325,70 @@ void main() {
         expect(result.nextRecurringTask, isNull);
       },
     );
+
+    test('advances weekday recurrence from Friday to Monday and stops at UNTIL boundary', () async {
+      // 2026-12-18 is a Friday -> next weekday occurrence is Monday 2026-12-21.
+      await taskRepo.saveTask(
+        TaskItem(
+          id: 't-weekdays',
+          title: 'Stand-up',
+          dueAt: DateTime.utc(2026, 12, 18),
+          rrule: 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR',
+          createdAt: clock.now().toUtc(),
+          updatedAt: clock.now().toUtc(),
+        ),
+      );
+      final weekdayRes = await taskRepo.toggleTaskCompleted('t-weekdays');
+      expect(weekdayRes!.nextRecurringTask, isNotNull);
+      expect(weekdayRes.nextRecurringTask!.dueAt, DateTime.utc(2026, 12, 21));
+
+      // UNTIL=20261218T235959Z stops spawning after 2026-12-18.
+      await taskRepo.saveTask(
+        TaskItem(
+          id: 't-until-end',
+          title: 'Fin de série',
+          dueAt: DateTime.utc(2026, 12, 18),
+          rrule: 'FREQ=DAILY;UNTIL=20261218T235959Z',
+          createdAt: clock.now().toUtc(),
+          updatedAt: clock.now().toUtc(),
+        ),
+      );
+      final untilRes = await taskRepo.toggleTaskCompleted('t-until-end');
+      expect(untilRes!.task.isCompleted, isTrue);
+      expect(untilRes.nextRecurringTask, isNull);
+    });
+
+    test('advances weekday recurrence from Friday to Monday and stops at UNTIL boundary', () async {
+      // 2026-12-18 is a Friday -> next weekday occurrence is Monday 2026-12-21.
+      await taskRepo.saveTask(
+        TaskItem(
+          id: 't-weekdays',
+          title: 'Stand-up',
+          dueAt: DateTime.utc(2026, 12, 18),
+          rrule: 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR',
+          createdAt: clock.now().toUtc(),
+          updatedAt: clock.now().toUtc(),
+        ),
+      );
+      final weekdayRes = await taskRepo.toggleTaskCompleted('t-weekdays');
+      expect(weekdayRes!.nextRecurringTask, isNotNull);
+      expect(weekdayRes.nextRecurringTask!.dueAt, DateTime.utc(2026, 12, 21));
+
+      // UNTIL=20261218T235959Z stops spawning after 2026-12-18.
+      await taskRepo.saveTask(
+        TaskItem(
+          id: 't-until-end',
+          title: 'Fin de série',
+          dueAt: DateTime.utc(2026, 12, 18),
+          rrule: 'FREQ=DAILY;UNTIL=20261218T235959Z',
+          createdAt: clock.now().toUtc(),
+          updatedAt: clock.now().toUtc(),
+        ),
+      );
+      final untilRes = await taskRepo.toggleTaskCompleted('t-until-end');
+      expect(untilRes!.task.isCompleted, isTrue);
+      expect(untilRes.nextRecurringTask, isNull);
+    });
   });
 
   group(
@@ -227,9 +426,11 @@ void main() {
             'Billets',
           ]);
 
+          await taskRepo.updateSubtaskTitle(s3.id, 'Réserver hôtel');
           await taskRepo.deleteSubtask(s1.id);
           final afterDelete = await taskRepo.getTaskById('t-sub-parent');
           expect(afterDelete!.totalSubtaskCount, 2);
+          expect(afterDelete.subtasks.first.title, 'Réserver hôtel');
         },
       );
 

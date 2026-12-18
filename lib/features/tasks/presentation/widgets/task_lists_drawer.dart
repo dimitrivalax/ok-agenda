@@ -38,6 +38,7 @@ class TaskListsDrawer extends ConsumerWidget {
           colorHex: result.colorHex,
           iconName: result.iconName,
           sortOrder: existing?.sortOrder ?? lists.length,
+          createdAt: existing?.createdAt,
         );
   }
 

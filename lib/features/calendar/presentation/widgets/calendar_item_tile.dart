@@ -116,9 +116,11 @@ class CalendarItemCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.cardPaddingHorizontal,
-            vertical: AppSpacing.cardPaddingVertical,
+          padding: EdgeInsets.fromLTRB(
+            item is TaskCalendarItem ? 6 : AppSpacing.cardPaddingHorizontal,
+            item is TaskCalendarItem ? 6 : AppSpacing.cardPaddingVertical,
+            AppSpacing.cardPaddingHorizontal,
+            item is TaskCalendarItem ? 6 : AppSpacing.cardPaddingVertical,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -128,7 +130,7 @@ class CalendarItemCard extends StatelessWidget {
                 barColor: barColor,
                 onToggleTask: onToggleTask,
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: item is TaskCalendarItem ? 4 : 12),
               Expanded(
                 child: _CalendarItemBody(
                   item: item,
@@ -233,10 +235,10 @@ class _TaskInlineCheckbox extends StatelessWidget {
       child: InkResponse(
         key: ValueKey<String>('calendar_task_checkbox_${task.taskId}'),
         onTap: onTap,
-        radius: 22,
+        radius: 24,
         child: SizedBox(
-          width: 32,
-          height: 32,
+          width: 48,
+          height: 48,
           child: Center(
             child: Icon(
               task.isCompleted

@@ -48,6 +48,7 @@ class TaskCard extends StatelessWidget {
     );
     final hasMetadata =
         dueLabel.isNotEmpty ||
+        (task.reminderAt != null && !task.isCompleted) ||
         task.isRecurring ||
         task.hasSubtasks ||
         taskList != null;
@@ -135,6 +136,12 @@ class TaskCard extends StatelessWidget {
                                   color: isOverdue
                                       ? colors.danger
                                       : colors.textSecondary,
+                                ),
+                              if (task.reminderAt != null && !task.isCompleted)
+                                Icon(
+                                  Icons.notifications_active_outlined,
+                                  size: 14,
+                                  color: colors.textSecondary,
                                 ),
                               if (task.isRecurring)
                                 Icon(

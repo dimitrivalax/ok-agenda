@@ -6,6 +6,7 @@ import 'package:ok_agenda/core/clock/clock.dart';
 import 'package:ok_agenda/core/database/app_database.dart';
 import 'package:ok_agenda/core/database/daos/task_dao.dart';
 import 'package:ok_agenda/core/database/database_defaults.dart';
+import 'package:ok_agenda/core/notifications/local_notification_service.dart';
 import 'package:ok_agenda/features/calendar/data/calendar_repository_impl.dart';
 import 'package:ok_agenda/features/calendar/domain/calendar_enums.dart';
 import 'package:ok_agenda/features/calendar/domain/calendar_event.dart';
@@ -276,15 +277,24 @@ final class TaskRepositoryImpl implements TaskRepository {
     final updatedTask = existing.copyWith(
       isCompleted: nextCompleted,
       completedAt: nextCompleted ? nowUtc : null,
+      notificationId: !nextCompleted && existing.reminderAt != null
+          ? (existing.notificationId ?? buildTaskNotificationId(existing.id))
+          : existing.notificationId,
       updatedAt: nowUtc,
     );
 
-    await _taskDao.setTaskCompleted(
-      existing.id,
-      isCompleted: nextCompleted,
-      updatedAtMs: nowUtc.millisecondsSinceEpoch,
-      completedAtMs: nextCompleted ? nowUtc.millisecondsSinceEpoch : null,
-    );
+    if (!nextCompleted &&
+        existing.reminderAt != null &&
+        existing.notificationId == null) {
+      await _taskDao.upsertTask(TaskMappers.taskToCompanion(updatedTask));
+    } else {
+      await _taskDao.setTaskCompleted(
+        existing.id,
+        isCompleted: nextCompleted,
+        updatedAtMs: nowUtc.millisecondsSinceEpoch,
+        completedAtMs: nextCompleted ? nowUtc.millisecondsSinceEpoch : null,
+      );
+    }
 
     if (nextCompleted && existing.notificationId != null) {
       await _onCancelNotifications?.call(<int>[existing.notificationId!]);
@@ -310,6 +320,7 @@ final class TaskRepositoryImpl implements TaskRepository {
     return TaskCompletionResult(
       task: updatedTask,
       nextRecurringTask: nextOccurrence,
+      previousCompletedAt: existing.completedAt,
     );
   }
 
@@ -321,7 +332,11 @@ final class TaskRepositoryImpl implements TaskRepository {
       result.task.id,
       isCompleted: previousCompleted,
       updatedAtMs: nowUtc.millisecondsSinceEpoch,
-      completedAtMs: previousCompleted ? nowUtc.millisecondsSinceEpoch : null,
+      completedAtMs: previousCompleted
+          ? (result.previousCompletedAt ?? nowUtc)
+                .toUtc()
+                .millisecondsSinceEpoch
+          : null,
     );
 
     final spawned = result.nextRecurringTask;
@@ -668,13 +683,9 @@ final class TaskRepositoryImpl implements TaskRepository {
     );
   }
 
-  /// Generates a stable positive 31-bit notification identifier for a task.
+  /// Generates a stable positive 31-bit notification identifier for a task,
+  /// consistent with [LocalNotificationService.generateNotificationId].
   static int buildTaskNotificationId(String key) {
-    var hash = 0x811C9DC5;
-    for (final unit in 'task:$key'.codeUnits) {
-      hash ^= unit;
-      hash = (hash * 0x01000193) & 0x7FFFFFFF;
-    }
-    return hash == 0 ? 1 : hash;
+    return LocalNotificationService.generateNotificationId('task:$key');
   }
 }

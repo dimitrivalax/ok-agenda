@@ -803,4 +803,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskReorderSubtaskSemantic => 'Reorder subtask';
+
+  @override
+  String get taskClearTime => 'Clear time';
+
+  @override
+  String get taskEditSubtaskTitle => 'Edit subtask';
 }

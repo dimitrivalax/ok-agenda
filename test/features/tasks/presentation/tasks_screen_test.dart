@@ -338,6 +338,21 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('1/2'), findsOneWidget);
 
+        // Edit first subtask title via dialog.
+        await tester.tap(
+          find.byKey(ValueKey<String>('subtask_edit_$firstSubtaskId')),
+        );
+        await tester.pumpAndSettle();
+        await tester.enterText(
+          find.byKey(const ValueKey<String>('task_subtask_edit_input')),
+          'Réserver TGV',
+        );
+        await tester.tap(
+          find.byKey(const ValueKey<String>('task_subtask_edit_save')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Réserver TGV'), findsOneWidget);
+
         // Set recurrence to Jours ouvrés.
         final detailScroll = find
             .descendant(
@@ -387,6 +402,262 @@ void main() {
         expect(find.text("Détail de l'événement"), findsOneWidget);
         expect(find.text('Organiser sortie'), findsOneWidget);
         expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'quick-add More options persists inline subtasks, swipe postpones to Tomorrow, and filter/sort work',
+      (tester) async {
+        final env = await _pumpTasksApp(tester);
+
+        // Open Quick Add and expand More options (•••).
+        await tester.tap(find.byKey(const ValueKey<String>('fab_add')));
+        await tester.pumpAndSettle();
+
+        await tester.enterText(
+          find.byKey(const ValueKey<String>('task_quick_add_input')),
+          'Préparer démo',
+        );
+        await tester.tap(
+          find.byKey(const ValueKey<String>('task_quick_add_more_button')),
+        );
+        await tester.pumpAndSettle();
+
+        // Add 2 inline subtasks via Quick Add.
+        await tester.enterText(
+          find.byKey(const ValueKey<String>('task_quick_add_subtask_input')),
+          'Vérifier slides',
+        );
+        await tester.tap(
+          find.byKey(
+            const ValueKey<String>('task_quick_add_subtask_add_button'),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.enterText(
+          find.byKey(const ValueKey<String>('task_quick_add_subtask_input')),
+          'Tester micro',
+        );
+        await tester.tap(
+          find.byKey(
+            const ValueKey<String>('task_quick_add_subtask_add_button'),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // Cycle priority to High.
+        await tester.tap(
+          find.byKey(const ValueKey<String>('task_quick_add_priority_chip')),
+        );
+        await tester.pumpAndSettle();
+
+        // Verify >= 48x48 touch target on quick-add submit button.
+        final submitSize = tester.getSize(
+          find.byKey(const ValueKey<String>('task_quick_add_submit')),
+        );
+        expect(submitSize.width, greaterThanOrEqualTo(48));
+        expect(submitSize.height, greaterThanOrEqualTo(48));
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('task_quick_add_submit')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Aucune date (1)'), findsOneWidget);
+        expect(find.text('Préparer démo'), findsOneWidget);
+        expect(find.text('0/2'), findsOneWidget);
+
+        final savedRows = await env.db.select(env.db.tasks).get();
+        expect(savedRows.length, 1);
+        final savedTask = (await env.container
+            .read(taskRepositoryProvider)
+            .getTaskById(savedRows.single.id))!;
+        expect(savedTask.priority, EventPriority.high);
+        expect(savedTask.subtasks.length, 2);
+
+        // Swipe left -> Reporter -> Demain moves task to Demain (1).
+        await tester.drag(
+          find.byKey(ValueKey<String>('task_card_${savedTask.id}')),
+          const Offset(-300, 0),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(ValueKey<String>('task_swipe_postpone_${savedTask.id}')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('postpone_option_tomorrow')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Demain (1)'), findsOneWidget);
+
+        // Collapse section header hides the task card, tapping again expands it.
+        await tester.tap(
+          find.byKey(
+            const ValueKey<String>('tasks_section_header_date:tomorrow'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Préparer démo'), findsNothing);
+
+        await tester.tap(
+          find.byKey(
+            const ValueKey<String>('tasks_section_header_date:tomorrow'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Préparer démo'), findsOneWidget);
+
+        // Switch grouping to By priority via Sort/Group sheet.
+        await tester.tap(
+          find.byKey(const ValueKey<String>('tasks_sort_button')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('tasks_group_priority')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Haute (1)'), findsOneWidget);
+
+        // Filter by Low priority -> shows empty state.
+        await tester.tap(
+          find.byKey(const ValueKey<String>('tasks_filter_button')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('tasks_filter_priority_low')),
+        );
+        await tester.pumpAndSettle();
+        Navigator.of(
+          tester.element(
+            find.byKey(const ValueKey<String>('tasks_filter_priority_low')),
+          ),
+        ).pop();
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey<String>('tasks_empty_state')),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets(
+      'Calendar filter hides/shows tasks and Day & Week views support inline task completion sync',
+      (tester) async {
+        final env = await _pumpTasksApp(tester);
+        final repo = env.container.read(taskRepositoryProvider);
+        await repo.saveTask(
+          TaskItem(
+            id: 'task-cal-sync',
+            title: 'Point équipe',
+            dueAt: DateTime(2026, 12, 18, 10, 0).toUtc(),
+            hasDueTime: true,
+            createdAt: env.clock.now().toUtc(),
+            updatedAt: env.clock.now().toUtc(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // Switch to Calendar tab -> visible in Month view.
+        await tester.tap(
+          find.byKey(const ValueKey<String>('nav_tab_calendar')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Point équipe'), findsOneWidget);
+
+        // Hide tasks via OkFilterMenu -> disappears.
+        await tester.tap(
+          find.byKey(const ValueKey<String>('calendar_filter_button')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('filter_hide_tasks')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Point équipe'), findsNothing);
+
+        // Show tasks again via OkFilterMenu -> reappears.
+        await tester.tap(
+          find.byKey(const ValueKey<String>('calendar_filter_button')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('filter_show_tasks')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Point équipe'), findsOneWidget);
+
+        // Switch to Day view and check inline -> marks task completed.
+        await tester.tap(
+          find.byKey(const ValueKey<String>('calendar_view_day')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(
+            const ValueKey<String>('calendar_task_checkbox_task-cal-sync'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect((await repo.getTaskById('task-cal-sync'))!.isCompleted, isTrue);
+
+        // Switch to Week view (dismiss portrait rotation tip) and uncheck inline -> marks incomplete.
+        await tester.tap(
+          find.byKey(const ValueKey<String>('calendar_view_week')),
+        );
+        await tester.pumpAndSettle();
+        final tipOk = find.byKey(
+          const ValueKey<String>('week_rotation_tip_ok'),
+        );
+        if (tipOk.evaluate().isNotEmpty) {
+          await tester.tap(tipOk);
+          await tester.pumpAndSettle();
+        }
+        await tester.tap(
+          find.byKey(
+            const ValueKey<String>('calendar_task_checkbox_task-cal-sync'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect((await repo.getTaskById('task-cal-sync'))!.isCompleted, isFalse);
+      },
+    );
+
+    testWidgets(
+      'AppBar icons and task checkboxes enforce >= 48x48 dp touch targets',
+      (tester) async {
+        final env = await _pumpTasksApp(tester);
+        final repo = env.container.read(taskRepositoryProvider);
+        await repo.saveTask(
+          TaskItem(
+            id: 'task-a11y-1',
+            title: 'Vérifier accessibilité',
+            createdAt: env.clock.now().toUtc(),
+            updatedAt: env.clock.now().toUtc(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        for (final keyName in const <String>[
+          'tasks_drawer_button',
+          'tasks_sort_button',
+          'tasks_search_button',
+          'tasks_filter_button',
+          'task_checkbox_task-a11y-1',
+        ]) {
+          final size = tester.getSize(find.byKey(ValueKey<String>(keyName)));
+          expect(
+            size.width,
+            greaterThanOrEqualTo(48),
+            reason: '$keyName width must be >= 48dp',
+          );
+          expect(
+            size.height,
+            greaterThanOrEqualTo(48),
+            reason: '$keyName height must be >= 48dp',
+          );
+        }
       },
     );
   });

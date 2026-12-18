@@ -39,8 +39,14 @@ class TasksController extends _$TasksController {
   }
 
   void selectCustomList(String listId) {
+    final nextCollapsed = Set<String>.of(state.collapsedSectionIds);
+    if (state.selectedListId == null &&
+        state.smartView == TaskSmartView.completed) {
+      nextCollapsed.add('date:completed');
+    }
     state = state.copyWith(
       filterConfig: state.filterConfig.copyWith(selectedListId: listId),
+      collapsedSectionIds: nextCollapsed,
     );
   }
 
@@ -93,11 +99,24 @@ class TasksController extends _$TasksController {
     DateTime? reminderAt,
     String? rrule,
     EventPriority priority = EventPriority.medium,
+    List<String> subtaskTitles = const <String>[],
   }) {
     final nowUtc = ref.read(clockProvider).now().toUtc();
     final effectiveListId = listId ?? state.selectedListId;
+    final taskId = _uuid.v4();
+    final subtasks = <SubTask>[
+      for (var i = 0; i < subtaskTitles.length; i++)
+        if (subtaskTitles[i].trim().isNotEmpty)
+          SubTask(
+            id: _uuid.v4(),
+            taskId: taskId,
+            title: subtaskTitles[i].trim(),
+            isCompleted: false,
+            sortOrder: i,
+          ),
+    ];
     final task = TaskItem(
-      id: _uuid.v4(),
+      id: taskId,
       listId: effectiveListId,
       title: title.trim(),
       description: description?.trim().isEmpty == true
@@ -110,6 +129,7 @@ class TasksController extends _$TasksController {
       priority: priority,
       createdAt: nowUtc,
       updatedAt: nowUtc,
+      subtasks: subtasks,
     );
     return ref.read(taskRepositoryProvider).saveTask(task);
   }
@@ -150,6 +170,7 @@ class TasksController extends _$TasksController {
     required int colorHex,
     required String iconName,
     int sortOrder = 0,
+    DateTime? createdAt,
   }) {
     final nowUtc = ref.read(clockProvider).now().toUtc();
     return ref
@@ -161,7 +182,7 @@ class TasksController extends _$TasksController {
             colorHex: colorHex,
             iconName: iconName,
             sortOrder: sortOrder,
-            createdAt: nowUtc,
+            createdAt: (createdAt ?? nowUtc).toUtc(),
           ),
         );
   }

@@ -51,7 +51,9 @@ class TaskQuickAddSheet extends ConsumerStatefulWidget {
 class _TaskQuickAddSheetState extends ConsumerState<TaskQuickAddSheet> {
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _descController = TextEditingController();
+  final TextEditingController _subtaskController = TextEditingController();
 
+  final List<String> _pendingSubtasks = <String>[];
   DateTime? _dueDateLocal;
   TimeOfDay? _dueTime;
   bool _enableReminder = false;
@@ -73,7 +75,19 @@ class _TaskQuickAddSheetState extends ConsumerState<TaskQuickAddSheet> {
   void dispose() {
     _titleController.dispose();
     _descController.dispose();
+    _subtaskController.dispose();
     super.dispose();
+  }
+
+  void _addPendingSubtask() {
+    final text = _subtaskController.text.trim();
+    if (text.isEmpty) {
+      return;
+    }
+    setState(() {
+      _pendingSubtasks.add(text);
+      _subtaskController.clear();
+    });
   }
 
   Future<void> _openDuePicker() async {
@@ -182,6 +196,12 @@ class _TaskQuickAddSheetState extends ConsumerState<TaskQuickAddSheet> {
         }
       }
 
+      final pendingSubtaskDraft = _subtaskController.text.trim();
+      final allSubtasks = <String>[
+        ..._pendingSubtasks,
+        if (pendingSubtaskDraft.isNotEmpty) pendingSubtaskDraft,
+      ];
+
       final created = await ref
           .read(tasksControllerProvider.notifier)
           .quickAddTask(
@@ -193,6 +213,7 @@ class _TaskQuickAddSheetState extends ConsumerState<TaskQuickAddSheet> {
             reminderAt: reminderAtUtc,
             rrule: _rrule,
             priority: _priority,
+            subtaskTitles: allSubtasks,
           );
 
       if (mounted) {
@@ -367,6 +388,15 @@ class _TaskQuickAddSheetState extends ConsumerState<TaskQuickAddSheet> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 8),
+                _QuickAddSubtasksEditor(
+                  subtasks: _pendingSubtasks,
+                  controller: _subtaskController,
+                  onAdd: _addPendingSubtask,
+                  onRemoveAt: (index) => setState(() {
+                    _pendingSubtasks.removeAt(index);
+                  }),
+                ),
               ],
               const SizedBox(height: 12),
               Row(
@@ -475,19 +505,23 @@ class _TaskQuickAddSheetState extends ConsumerState<TaskQuickAddSheet> {
                     button: true,
                     enabled: canSubmit,
                     label: l10n.actionSave,
-                    child: Material(
-                      color: canSubmit
-                          ? colors.brandPrimary
-                          : colors.surfaceVariant,
-                      shape: const CircleBorder(),
-                      clipBehavior: Clip.antiAlias,
-                      child: InkWell(
-                        key: const ValueKey<String>('task_quick_add_submit'),
-                        onTap: canSubmit ? _submit : null,
-                        child: SizedBox(
-                          width: 44,
-                          height: 44,
-                          child: Center(
+                    child: InkResponse(
+                      key: const ValueKey<String>('task_quick_add_submit'),
+                      onTap: canSubmit ? _submit : null,
+                      radius: 24,
+                      child: SizedBox(
+                        width: 48,
+                        height: 48,
+                        child: Center(
+                          child: Container(
+                            width: 42,
+                            height: 42,
+                            decoration: BoxDecoration(
+                              color: canSubmit
+                                  ? colors.brandPrimary
+                                  : colors.surfaceVariant,
+                              shape: BoxShape.circle,
+                            ),
                             child: Icon(
                               Icons.check_rounded,
                               color: canSubmit
@@ -504,6 +538,110 @@ class _TaskQuickAddSheetState extends ConsumerState<TaskQuickAddSheet> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _QuickAddSubtasksEditor extends StatelessWidget {
+  const _QuickAddSubtasksEditor({
+    required this.subtasks,
+    required this.controller,
+    required this.onAdd,
+    required this.onRemoveAt,
+  });
+
+  final List<String> subtasks;
+  final TextEditingController controller;
+  final VoidCallback onAdd;
+  final ValueChanged<int> onRemoveAt;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.okColors;
+    final l10n = context.l10n;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.surfaceVariant.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          for (var i = 0; i < subtasks.length; i++)
+            Row(
+              children: <Widget>[
+                Icon(
+                  Icons.radio_button_unchecked_rounded,
+                  size: 16,
+                  color: colors.textSecondary,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    subtasks[i],
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.body(colors),
+                  ),
+                ),
+                IconButton(
+                  key: ValueKey<String>('task_quick_add_subtask_remove_$i'),
+                  tooltip: l10n.actionDelete,
+                  constraints: const BoxConstraints(
+                    minWidth: 40,
+                    minHeight: 40,
+                  ),
+                  onPressed: () => onRemoveAt(i),
+                  icon: Icon(
+                    Icons.close_rounded,
+                    size: 16,
+                    color: colors.textTertiary,
+                  ),
+                ),
+              ],
+            ),
+          Row(
+            children: <Widget>[
+              Icon(
+                Icons.checklist_rounded,
+                size: 18,
+                color: colors.textSecondary,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: TextField(
+                  key: const ValueKey<String>('task_quick_add_subtask_input'),
+                  controller: controller,
+                  textCapitalization: TextCapitalization.sentences,
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: (_) => onAdd(),
+                  style: AppTypography.body(colors),
+                  decoration: InputDecoration(
+                    hintText: l10n.taskAddSubtaskHint,
+                    hintStyle: AppTypography.body(colors)
+                        .copyWith(color: colors.textTertiary),
+                    border: InputBorder.none,
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                  ),
+                ),
+              ),
+              IconButton(
+                key: const ValueKey<String>(
+                  'task_quick_add_subtask_add_button',
+                ),
+                tooltip: l10n.actionAdd,
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                onPressed: onAdd,
+                icon: Icon(Icons.add_rounded, color: colors.brandPrimary),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

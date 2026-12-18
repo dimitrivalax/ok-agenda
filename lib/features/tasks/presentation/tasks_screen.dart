@@ -205,6 +205,10 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
     final now = ref.watch(clockProvider).now();
     final listsById = <String, TaskList>{for (final l in lists) l.id: l};
     final title = _resolveTitle(uiState, lists, l10n);
+    final hasActiveFilter =
+        !uiState.showCompleted ||
+        uiState.priorityFilter != null ||
+        uiState.dueFilter != TaskDueFilter.all;
 
     return Scaffold(
       key: _scaffoldKey,
@@ -216,6 +220,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
           children: <Widget>[
             _TasksAppBar(
               title: title,
+              hasActiveFilter: hasActiveFilter,
               onOpenDrawer: () => _scaffoldKey.currentState?.openDrawer(),
               onOpenSort: _openSortAndGroupSheet,
               onOpenSearch: () => context.push('/search?tab=tasks'),
@@ -274,6 +279,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
 class _TasksAppBar extends StatelessWidget {
   const _TasksAppBar({
     required this.title,
+    required this.hasActiveFilter,
     required this.onOpenDrawer,
     required this.onOpenSort,
     required this.onOpenSearch,
@@ -281,6 +287,7 @@ class _TasksAppBar extends StatelessWidget {
   });
 
   final String title;
+  final bool hasActiveFilter;
   final VoidCallback onOpenDrawer;
   final VoidCallback onOpenSort;
   final VoidCallback onOpenSearch;
@@ -325,12 +332,35 @@ class _TasksAppBar extends StatelessWidget {
             onPressed: onOpenSearch,
             icon: Icon(Icons.search_rounded, color: colors.textPrimary),
           ),
-          IconButton(
-            key: const ValueKey<String>('tasks_filter_button'),
-            tooltip: l10n.actionFilter,
-            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            onPressed: onOpenFilter,
-            icon: Icon(Icons.filter_alt_outlined, color: colors.textPrimary),
+          Stack(
+            clipBehavior: Clip.none,
+            children: <Widget>[
+              IconButton(
+                key: const ValueKey<String>('tasks_filter_button'),
+                tooltip: l10n.actionFilter,
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                onPressed: onOpenFilter,
+                icon: Icon(
+                  Icons.filter_alt_outlined,
+                  color: colors.textPrimary,
+                ),
+              ),
+              if (hasActiveFilter)
+                Positioned(
+                  right: 11,
+                  top: 11,
+                  child: IgnorePointer(
+                    child: Container(
+                      width: 7,
+                      height: 7,
+                      decoration: BoxDecoration(
+                        color: colors.brandPrimary,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
         ],
       ),

@@ -75,7 +75,11 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
     await ref
         .read(taskRepositoryProvider)
         .saveTask(task.copyWith(title: nextTitle, description: normalizedDesc));
-    _hasPendingTextEdits = false;
+    if (mounted) {
+      setState(() => _hasPendingTextEdits = false);
+    } else {
+      _hasPendingTextEdits = false;
+    }
   }
 
   Future<void> _toggleCompleted(TaskItem task) async {
@@ -170,6 +174,31 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
     await ref
         .read(taskRepositoryProvider)
         .saveTask(task.copyWith(dueAt: nextDueUtc, hasDueTime: true));
+  }
+
+  Future<void> _editSubtaskTitle(SubTask subtask) async {
+    final updated = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) =>
+          _SubtaskEditDialog(initialTitle: subtask.title),
+    );
+    if (updated == null || updated.trim().isEmpty || !mounted) {
+      return;
+    }
+    await ref
+        .read(taskRepositoryProvider)
+        .updateSubtaskTitle(subtask.id, updated);
+  }
+
+  Future<void> _clearDueTime(TaskItem task) async {
+    final dueDay = TaskGroupingEngine.dueLocalDay(task);
+    if (dueDay == null) {
+      return;
+    }
+    final dateOnlyUtc = DateTime.utc(dueDay.year, dueDay.month, dueDay.day);
+    await ref
+        .read(taskRepositoryProvider)
+        .saveTask(task.copyWith(dueAt: dateOnlyUtc, hasDueTime: false));
   }
 
   Future<void> _clearDueDate(TaskItem task) async {
@@ -347,6 +376,17 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
                     .copyWith(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               actions: <Widget>[
+                if (_hasPendingTextEdits)
+                  IconButton(
+                    key: const ValueKey<String>('task_detail_save_button'),
+                    tooltip: l10n.actionSave,
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
+                    ),
+                    onPressed: () => _saveTextEdits(task),
+                    icon: Icon(Icons.check_rounded, color: colors.brandPrimary),
+                  ),
                 IconButton(
                   key: const ValueKey<String>('task_detail_checkbox'),
                   tooltip: task.isCompleted
@@ -406,7 +446,11 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
                   titleController: _titleController,
                   descController: _descController,
                   isCompleted: task.isCompleted,
-                  onChanged: () => _hasPendingTextEdits = true,
+                  onChanged: () {
+                    if (!_hasPendingTextEdits) {
+                      setState(() => _hasPendingTextEdits = true);
+                    }
+                  },
                   onCommit: () => _saveTextEdits(task),
                 ),
                 const SizedBox(height: AppSpacing.cardGap),
@@ -420,6 +464,7 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
                         subtask.id,
                         isCompleted: !subtask.isCompleted,
                       ),
+                  onEditSubtask: _editSubtaskTitle,
                   onDeleteSubtask: (subtask) => ref
                       .read(taskRepositoryProvider)
                       .deleteSubtask(subtask.id),
@@ -434,6 +479,7 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
                   onPickDueDate: () => _pickDueDate(task),
                   onPickDueTime: () => _pickDueTime(task),
                   onClearDueDate: () => _clearDueDate(task),
+                  onClearDueTime: () => _clearDueTime(task),
                   onPickReminder: () => _pickReminder(task),
                   onClearReminder: () => _clearReminder(task),
                   onPickRecurrence: () => _pickRecurrence(task),
@@ -535,6 +581,7 @@ class _TaskSubtasksCard extends StatelessWidget {
     required this.newSubtaskController,
     required this.onAddSubtask,
     required this.onToggleSubtask,
+    required this.onEditSubtask,
     required this.onDeleteSubtask,
     required this.onReorder,
   });
@@ -543,6 +590,7 @@ class _TaskSubtasksCard extends StatelessWidget {
   final TextEditingController newSubtaskController;
   final VoidCallback onAddSubtask;
   final ValueChanged<SubTask> onToggleSubtask;
+  final ValueChanged<SubTask> onEditSubtask;
   final ValueChanged<SubTask> onDeleteSubtask;
   final ReorderCallback onReorder;
 
@@ -616,9 +664,12 @@ class _TaskSubtasksCard extends StatelessWidget {
                     ),
                     IconButton(
                       key: ValueKey<String>('subtask_checkbox_${subtask.id}'),
+                      tooltip: subtask.isCompleted
+                          ? l10n.taskMarkIncomplete
+                          : l10n.taskMarkCompleted,
                       constraints: const BoxConstraints(
-                        minWidth: 40,
-                        minHeight: 40,
+                        minWidth: 48,
+                        minHeight: 48,
                       ),
                       onPressed: () => onToggleSubtask(subtask),
                       icon: Icon(
@@ -632,15 +683,26 @@ class _TaskSubtasksCard extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: Text(
-                        subtask.title,
-                        style: AppTypography.body(colors).copyWith(
-                          color: subtask.isCompleted
-                              ? colors.textSecondary
-                              : colors.textPrimary,
-                          decoration: subtask.isCompleted
-                              ? TextDecoration.lineThrough
-                              : null,
+                      child: InkWell(
+                        key: ValueKey<String>('subtask_edit_${subtask.id}'),
+                        borderRadius: BorderRadius.circular(8),
+                        onTap: () => onEditSubtask(subtask),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 4,
+                            vertical: 10,
+                          ),
+                          child: Text(
+                            subtask.title,
+                            style: AppTypography.body(colors).copyWith(
+                              color: subtask.isCompleted
+                                  ? colors.textSecondary
+                                  : colors.textPrimary,
+                              decoration: subtask.isCompleted
+                                  ? TextDecoration.lineThrough
+                                  : null,
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -648,8 +710,8 @@ class _TaskSubtasksCard extends StatelessWidget {
                       key: ValueKey<String>('subtask_delete_${subtask.id}'),
                       tooltip: l10n.actionDelete,
                       constraints: const BoxConstraints(
-                        minWidth: 40,
-                        minHeight: 40,
+                        minWidth: 48,
+                        minHeight: 48,
                       ),
                       onPressed: () => onDeleteSubtask(subtask),
                       icon: Icon(
@@ -713,6 +775,7 @@ class _TaskScheduleCard extends StatelessWidget {
     required this.onPickDueDate,
     required this.onPickDueTime,
     required this.onClearDueDate,
+    required this.onClearDueTime,
     required this.onPickReminder,
     required this.onClearReminder,
     required this.onPickRecurrence,
@@ -724,6 +787,7 @@ class _TaskScheduleCard extends StatelessWidget {
   final VoidCallback onPickDueDate;
   final VoidCallback onPickDueTime;
   final VoidCallback onClearDueDate;
+  final VoidCallback onClearDueTime;
   final VoidCallback onPickReminder;
   final VoidCallback onClearReminder;
   final VoidCallback onPickRecurrence;
@@ -739,9 +803,19 @@ class _TaskScheduleCard extends StatelessWidget {
     final timeText = task.hasDueTime && task.dueAt != null
         ? CalendarDateUtils.formatTime(task.dueAt!.toLocal())
         : l10n.taskAddTime;
-    final reminderText = task.reminderAt != null
-        ? CalendarDateUtils.formatTime(task.reminderAt!.toLocal())
-        : l10n.taskNoReminder;
+    final String reminderText;
+    if (task.reminderAt == null) {
+      reminderText = l10n.taskNoReminder;
+    } else {
+      final remLocal = task.reminderAt!.toLocal();
+      final remDay = CalendarDateUtils.stripTime(remLocal);
+      if (dueDay != null && CalendarDateUtils.isSameDay(remDay, dueDay)) {
+        reminderText = CalendarDateUtils.formatTime(remLocal);
+      } else {
+        reminderText =
+            '${CalendarDateUtils.formatLongDate(remDay, locale)} · ${CalendarDateUtils.formatTime(remLocal)}';
+      }
+    }
     final recurrenceText = humanizeDetailedRrule(task.rrule, locale, l10n);
 
     return OkGroupedCard(
@@ -757,8 +831,8 @@ class _TaskScheduleCard extends StatelessWidget {
                   key: const ValueKey<String>('task_detail_clear_due_button'),
                   tooltip: l10n.taskClearDate,
                   constraints: const BoxConstraints(
-                    minWidth: 40,
-                    minHeight: 40,
+                    minWidth: 48,
+                    minHeight: 48,
                   ),
                   onPressed: onClearDueDate,
                   icon: Icon(
@@ -775,6 +849,22 @@ class _TaskScheduleCard extends StatelessWidget {
           label: l10n.taskTimeLabel,
           value: timeText,
           onTap: onPickDueTime,
+          trailingAction: task.hasDueTime && task.dueAt != null
+              ? IconButton(
+                  key: const ValueKey<String>('task_detail_clear_time_button'),
+                  tooltip: l10n.taskClearTime,
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
+                  onPressed: onClearDueTime,
+                  icon: Icon(
+                    Icons.close_rounded,
+                    size: 18,
+                    color: colors.textTertiary,
+                  ),
+                )
+              : null,
         ),
         _TaskDetailRow(
           rowKey: const ValueKey<String>('task_detail_reminder_tile'),
@@ -789,8 +879,8 @@ class _TaskScheduleCard extends StatelessWidget {
                   ),
                   tooltip: l10n.taskClearReminder,
                   constraints: const BoxConstraints(
-                    minWidth: 40,
-                    minHeight: 40,
+                    minWidth: 48,
+                    minHeight: 48,
                   ),
                   onPressed: onClearReminder,
                   icon: Icon(
@@ -1033,6 +1123,84 @@ class _TaskPriorityButton extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _SubtaskEditDialog extends StatefulWidget {
+  const _SubtaskEditDialog({required this.initialTitle});
+
+  final String initialTitle;
+
+  @override
+  State<_SubtaskEditDialog> createState() => _SubtaskEditDialogState();
+}
+
+class _SubtaskEditDialogState extends State<_SubtaskEditDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialTitle);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final trimmed = _controller.text.trim();
+    if (trimmed.isEmpty) {
+      return;
+    }
+    Navigator.of(context).pop(trimmed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.okColors;
+    final l10n = context.l10n;
+    final canSave = _controller.text.trim().isNotEmpty;
+
+    return AlertDialog(
+      title: Text(l10n.taskEditSubtaskTitle),
+      content: TextField(
+        key: const ValueKey<String>('task_subtask_edit_input'),
+        controller: _controller,
+        autofocus: true,
+        textCapitalization: TextCapitalization.sentences,
+        textInputAction: TextInputAction.done,
+        onChanged: (_) => setState(() {}),
+        onSubmitted: (_) => _submit(),
+        decoration: InputDecoration(
+          hintText: l10n.taskAddSubtaskHint,
+          filled: true,
+          fillColor: colors.surfaceVariant,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide.none,
+          ),
+        ),
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.actionCancel),
+        ),
+        TextButton(
+          key: const ValueKey<String>('task_subtask_edit_save'),
+          onPressed: canSave ? _submit : null,
+          child: Text(
+            l10n.actionSave,
+            style: TextStyle(
+              color: canSave ? colors.brandPrimary : colors.textTertiary,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

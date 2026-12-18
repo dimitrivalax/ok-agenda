@@ -376,14 +376,29 @@ class _DayAllDaySection extends StatelessWidget {
                         ),
                         const SizedBox(width: 6),
                       ] else if (item is TaskCalendarItem) ...<Widget>[
-                        InkWell(
-                          onTap: () => onToggleTask(item),
-                          child: Icon(
-                            item.isCompleted
-                                ? Icons.check_circle_rounded
-                                : Icons.radio_button_unchecked_rounded,
-                            size: 16,
-                            color: item.isCompleted ? colors.success : accent,
+                        Semantics(
+                          button: true,
+                          checked: item.isCompleted,
+                          label: item.isCompleted
+                              ? l10n.taskMarkIncomplete
+                              : l10n.taskMarkCompleted,
+                          child: InkWell(
+                            key: ValueKey<String>(
+                              'calendar_task_checkbox_${item.taskId}',
+                            ),
+                            onTap: () => onToggleTask(item),
+                            child: Padding(
+                              padding: const EdgeInsets.all(2),
+                              child: Icon(
+                                item.isCompleted
+                                    ? Icons.check_circle_rounded
+                                    : Icons.radio_button_unchecked_rounded,
+                                size: 16,
+                                color: item.isCompleted
+                                    ? colors.success
+                                    : accent,
+                              ),
+                            ),
                           ),
                         ),
                         const SizedBox(width: 6),
@@ -661,17 +676,31 @@ class _DayTimedEventCard extends StatelessWidget {
                   Row(
                     children: <Widget>[
                       if (block.item is TaskCalendarItem) ...<Widget>[
-                        InkWell(
-                          onTap: () =>
-                              onToggleTask(block.item as TaskCalendarItem),
-                          child: Icon(
-                            (block.item as TaskCalendarItem).isCompleted
-                                ? Icons.check_circle_rounded
-                                : Icons.radio_button_unchecked_rounded,
-                            size: 16,
-                            color: (block.item as TaskCalendarItem).isCompleted
-                                ? colors.success
-                                : accent,
+                        Semantics(
+                          button: true,
+                          checked: (block.item as TaskCalendarItem).isCompleted,
+                          label: (block.item as TaskCalendarItem).isCompleted
+                              ? context.l10n.taskMarkIncomplete
+                              : context.l10n.taskMarkCompleted,
+                          child: InkWell(
+                            key: ValueKey<String>(
+                              'calendar_task_checkbox_${(block.item as TaskCalendarItem).taskId}',
+                            ),
+                            onTap: () =>
+                                onToggleTask(block.item as TaskCalendarItem),
+                            child: Padding(
+                              padding: const EdgeInsets.all(2),
+                              child: Icon(
+                                (block.item as TaskCalendarItem).isCompleted
+                                    ? Icons.check_circle_rounded
+                                    : Icons.radio_button_unchecked_rounded,
+                                size: 16,
+                                color:
+                                    (block.item as TaskCalendarItem).isCompleted
+                                    ? colors.success
+                                    : accent,
+                              ),
+                            ),
                           ),
                         ),
                         const SizedBox(width: 6),
