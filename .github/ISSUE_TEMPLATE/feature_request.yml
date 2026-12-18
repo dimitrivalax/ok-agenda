@@ -1,0 +1,24 @@
+name: Feature Request
+description: Proposer une nouvelle fonctionnalité ou amélioration pour Ok-Agenda
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Besoin / Problème
+      description: Quel besoin utilisateur cette évolution résout-elle ?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solution proposée
+      description: Décrivez le comportement souhaité (écrans, interactions, lien avec Calendrier / À faire / Notes).
+    validations:
+      required: true
+  - type: textarea
+    id: specs
+    attributes:
+      label: Impact sur les spécifications ou ADR
+      description: Mentionnez les documents `docs/specs/` ou `docs/adr/` concernés si connus.

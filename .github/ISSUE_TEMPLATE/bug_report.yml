@@ -1,0 +1,36 @@
+name: Bug Report
+description: Signaler un dysfonctionnement dans Ok-Agenda
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Description du bug
+      description: Décrivez clairement le comportement observé et le comportement attendu.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Étapes de reproduction
+      placeholder: |
+        1. Ouvrir l'onglet...
+        2. Appuyer sur...
+        3. Constater l'erreur...
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Plateforme
+      options:
+        - Android
+        - iOS
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version de l'app et de l'OS
+      placeholder: "ex. Ok-Agenda 1.0.0 / Android 14 (Honor 600 Smart)"
