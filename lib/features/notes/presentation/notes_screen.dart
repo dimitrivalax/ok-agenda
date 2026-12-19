@@ -382,14 +382,13 @@ class _NotesQuickFilterBar extends StatelessWidget {
     final l10n = context.l10n;
     final hasAnyFilter = onlyWithReminder || selectedTagIds.isNotEmpty;
 
-    return SizedBox(
-      height: 46,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.screenHorizontal,
-          vertical: 4,
-        ),
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.screenHorizontal,
+        vertical: 4,
+      ),
+      child: Row(
         children: <Widget>[
           Padding(
             padding: const EdgeInsets.only(right: 8),
@@ -452,10 +451,13 @@ class _NotesSectionHeader extends StatelessWidget {
     final colors = context.okColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 6, 4, 8),
-      child: Text(
-        title.toUpperCase(),
-        style: AppTypography.sectionHeader(colors)
-            .copyWith(fontWeight: FontWeight.w600),
+      child: Semantics(
+        header: true,
+        child: Text(
+          title.toUpperCase(),
+          style: AppTypography.sectionHeader(colors)
+              .copyWith(fontWeight: FontWeight.w600),
+        ),
       ),
     );
   }
@@ -484,7 +486,6 @@ class _NotesCollectionView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.okColors;
     final l10n = context.l10n;
 
     if (layoutMode == NotesLayoutMode.list) {
@@ -505,7 +506,7 @@ class _NotesCollectionView extends StatelessWidget {
                       SlidableAction(
                         key: ValueKey<String>('note_swipe_pin_${note.id}'),
                         onPressed: (_) => onTogglePin(note),
-                        backgroundColor: const Color(0xFFF59E0B),
+                        backgroundColor: const Color(0xFFB45309),
                         foregroundColor: Colors.white,
                         icon: note.isPinned
                             ? Icons.push_pin_rounded
@@ -517,7 +518,7 @@ class _NotesCollectionView extends StatelessWidget {
                       SlidableAction(
                         key: ValueKey<String>('note_swipe_folder_${note.id}'),
                         onPressed: (_) => onMoveFolder(note),
-                        backgroundColor: const Color(0xFF7E7DF0),
+                        backgroundColor: const Color(0xFF5B21B6),
                         foregroundColor: Colors.white,
                         icon: Icons.folder_outlined,
                         label: l10n.notesFoldersSection,
@@ -525,7 +526,7 @@ class _NotesCollectionView extends StatelessWidget {
                       SlidableAction(
                         key: ValueKey<String>('note_swipe_delete_${note.id}'),
                         onPressed: (_) => onDelete(note),
-                        backgroundColor: colors.danger,
+                        backgroundColor: const Color(0xFFB91C1C),
                         foregroundColor: Colors.white,
                         icon: Icons.delete_outline_rounded,
                         label: l10n.actionDelete,

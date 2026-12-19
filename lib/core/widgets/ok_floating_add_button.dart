@@ -39,6 +39,7 @@ class OkFloatingAddButton extends StatelessWidget {
             customBorder: const CircleBorder(),
             child: Tooltip(
               message: label,
+              excludeFromSemantics: true,
               child: Center(
                 child: Icon(
                   Icons.add_rounded,

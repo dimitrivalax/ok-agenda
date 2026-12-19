@@ -116,7 +116,7 @@ class _WeatherDetailSheetState extends ConsumerState<WeatherDetailSheet> {
       clipBehavior: Clip.antiAlias,
       child: SafeArea(
         top: false,
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,

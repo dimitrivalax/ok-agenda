@@ -411,55 +411,58 @@ class _TaskQuickAddSheetState extends ConsumerState<TaskQuickAddSheet> {
                           'task_quick_add_due_button',
                         ),
                         onTap: _openDuePicker,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Icon(
-                                Icons.schedule_rounded,
-                                size: 16,
-                                color: _dueDateLocal != null
-                                    ? colors.brandPrimary
-                                    : colors.textSecondary,
-                              ),
-                              const SizedBox(width: 6),
-                              Flexible(
-                                child: Text(
-                                  _formatSelectedDueChip(context),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w500,
-                                    color: _dueDateLocal != null
-                                        ? colors.brandPrimary
-                                        : colors.textPrimary,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 48),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                Icon(
+                                  Icons.schedule_rounded,
+                                  size: 16,
+                                  color: _dueDateLocal != null
+                                      ? colors.brandPrimary
+                                      : colors.textSecondary,
+                                ),
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    _formatSelectedDueChip(context),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                      color: _dueDateLocal != null
+                                          ? colors.brandPrimary
+                                          : colors.textPrimary,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              if (_dueDateLocal != null) ...<Widget>[
-                                const SizedBox(width: 4),
-                                GestureDetector(
-                                  key: const ValueKey<String>(
-                                    'task_quick_add_clear_due',
+                                if (_dueDateLocal != null) ...<Widget>[
+                                  const SizedBox(width: 4),
+                                  GestureDetector(
+                                    key: const ValueKey<String>(
+                                      'task_quick_add_clear_due',
+                                    ),
+                                    onTap: () => setState(() {
+                                      _dueDateLocal = null;
+                                      _dueTime = null;
+                                      _enableReminder = false;
+                                    }),
+                                    child: Icon(
+                                      Icons.close_rounded,
+                                      size: 16,
+                                      color: colors.brandPrimary,
+                                    ),
                                   ),
-                                  onTap: () => setState(() {
-                                    _dueDateLocal = null;
-                                    _dueTime = null;
-                                    _enableReminder = false;
-                                  }),
-                                  child: Icon(
-                                    Icons.close_rounded,
-                                    size: 16,
-                                    color: colors.brandPrimary,
-                                  ),
-                                ),
+                                ],
                               ],
-                            ],
+                            ),
                           ),
                         ),
                       ),
@@ -475,6 +478,7 @@ class _TaskQuickAddSheetState extends ConsumerState<TaskQuickAddSheet> {
                     child: Semantics(
                       button: true,
                       label: l10n.taskQuickAddMore,
+                      excludeSemantics: true,
                       child: InkWell(
                         key: const ValueKey<String>(
                           'task_quick_add_more_button',
@@ -482,17 +486,23 @@ class _TaskQuickAddSheetState extends ConsumerState<TaskQuickAddSheet> {
                         onTap: () => setState(
                           () => _showMoreOptions = !_showMoreOptions,
                         ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            minWidth: 48,
+                            minHeight: 48,
                           ),
-                          child: Icon(
-                            Icons.more_horiz_rounded,
-                            size: 18,
-                            color: _showMoreOptions
-                                ? colors.brandPrimary
-                                : colors.textSecondary,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
+                            ),
+                            child: Icon(
+                              Icons.more_horiz_rounded,
+                              size: 18,
+                              color: _showMoreOptions
+                                  ? colors.brandPrimary
+                                  : colors.textSecondary,
+                            ),
                           ),
                         ),
                       ),
@@ -503,6 +513,7 @@ class _TaskQuickAddSheetState extends ConsumerState<TaskQuickAddSheet> {
                     button: true,
                     enabled: canSubmit,
                     label: l10n.actionSave,
+                    excludeSemantics: true,
                     child: InkResponse(
                       key: const ValueKey<String>('task_quick_add_submit'),
                       onTap: canSubmit ? _submit : null,
@@ -523,7 +534,7 @@ class _TaskQuickAddSheetState extends ConsumerState<TaskQuickAddSheet> {
                             child: Icon(
                               Icons.check_rounded,
                               color: canSubmit
-                                  ? Colors.white
+                                  ? colors.onBrandPrimary
                                   : colors.textTertiary,
                             ),
                           ),

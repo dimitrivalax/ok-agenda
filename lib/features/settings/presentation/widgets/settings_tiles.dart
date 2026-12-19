@@ -16,7 +16,10 @@ class SettingsSectionHeader extends StatelessWidget {
     final colors = context.okColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
-      child: Text(title, style: AppTypography.sectionHeader(colors)),
+      child: Semantics(
+        header: true,
+        child: Text(title, style: AppTypography.sectionHeader(colors)),
+      ),
     );
   }
 }
@@ -129,49 +132,51 @@ class SettingsSwitchTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.okColors;
-    return InkWell(
-      onTap: onChanged != null ? () => onChanged!(!value) : null,
-      borderRadius: BorderRadius.circular(AppRadius.card),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 54),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.cardPaddingHorizontal,
-            vertical: 10,
-          ),
-          child: Row(
-            children: <Widget>[
-              if (leading != null) ...<Widget>[
-                leading!,
-                const SizedBox(width: 12),
-              ],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Text(title, style: AppTypography.cardTitle(colors)),
-                    if (subtitle != null && subtitle!.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 3),
-                      Text(
-                        subtitle!,
-                        style: AppTypography.body(
-                          colors,
-                        ).copyWith(fontSize: 13, color: colors.textSecondary),
-                      ),
+    return MergeSemantics(
+      child: InkWell(
+        onTap: onChanged != null ? () => onChanged!(!value) : null,
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 54),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.cardPaddingHorizontal,
+              vertical: 10,
+            ),
+            child: Row(
+              children: <Widget>[
+                if (leading != null) ...<Widget>[
+                  leading!,
+                  const SizedBox(width: 12),
+                ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text(title, style: AppTypography.cardTitle(colors)),
+                      if (subtitle != null && subtitle!.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 3),
+                        Text(
+                          subtitle!,
+                          style: AppTypography.body(
+                            colors,
+                          ).copyWith(fontSize: 13, color: colors.textSecondary),
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Switch(
-                key: switchKey,
-                value: value,
-                onChanged: onChanged,
-                activeThumbColor: Colors.white,
-                activeTrackColor: colors.brandPrimary,
-              ),
-            ],
+                const SizedBox(width: 12),
+                Switch(
+                  key: switchKey,
+                  value: value,
+                  onChanged: onChanged,
+                  activeThumbColor: colors.onBrandPrimary,
+                  activeTrackColor: colors.brandPrimary,
+                ),
+              ],
+            ),
           ),
         ),
       ),

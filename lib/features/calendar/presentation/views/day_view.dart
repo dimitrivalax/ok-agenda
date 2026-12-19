@@ -297,19 +297,22 @@ class _DayWeekStripRow extends StatelessWidget {
                             : null,
                       ),
                       child: Center(
-                        child: Text(
-                          '${day.day}',
-                          style: TextStyle(
-                            fontSize: 16.5,
-                            fontWeight: FontWeight.w600,
-                            color:
-                                CalendarDateUtils.isSameDay(day, selectedDate)
-                                ? Colors.white
-                                : CalendarDateUtils.isSameDay(day, today)
-                                ? colors.brandPrimary
-                                : weekendDays.contains(day.weekday)
-                                ? colors.textSecondary
-                                : colors.textPrimary,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            '${day.day}',
+                            style: TextStyle(
+                              fontSize: 16.5,
+                              fontWeight: FontWeight.w600,
+                              color:
+                                  CalendarDateUtils.isSameDay(day, selectedDate)
+                                  ? colors.onBrandPrimary
+                                  : CalendarDateUtils.isSameDay(day, today)
+                                  ? colors.brandPrimary
+                                  : weekendDays.contains(day.weekday)
+                                  ? colors.textSecondary
+                                  : colors.textPrimary,
+                            ),
                           ),
                         ),
                       ),
@@ -342,111 +345,132 @@ class _DayAllDaySection extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-      child: SizedBox(
-        height: 36,
-        child: ListView.separated(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          itemCount: items.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 8),
-          itemBuilder: (context, index) {
-            final item = items[index];
-            final accent = Color(item.colorHex);
-            return Material(
-              color: accent.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(AppRadius.pill),
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                key: item is NoteReminderCalendarItem
-                    ? ValueKey<String>('calendar_note_allday_${item.noteId}')
-                    : null,
-                onTap: () => onTapItem(item),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      if (item is ContactBirthdayCalendarItem) ...<Widget>[
-                        Icon(Icons.cake_outlined, size: 15, color: accent),
-                        const SizedBox(width: 6),
-                      ] else if (item is NoteReminderCalendarItem) ...<Widget>[
-                        Icon(
-                          Icons.sticky_note_2_outlined,
-                          size: 15,
-                          color: accent,
-                        ),
-                        const SizedBox(width: 6),
-                      ] else if (item is TaskCalendarItem) ...<Widget>[
-                        Semantics(
-                          button: true,
-                          checked: item.isCompleted,
-                          label: item.isCompleted
-                              ? l10n.taskMarkIncomplete
-                              : l10n.taskMarkCompleted,
-                          child: InkWell(
-                            key: ValueKey<String>(
-                              'calendar_task_checkbox_${item.taskId}',
+          child: Row(
+            children: <Widget>[
+              for (var index = 0; index < items.length; index++) ...<Widget>[
+                if (index > 0) const SizedBox(width: 8),
+                Builder(
+                  builder: (context) {
+                    final item = items[index];
+                    final accent = Color(item.colorHex);
+                    return Material(
+                      color: accent.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        key: item is NoteReminderCalendarItem
+                            ? ValueKey<String>(
+                                'calendar_note_allday_${item.noteId}',
+                              )
+                            : null,
+                        onTap: () => onTapItem(item),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 48),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
                             ),
-                            onTap: () => onToggleTask(item),
-                            child: Padding(
-                              padding: const EdgeInsets.all(2),
-                              child: Icon(
-                                item.isCompleted
-                                    ? Icons.check_circle_rounded
-                                    : Icons.radio_button_unchecked_rounded,
-                                size: 16,
-                                color: item.isCompleted
-                                    ? colors.success
-                                    : accent,
-                              ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                if (item
+                                    is ContactBirthdayCalendarItem) ...<Widget>[
+                                  Icon(
+                                    Icons.cake_outlined,
+                                    size: 15,
+                                    color: accent,
+                                  ),
+                                  const SizedBox(width: 6),
+                                ] else if (item
+                                    is NoteReminderCalendarItem) ...<Widget>[
+                                  Icon(
+                                    Icons.sticky_note_2_outlined,
+                                    size: 15,
+                                    color: accent,
+                                  ),
+                                  const SizedBox(width: 6),
+                                ] else if (item
+                                    is TaskCalendarItem) ...<Widget>[
+                                  Semantics(
+                                    button: true,
+                                    checked: item.isCompleted,
+                                    label: item.isCompleted
+                                        ? l10n.taskMarkIncomplete
+                                        : l10n.taskMarkCompleted,
+                                    child: InkWell(
+                                      key: ValueKey<String>(
+                                        'calendar_task_checkbox_${item.taskId}',
+                                      ),
+                                      onTap: () => onToggleTask(item),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(2),
+                                        child: Icon(
+                                          item.isCompleted
+                                              ? Icons.check_circle_rounded
+                                              : Icons
+                                                    .radio_button_unchecked_rounded,
+                                          size: 16,
+                                          color: item.isCompleted
+                                              ? colors.success
+                                              : accent,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                ] else ...<Widget>[
+                                  Container(
+                                    width: 8,
+                                    height: 8,
+                                    decoration: BoxDecoration(
+                                      color: accent,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                ],
+                                Text(
+                                  item is NoteReminderCalendarItem &&
+                                          item.title.trim().isEmpty
+                                      ? l10n.notesUntitled
+                                      : item.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
+                                    color: colors.textPrimary,
+                                    decoration:
+                                        item is TaskCalendarItem &&
+                                            item.isCompleted
+                                        ? TextDecoration.lineThrough
+                                        : null,
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  l10n.allDay,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: colors.textSecondary,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
-                        const SizedBox(width: 6),
-                      ] else ...<Widget>[
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: accent,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                      ],
-                      Text(
-                        item is NoteReminderCalendarItem &&
-                                item.title.trim().isEmpty
-                            ? l10n.notesUntitled
-                            : item.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          color: colors.textPrimary,
-                          decoration:
-                              item is TaskCalendarItem && item.isCompleted
-                              ? TextDecoration.lineThrough
-                              : null,
-                        ),
                       ),
-                      const SizedBox(width: 6),
-                      Text(
-                        l10n.allDay,
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: colors.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
+                    );
+                  },
                 ),
-              ),
-            );
-          },
+              ],
+            ],
+          ),
         ),
       ),
     );

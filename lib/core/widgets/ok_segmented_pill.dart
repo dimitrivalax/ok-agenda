@@ -39,8 +39,8 @@ class OkSegmentedPill<T> extends StatelessWidget {
         : 0.0;
 
     return Container(
-      height: 44,
-      padding: const EdgeInsets.all(4),
+      constraints: const BoxConstraints(minHeight: 48),
+      padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
         color: colors.surfaceVariant,
         borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -48,42 +48,44 @@ class OkSegmentedPill<T> extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final segmentWidth = constraints.maxWidth / count;
-          return Stack(
-            children: <Widget>[
-              AnimatedAlign(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeOutCubic,
-                alignment: Alignment(alignmentX, 0),
-                child: Container(
-                  width: segmentWidth,
-                  height: double.infinity,
-                  decoration: BoxDecoration(
-                    color: colors.surfaceSelectedPill,
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
-                    boxShadow: <BoxShadow>[
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
-                        blurRadius: 4,
-                        offset: const Offset(0, 1),
-                      ),
-                    ],
+          return IntrinsicHeight(
+            child: Stack(
+              children: <Widget>[
+                AnimatedAlign(
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeOutCubic,
+                  alignment: Alignment(alignmentX, 0),
+                  child: Container(
+                    width: segmentWidth,
+                    height: double.infinity,
+                    decoration: BoxDecoration(
+                      color: colors.surfaceSelectedPill,
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      boxShadow: <BoxShadow>[
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.05),
+                          blurRadius: 4,
+                          offset: const Offset(0, 1),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              Row(
-                children: <Widget>[
-                  for (final option in options)
-                    Expanded(
-                      child: _SegmentItem<T>(
-                        key: option.key,
-                        label: option.label,
-                        isSelected: option.value == selectedValue,
-                        onTap: () => onChanged(option.value),
+                Row(
+                  children: <Widget>[
+                    for (final option in options)
+                      Expanded(
+                        child: _SegmentItem<T>(
+                          key: option.key,
+                          label: option.label,
+                          isSelected: option.value == selectedValue,
+                          onTap: () => onChanged(option.value),
+                        ),
                       ),
-                    ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           );
         },
       ),
@@ -110,21 +112,27 @@ class _SegmentItem<T> extends StatelessWidget {
       button: true,
       selected: isSelected,
       label: label,
+      excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppRadius.pill),
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                label,
-                maxLines: 1,
-                style: TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                  color: isSelected ? colors.textPrimary : colors.textSecondary,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                    color: isSelected
+                        ? colors.textPrimary
+                        : colors.textSecondary,
+                  ),
                 ),
               ),
             ),

@@ -101,13 +101,16 @@ class OkFilterMenu extends StatelessWidget {
                 _FilterGroupDivider(color: colors.background),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
-                  child: Text(
-                    l10n.filterCalendarsSection.toUpperCase(),
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w600,
-                      color: colors.textSecondary,
-                      letterSpacing: 0.4,
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.filterCalendarsSection.toUpperCase(),
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w600,
+                        color: colors.textSecondary,
+                        letterSpacing: 0.4,
+                      ),
                     ),
                   ),
                 ),
@@ -151,6 +154,7 @@ class _FilterOptionTile extends StatelessWidget {
       button: true,
       selected: isSelected,
       label: label,
+      excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(
@@ -202,9 +206,15 @@ class _CalendarToggleTile extends StatelessWidget {
     final colors = context.okColors;
     final dotColor = Color(calendar.colorHex);
 
+    final semanticName =
+        calendar.accountName != null && calendar.accountName!.isNotEmpty
+        ? '${calendar.name}, ${calendar.accountName}'
+        : calendar.name;
+
     return Semantics(
       toggled: calendar.isVisible,
-      label: calendar.name,
+      label: semanticName,
+      excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(

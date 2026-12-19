@@ -70,19 +70,22 @@ jobs:
       - name: Run unit and widget tests with coverage
         run: flutter test --coverage --reporter expanded
 
-      - name: Summarize coverage (excluding generated files)
+      - name: Enforce coverage thresholds (>= 75% global, >= 85% domain)
         run: |
           python3 - <<'EOF'
-          import os
+          import os, sys
 
           lcov_path = "coverage/lcov.info"
           if not os.path.exists(lcov_path):
-              print("No coverage/lcov.info generated.")
-              raise SystemExit(0)
+              print("ERROR: No coverage/lcov.info generated.")
+              sys.exit(1)
 
           total = 0
           covered = 0
+          domain_total = 0
+          domain_covered = 0
           include = False
+          is_domain = False
           with open(lcov_path, encoding="utf-8") as f:
               for line in f:
                   line = line.strip()
@@ -93,14 +96,32 @@ jobs:
                           or sf.endswith(".freezed.dart")
                           or "app_localizations" in sf
                       )
+                      is_domain = include and "/domain/" in sf
                   elif include and line.startswith("DA:"):
                       parts = line[3:].split(",")
+                      hit = int(parts[1]) > 0
                       total += 1
-                      if int(parts[1]) > 0:
+                      if hit:
                           covered += 1
+                      if is_domain:
+                          domain_total += 1
+                          if hit:
+                              domain_covered += 1
 
-          pct = (covered / total * 100.0) if total > 0 else 100.0
-          print(f"Line coverage (non-generated): {covered}/{total} ({pct:.2f}%)")
+          global_pct = (covered / total * 100.0) if total > 0 else 0.0
+          domain_pct = (domain_covered / domain_total * 100.0) if domain_total > 0 else 0.0
+          print(f"Global line coverage (non-generated): {covered}/{total} ({global_pct:.2f}%)")
+          print(f"Domain line coverage (non-generated): {domain_covered}/{domain_total} ({domain_pct:.2f}%)")
+
+          failed = False
+          if global_pct < 75.0:
+              print(f"ERROR: Global coverage {global_pct:.2f}% is below required 75.00%.")
+              failed = True
+          if domain_pct < 85.0:
+              print(f"ERROR: Domain coverage {domain_pct:.2f}% is below required 85.00%.")
+              failed = True
+          if failed:
+              sys.exit(1)
           EOF
 
       - name: Upload coverage artifact

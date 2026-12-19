@@ -199,8 +199,8 @@ class _CalendarAppBarState extends ConsumerState<CalendarAppBar> {
         6,
         widget.compact ? 2 : 4,
       ),
-      child: SizedBox(
-        height: widget.compact ? 44 : 52,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: widget.compact ? 48 : 52),
         child: Row(
           children: <Widget>[
             Expanded(
@@ -208,6 +208,8 @@ class _CalendarAppBarState extends ConsumerState<CalendarAppBar> {
                 alignment: Alignment.centerLeft,
                 child: Semantics(
                   button: true,
+                  header: true,
+                  excludeSemantics: true,
                   label: '$title, ${l10n.calendarSelectMonthYear}',
                   child: InkWell(
                     key: const ValueKey<String>('calendar_period_title'),
@@ -301,48 +303,40 @@ class _MoreMenuButton extends StatelessWidget {
     final colors = context.okColors;
     final l10n = context.l10n;
 
-    return Semantics(
-      button: true,
-      label: l10n.actionMore,
-      child: PopupMenuButton<_CalendarMoreAction>(
-        key: const ValueKey<String>('calendar_more_button'),
-        tooltip: l10n.actionMore,
-        onSelected: onSelected,
-        color: colors.surface,
-        elevation: 8,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-        ),
-        icon: Icon(
-          Icons.more_vert_rounded,
-          color: colors.textPrimary,
-          size: 24,
-        ),
-        constraints: const BoxConstraints(minWidth: 200),
-        itemBuilder: (context) => <PopupMenuEntry<_CalendarMoreAction>>[
-          PopupMenuItem<_CalendarMoreAction>(
-            key: const ValueKey<String>('calendar_more_today'),
-            value: _CalendarMoreAction.goToToday,
-            child: Text(l10n.calendarGoToToday),
-          ),
-          PopupMenuItem<_CalendarMoreAction>(
-            key: const ValueKey<String>('calendar_more_sync'),
-            value: _CalendarMoreAction.syncNow,
-            child: Text(l10n.calendarSyncNow),
-          ),
-          PopupMenuItem<_CalendarMoreAction>(
-            key: const ValueKey<String>('calendar_more_manage_calendars'),
-            value: _CalendarMoreAction.manageCalendars,
-            child: Text(l10n.calendarManageCalendars),
-          ),
-          const PopupMenuDivider(height: 1),
-          PopupMenuItem<_CalendarMoreAction>(
-            key: const ValueKey<String>('calendar_more_settings'),
-            value: _CalendarMoreAction.settings,
-            child: Text(l10n.settingsTitle),
-          ),
-        ],
+    return PopupMenuButton<_CalendarMoreAction>(
+      key: const ValueKey<String>('calendar_more_button'),
+      tooltip: l10n.actionMore,
+      onSelected: onSelected,
+      color: colors.surface,
+      elevation: 8,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.card),
       ),
+      icon: Icon(Icons.more_vert_rounded, color: colors.textPrimary, size: 24),
+      constraints: const BoxConstraints(minWidth: 200),
+      itemBuilder: (context) => <PopupMenuEntry<_CalendarMoreAction>>[
+        PopupMenuItem<_CalendarMoreAction>(
+          key: const ValueKey<String>('calendar_more_today'),
+          value: _CalendarMoreAction.goToToday,
+          child: Text(l10n.calendarGoToToday),
+        ),
+        PopupMenuItem<_CalendarMoreAction>(
+          key: const ValueKey<String>('calendar_more_sync'),
+          value: _CalendarMoreAction.syncNow,
+          child: Text(l10n.calendarSyncNow),
+        ),
+        PopupMenuItem<_CalendarMoreAction>(
+          key: const ValueKey<String>('calendar_more_manage_calendars'),
+          value: _CalendarMoreAction.manageCalendars,
+          child: Text(l10n.calendarManageCalendars),
+        ),
+        const PopupMenuDivider(height: 1),
+        PopupMenuItem<_CalendarMoreAction>(
+          key: const ValueKey<String>('calendar_more_settings'),
+          value: _CalendarMoreAction.settings,
+          child: Text(l10n.settingsTitle),
+        ),
+      ],
     );
   }
 }
@@ -364,18 +358,14 @@ class _AppBarIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.okColors;
-    return Semantics(
-      button: true,
-      label: semanticLabel,
-      child: SizedBox(
-        key: buttonKey,
-        width: 48,
-        height: 48,
-        child: IconButton(
-          onPressed: onPressed,
-          tooltip: semanticLabel,
-          icon: Icon(icon, size: 24, color: colors.textPrimary),
-        ),
+    return SizedBox(
+      key: buttonKey,
+      width: 48,
+      height: 48,
+      child: IconButton(
+        onPressed: onPressed,
+        tooltip: semanticLabel,
+        icon: Icon(icon, size: 24, color: colors.textPrimary),
       ),
     );
   }
@@ -398,11 +388,13 @@ class _TodayContextualButton extends StatelessWidget {
     return Semantics(
       button: true,
       label: l10n.calendarGoToToday,
+      excludeSemantics: true,
       child: SizedBox(
         width: 48,
         height: 48,
         child: Tooltip(
           message: l10n.calendarGoToToday,
+          excludeFromSemantics: true,
           child: InkWell(
             key: const ValueKey<String>('calendar_today_button'),
             onTap: onPressed,
@@ -411,18 +403,22 @@ class _TodayContextualButton extends StatelessWidget {
               child: Container(
                 width: 24,
                 height: 24,
+                padding: const EdgeInsets.all(1),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(6),
                   border: Border.all(color: colors.brandPrimary, width: 1.8),
                 ),
                 child: Center(
-                  child: Text(
-                    '$dayNumber',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: colors.brandPrimary,
-                      height: 1.0,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '$dayNumber',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: colors.brandPrimary,
+                        height: 1.0,
+                      ),
                     ),
                   ),
                 ),

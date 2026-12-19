@@ -45,68 +45,70 @@ class WeatherBannerCard extends StatelessWidget {
           );
     final fullDate = DateFormat('EEEE d MMMM', localeTag).format(displayedDate);
 
-    return Semantics(
-      button: true,
-      label: '$greeting, $fullDate',
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        clipBehavior: Clip.antiAlias,
-        child: Ink(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: <Color>[
-                colors.weatherGradientStart,
-                colors.weatherGradientEnd,
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        hint: l10n.weatherDetailTitle,
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          clipBehavior: Clip.antiAlias,
+          child: Ink(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadius.card),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: <Color>[
+                  colors.weatherGradientStart,
+                  colors.weatherGradientEnd,
+                ],
+              ),
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                  color: colors.weatherGradientStart.withValues(alpha: 0.24),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
+                ),
               ],
             ),
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: colors.weatherGradientStart.withValues(alpha: 0.24),
-                blurRadius: 16,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: InkWell(
-            onTap: onTap,
-            splashColor: Colors.white.withValues(alpha: 0.15),
-            highlightColor: Colors.white.withValues(alpha: 0.08),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  _WeatherTopRow(
-                    weatherAsync: weatherAsync,
-                    unit: unit,
-                    showingTomorrow: showingTomorrow,
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    greeting,
-                    style: const TextStyle(
-                      fontSize: 19,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                      height: 1.25,
-                      letterSpacing: -0.2,
+            child: InkWell(
+              onTap: onTap,
+              splashColor: Colors.white.withValues(alpha: 0.15),
+              highlightColor: Colors.white.withValues(alpha: 0.08),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    _WeatherTopRow(
+                      weatherAsync: weatherAsync,
+                      unit: unit,
+                      showingTomorrow: showingTomorrow,
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    fullDate,
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w400,
-                      color: Colors.white.withValues(alpha: 0.92),
+                    const SizedBox(height: 14),
+                    Text(
+                      greeting,
+                      style: const TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                        height: 1.25,
+                        letterSpacing: -0.2,
+                      ),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 6),
+                    Text(
+                      fullDate,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.white.withValues(alpha: 0.92),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -270,47 +272,58 @@ class _WeatherLoadedRow extends StatelessWidget {
       snapshot.fetchedAt.toLocal(),
     );
 
+    final isLargeText = MediaQuery.textScalerOf(context).scale(14) > 18;
+    final tempWidget = Text(
+      tempText,
+      style: const TextStyle(
+        fontSize: 30,
+        fontWeight: FontWeight.w600,
+        color: Colors.white,
+        height: 1.0,
+        letterSpacing: -0.5,
+      ),
+    );
+    final conditionWidget = Text(
+      '$city · $condition ${descriptor.emoji}',
+      maxLines: isLargeText ? 2 : 1,
+      overflow: TextOverflow.ellipsis,
+      style: const TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        color: Colors.white,
+      ),
+    );
+    final minMaxWidget = Text(
+      minMaxText,
+      style: const TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w500,
+        color: Colors.white,
+      ),
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: <Widget>[
-            Text(
-              tempText,
-              style: const TextStyle(
-                fontSize: 30,
-                fontWeight: FontWeight.w600,
-                color: Colors.white,
-                height: 1.0,
-                letterSpacing: -0.5,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                '$city · $condition ${descriptor.emoji}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              minMaxText,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-                color: Colors.white.withValues(alpha: 0.92),
-              ),
-            ),
-          ],
-        ),
+        if (isLargeText)
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 10,
+            runSpacing: 4,
+            children: <Widget>[tempWidget, conditionWidget, minMaxWidget],
+          )
+        else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[
+              tempWidget,
+              const SizedBox(width: 10),
+              Expanded(child: conditionWidget),
+              const SizedBox(width: 8),
+              minMaxWidget,
+            ],
+          ),
         if (showUpdatedTime) ...<Widget>[
           const SizedBox(height: 4),
           Text(

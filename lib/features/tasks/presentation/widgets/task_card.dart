@@ -64,7 +64,7 @@ class TaskCard extends StatelessWidget {
             SlidableAction(
               key: ValueKey<String>('task_swipe_postpone_${task.id}'),
               onPressed: (_) => onPostpone(),
-              backgroundColor: const Color(0xFF2F7CF6),
+              backgroundColor: const Color(0xFF1D4ED8),
               foregroundColor: Colors.white,
               icon: Icons.event_repeat_outlined,
               label: l10n.tasksSwipePostpone,
@@ -72,7 +72,7 @@ class TaskCard extends StatelessWidget {
             SlidableAction(
               key: ValueKey<String>('task_swipe_list_${task.id}'),
               onPressed: (_) => onMoveToList(),
-              backgroundColor: const Color(0xFF7E7DF0),
+              backgroundColor: const Color(0xFF5B21B6),
               foregroundColor: Colors.white,
               icon: Icons.folder_outlined,
               label: l10n.tasksSwipeList,
@@ -80,7 +80,7 @@ class TaskCard extends StatelessWidget {
             SlidableAction(
               key: ValueKey<String>('task_swipe_delete_${task.id}'),
               onPressed: (_) => onDelete(),
-              backgroundColor: colors.danger,
+              backgroundColor: const Color(0xFFB91C1C),
               foregroundColor: Colors.white,
               icon: Icons.delete_outline_rounded,
               label: l10n.actionDelete,
@@ -234,11 +234,11 @@ class _AnimatedTaskCheckbox extends StatelessWidget {
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 160),
                 child: task.isCompleted
-                    ? const Icon(
+                    ? Icon(
                         Icons.check_rounded,
-                        key: ValueKey<String>('checked'),
+                        key: const ValueKey<String>('checked'),
                         size: 16,
-                        color: Colors.white,
+                        color: colors.onSuccess,
                       )
                     : const SizedBox.shrink(key: ValueKey<String>('unchecked')),
               ),

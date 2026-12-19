@@ -75,9 +75,7 @@ class _WeekViewState extends ConsumerState<WeekView> {
   @override
   void dispose() {
     unawaited(
-      SystemChrome.setPreferredOrientations(const <DeviceOrientation>[
-        DeviceOrientation.portraitUp,
-      ]),
+      SystemChrome.setPreferredOrientations(const <DeviceOrientation>[]),
     );
     _pageController.dispose();
     _verticalScrollController.dispose();

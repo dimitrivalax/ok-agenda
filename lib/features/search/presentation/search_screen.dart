@@ -178,7 +178,7 @@ class _SearchTopBar extends StatelessWidget {
           ),
           Expanded(
             child: Container(
-              height: 44,
+              constraints: const BoxConstraints(minHeight: 48),
               decoration: BoxDecoration(
                 color: colors.surfaceVariant,
                 borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -205,28 +205,25 @@ class _SearchTopBar extends StatelessWidget {
                       decoration: InputDecoration(
                         hintText: l10n.searchHint,
                         hintStyle: AppTypography.body(colors)
-                            .copyWith(color: colors.textTertiary),
+                            .copyWith(color: colors.textSecondary),
                         border: InputBorder.none,
                         isCollapsed: true,
                       ),
                     ),
                   ),
                   if (hasText)
-                    Semantics(
-                      button: true,
-                      label: l10n.searchClear,
-                      child: InkWell(
-                        key: const ValueKey<String>('search_clear_button'),
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
-                        onTap: onClear,
-                        child: Padding(
-                          padding: const EdgeInsets.all(10),
-                          child: Icon(
-                            Icons.close_rounded,
-                            size: 18,
-                            color: colors.textSecondary,
-                          ),
-                        ),
+                    IconButton(
+                      key: const ValueKey<String>('search_clear_button'),
+                      tooltip: l10n.searchClear,
+                      constraints: const BoxConstraints(
+                        minWidth: 48,
+                        minHeight: 48,
+                      ),
+                      onPressed: onClear,
+                      icon: Icon(
+                        Icons.close_rounded,
+                        size: 18,
+                        color: colors.textSecondary,
                       ),
                     )
                   else

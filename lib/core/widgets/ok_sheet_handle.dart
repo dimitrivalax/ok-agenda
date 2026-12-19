@@ -32,7 +32,7 @@ class OkSheetHandle extends StatelessWidget {
       ),
     );
     if (semanticLabel == null) {
-      return bar;
+      return ExcludeSemantics(child: bar);
     }
     return Semantics(label: semanticLabel, child: bar);
   }

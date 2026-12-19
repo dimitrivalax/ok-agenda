@@ -120,7 +120,7 @@ class _YearCardPage extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(AppRadius.sheet),
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+            padding: const EdgeInsets.fromLTRB(14, 16, 14, 88),
             child: Column(
               children: <Widget>[
                 for (var row = 0; row < 4; row++) ...<Widget>[
@@ -193,6 +193,7 @@ class _MiniMonthTile extends StatelessWidget {
     return Semantics(
       button: true,
       label: '$monthName $year',
+      excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),

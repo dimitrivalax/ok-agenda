@@ -27,19 +27,23 @@ class CurrentTimeLine extends StatelessWidget {
     final colors = context.okColors;
 
     if (_isWeek) {
-      return IgnorePointer(
-        child: Row(
-          children: <Widget>[
-            Container(
-              width: 6,
-              height: 6,
-              decoration: BoxDecoration(
-                color: colors.brandPrimary,
-                shape: BoxShape.circle,
+      return ExcludeSemantics(
+        child: IgnorePointer(
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 6,
+                height: 6,
+                decoration: BoxDecoration(
+                  color: colors.brandPrimary,
+                  shape: BoxShape.circle,
+                ),
               ),
-            ),
-            Expanded(child: Container(height: 1.5, color: colors.brandPrimary)),
-          ],
+              Expanded(
+                child: Container(height: 1.5, color: colors.brandPrimary),
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -58,10 +62,10 @@ class CurrentTimeLine extends StatelessWidget {
                 ),
                 child: Text(
                   timeLabel ?? '',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: colors.onBrandPrimary,
                     height: 1.2,
                   ),
                 ),

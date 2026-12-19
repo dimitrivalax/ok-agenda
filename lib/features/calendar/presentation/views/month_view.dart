@@ -153,9 +153,9 @@ class _MonthViewState extends ConsumerState<MonthView> {
       builder: (context, constraints) {
         final availableHeight = constraints.maxHeight;
         const headerHeight = 28.0;
-        const drawerHandleHeight = 28.0;
+        const drawerHandleHeight = 48.0;
         final usableHeight = math.max(
-          160.0,
+          56.0,
           availableHeight - headerHeight - drawerHandleHeight,
         );
 
@@ -232,13 +232,19 @@ class _MonthViewState extends ConsumerState<MonthView> {
                       },
                     ),
             ),
-            GestureDetector(
-              key: const ValueKey<String>('month_drawer_handle'),
-              behavior: HitTestBehavior.opaque,
-              onVerticalDragEnd: _handleDrawerDragEnd,
-              onTap: _cycleDrawerMode,
-              child: OkSheetHandle(
-                semanticLabel: context.l10n.monthDrawerHandleSemantic,
+            Semantics(
+              button: true,
+              label: context.l10n.monthDrawerHandleSemantic,
+              excludeSemantics: true,
+              child: GestureDetector(
+                key: const ValueKey<String>('month_drawer_handle'),
+                behavior: HitTestBehavior.opaque,
+                onVerticalDragEnd: _handleDrawerDragEnd,
+                onTap: _cycleDrawerMode,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: const Center(child: OkSheetHandle()),
+                ),
               ),
             ),
             Expanded(

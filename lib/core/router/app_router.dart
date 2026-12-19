@@ -28,16 +28,15 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
 
-final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(
-  debugLabel: 'rootNavigator',
-);
-
 /// Declarative GoRouter configuration with a 4-tab [StatefulShellRoute.indexedStack]
 /// (`01-ARCHITECTURE-TECHNIQUE.md` section 4).
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
-  return GoRouter(
-    navigatorKey: _rootNavigatorKey,
+  final rootNavigatorKey = GlobalKey<NavigatorState>(
+    debugLabel: 'rootNavigator',
+  );
+  final router = GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: '/calendar',
     routes: <RouteBase>[
       StatefulShellRoute.indexedStack(
@@ -53,7 +52,7 @@ GoRouter appRouter(Ref ref) {
                 routes: <RouteBase>[
                   GoRoute(
                     path: 'event/:id',
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: rootNavigatorKey,
                     builder: (context, state) {
                       final eventId = state.pathParameters['id'] ?? '';
                       final rawOccurrence =
@@ -87,7 +86,7 @@ GoRouter appRouter(Ref ref) {
                 routes: <RouteBase>[
                   GoRoute(
                     path: ':id',
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: rootNavigatorKey,
                     builder: (context, state) => TaskDetailScreen(
                       taskId: state.pathParameters['id'] ?? '',
                     ),
@@ -104,7 +103,7 @@ GoRouter appRouter(Ref ref) {
                 routes: <RouteBase>[
                   GoRoute(
                     path: 'new',
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: rootNavigatorKey,
                     builder: (context, state) => NoteEditorScreen(
                       initialFolderId: state.uri.queryParameters['folderId'],
                       linkedEventId: state.uri.queryParameters['linkedEventId'],
@@ -112,7 +111,7 @@ GoRouter appRouter(Ref ref) {
                   ),
                   GoRoute(
                     path: ':id',
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: rootNavigatorKey,
                     builder: (context, state) =>
                         NoteEditorScreen(noteId: state.pathParameters['id']),
                   ),
@@ -124,7 +123,7 @@ GoRouter appRouter(Ref ref) {
       ),
       GoRoute(
         path: '/search',
-        parentNavigatorKey: _rootNavigatorKey,
+        parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) {
           final initialTab = SearchTab.fromQueryParam(
             state.uri.queryParameters['tab'],
@@ -134,29 +133,29 @@ GoRouter appRouter(Ref ref) {
       ),
       GoRoute(
         path: '/settings',
-        parentNavigatorKey: _rootNavigatorKey,
+        parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const SettingsScreen(),
         routes: <RouteBase>[
           GoRoute(
             path: 'calendars',
-            parentNavigatorKey: _rootNavigatorKey,
+            parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) => const CalendarsSettingsScreen(),
           ),
           GoRoute(
             path: 'holidays',
-            parentNavigatorKey: _rootNavigatorKey,
+            parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) => const HolidaysSettingsScreen(),
           ),
           GoRoute(
             path: 'weather',
-            parentNavigatorKey: _rootNavigatorKey,
+            parentNavigatorKey: rootNavigatorKey,
             builder: (context, state) => const WeatherSettingsScreen(),
           ),
         ],
       ),
       GoRoute(
         path: '/event/new',
-        parentNavigatorKey: _rootNavigatorKey,
+        parentNavigatorKey: rootNavigatorKey,
         pageBuilder: (context, state) {
           final startParam = state.uri.queryParameters['start'];
           final endParam = state.uri.queryParameters['end'];
@@ -178,7 +177,7 @@ GoRouter appRouter(Ref ref) {
       ),
       GoRoute(
         path: '/event/:id/edit',
-        parentNavigatorKey: _rootNavigatorKey,
+        parentNavigatorKey: rootNavigatorKey,
         pageBuilder: (context, state) {
           final eventId = state.pathParameters['id'] ?? '';
           final rawOccurrence = state.uri.queryParameters['occurrence'];
@@ -198,6 +197,8 @@ GoRouter appRouter(Ref ref) {
       ),
     ],
   );
+  ref.onDispose(router.dispose);
+  return router;
 }
 
 CustomTransitionPage<void> _createModalSheetPage({

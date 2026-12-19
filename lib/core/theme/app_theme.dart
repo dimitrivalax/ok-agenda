@@ -17,6 +17,7 @@ abstract final class AppTheme {
     );
     final colorScheme = baseScheme.copyWith(
       primary: colors.brandPrimary,
+      onPrimary: colors.onBrandPrimary,
       primaryContainer: colors.brandPrimaryContainer,
       surface: colors.surface,
       surfaceContainerHighest: colors.surfaceVariant,
@@ -24,6 +25,9 @@ abstract final class AppTheme {
       onSurfaceVariant: colors.textSecondary,
       outline: colors.divider,
       error: colors.danger,
+      onError: brightness == Brightness.dark
+          ? const Color(0xFF1A1A1A)
+          : Colors.white,
     );
 
     return ThemeData(

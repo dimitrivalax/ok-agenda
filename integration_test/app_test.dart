@@ -1,48 +1,38 @@
 // SPDX-License-Identifier: EUPL-1.2
 
-import 'dart:async';
-
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:ok_agenda/app.dart';
-import 'package:ok_agenda/core/clock/clock.dart';
-import 'package:ok_agenda/core/database/app_database.dart';
-import 'package:ok_agenda/core/database/database_provider.dart';
 
+import 'calendar_views_test.dart';
+import 'event_crud_test.dart';
+import 'event_recurrence_test.dart';
+import 'my_day_weather_tomorrow_test.dart';
+import 'native_sync_hybrid_test.dart';
+import 'navigation_shell_test.dart';
+import 'note_reminder_in_calendar_test.dart';
+import 'notes_rich_editor_test.dart';
+import 'settings_theme_locale_offline_test.dart';
+import 'tasks_calendar_filter_test.dart';
+import 'tasks_quick_add_and_swipe_test.dart';
+import 'unified_search_test.dart';
+
+/// Aggregated E2E entry point running all 12 critical scenarios (`E2E-01` to `E2E-12`)
+/// defined in `docs/specs/10-STRATEGIE-TESTS.md` section 4.3.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Bootstrap E2E smoke test', (tester) async {
-    final fixedClock = FixedClock(DateTime(2026, 12, 18, 8, 30));
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          clockProvider.overrideWithValue(fixedClock),
-          appDatabaseProvider.overrideWith((ref) {
-            final db = AppDatabase.memory(
-              seedDefaultTaskLists: false,
-              clock: fixedClock,
-            );
-            ref.onDispose(() {
-              unawaited(db.close());
-            });
-            return db;
-          }),
-        ],
-        child: const OkAgendaApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    expect(
-      find.byKey(const ValueKey<String>('nav_tab_calendar')),
-      findsOneWidget,
-    );
-    expect(
-      find.byKey(const ValueKey<String>('calendar_view_month')),
-      findsOneWidget,
-    );
+  group('Ok-Agenda E2E Suite (E2E-01 to E2E-12)', () {
+    registerNavigationShellTests();
+    registerCalendarViewsTests();
+    registerEventCrudTests();
+    registerEventRecurrenceTests();
+    registerNativeSyncHybridTests();
+    registerMyDayWeatherTomorrowTests();
+    registerTasksQuickAddAndSwipeTests();
+    registerTasksCalendarFilterTests();
+    registerNotesRichEditorTests();
+    registerNoteReminderInCalendarTests();
+    registerUnifiedSearchTests();
+    registerSettingsThemeLocaleOfflineTests();
   });
 }

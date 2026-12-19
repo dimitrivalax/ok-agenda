@@ -161,8 +161,8 @@ class _MyDayAppBarState extends ConsumerState<MyDayAppBar> {
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppSpacing.screenHorizontal, 6, 6, 4),
-      child: SizedBox(
-        height: 56,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 56),
         child: Row(
           children: <Widget>[
             Expanded(
@@ -170,11 +170,14 @@ class _MyDayAppBarState extends ConsumerState<MyDayAppBar> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text(
-                    widget.showingTomorrow ? l10n.tomorrow : l10n.navMyDay,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.pageTitle(colors),
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      widget.showingTomorrow ? l10n.tomorrow : l10n.navMyDay,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.pageTitle(colors),
+                    ),
                   ),
                   Text(
                     shortDate,
@@ -243,46 +246,42 @@ class _MyDayMoreButton extends StatelessWidget {
     final colors = context.okColors;
     final l10n = context.l10n;
 
-    return Semantics(
-      button: true,
-      label: l10n.actionMore,
-      child: SizedBox(
-        width: 48,
-        height: 48,
-        child: PopupMenuButton<_MyDayMoreAction>(
-          key: const ValueKey<String>('my_day_more_button'),
-          tooltip: l10n.actionMore,
-          onSelected: onSelected,
-          color: colors.surface,
-          elevation: 8,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.card),
-          ),
-          icon: Icon(
-            Icons.more_vert_rounded,
-            color: colors.textPrimary,
-            size: 24,
-          ),
-          constraints: const BoxConstraints(minWidth: 200),
-          itemBuilder: (context) => <PopupMenuEntry<_MyDayMoreAction>>[
-            PopupMenuItem<_MyDayMoreAction>(
-              key: const ValueKey<String>('my_day_more_refresh_weather'),
-              value: _MyDayMoreAction.refreshWeather,
-              child: Text(l10n.myDayRefreshWeather),
-            ),
-            PopupMenuItem<_MyDayMoreAction>(
-              key: const ValueKey<String>('my_day_more_sync'),
-              value: _MyDayMoreAction.syncNow,
-              child: Text(l10n.myDaySyncAction),
-            ),
-            const PopupMenuDivider(height: 1),
-            PopupMenuItem<_MyDayMoreAction>(
-              key: const ValueKey<String>('my_day_more_settings'),
-              value: _MyDayMoreAction.settings,
-              child: Text(l10n.settingsTitle),
-            ),
-          ],
+    return SizedBox(
+      width: 48,
+      height: 48,
+      child: PopupMenuButton<_MyDayMoreAction>(
+        key: const ValueKey<String>('my_day_more_button'),
+        tooltip: l10n.actionMore,
+        onSelected: onSelected,
+        color: colors.surface,
+        elevation: 8,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.card),
         ),
+        icon: Icon(
+          Icons.more_vert_rounded,
+          color: colors.textPrimary,
+          size: 24,
+        ),
+        constraints: const BoxConstraints(minWidth: 200),
+        itemBuilder: (context) => <PopupMenuEntry<_MyDayMoreAction>>[
+          PopupMenuItem<_MyDayMoreAction>(
+            key: const ValueKey<String>('my_day_more_refresh_weather'),
+            value: _MyDayMoreAction.refreshWeather,
+            child: Text(l10n.myDayRefreshWeather),
+          ),
+          PopupMenuItem<_MyDayMoreAction>(
+            key: const ValueKey<String>('my_day_more_sync'),
+            value: _MyDayMoreAction.syncNow,
+            child: Text(l10n.myDaySyncAction),
+          ),
+          const PopupMenuDivider(height: 1),
+          PopupMenuItem<_MyDayMoreAction>(
+            key: const ValueKey<String>('my_day_more_settings'),
+            value: _MyDayMoreAction.settings,
+            child: Text(l10n.settingsTitle),
+          ),
+        ],
       ),
     );
   }
@@ -305,18 +304,14 @@ class _MyDayIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.okColors;
-    return Semantics(
-      button: true,
-      label: semanticLabel,
-      child: SizedBox(
-        key: buttonKey,
-        width: 48,
-        height: 48,
-        child: IconButton(
-          onPressed: onPressed,
-          tooltip: semanticLabel,
-          icon: Icon(icon, size: 22, color: colors.textPrimary),
-        ),
+    return SizedBox(
+      key: buttonKey,
+      width: 48,
+      height: 48,
+      child: IconButton(
+        onPressed: onPressed,
+        tooltip: semanticLabel,
+        icon: Icon(icon, size: 22, color: colors.textPrimary),
       ),
     );
   }

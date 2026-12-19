@@ -29,8 +29,8 @@ class OkBottomNavBar extends StatelessWidget {
       ),
       child: SafeArea(
         top: false,
-        child: SizedBox(
-          height: 64,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 64),
           child: Row(
             children: <Widget>[
               Expanded(
@@ -117,6 +117,7 @@ class _NavBarTabItem extends StatelessWidget {
       button: true,
       selected: isActive,
       label: label,
+      excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
         child: Padding(
@@ -185,13 +186,19 @@ class _MyDayTabIcon extends StatelessWidget {
         border: Border.all(color: accent, width: 1.8),
       ),
       child: Center(
-        child: Text(
-          '$dayNumber',
-          style: TextStyle(
-            fontSize: 10.5,
-            fontWeight: FontWeight.w700,
-            color: isActive ? Colors.white : accent,
-            height: 1.0,
+        child: Padding(
+          padding: const EdgeInsets.all(1),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              '$dayNumber',
+              style: TextStyle(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w700,
+                color: isActive ? colors.onBrandPrimary : accent,
+                height: 1.0,
+              ),
+            ),
           ),
         ),
       ),

@@ -50,7 +50,7 @@ class NoteEditorToolbar extends StatelessWidget {
     final l10n = context.l10n;
 
     return Container(
-      height: 48,
+      constraints: const BoxConstraints(minHeight: 48),
       decoration: BoxDecoration(
         color: colors.surface,
         border: Border(top: BorderSide(color: colors.divider, width: 0.9)),
@@ -167,22 +167,25 @@ class _ToolbarIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.okColors;
-    return IconButton(
-      key: buttonKey,
-      tooltip: tooltip,
-      constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-      onPressed: onPressed,
-      icon: Container(
-        width: 34,
-        height: 34,
-        decoration: BoxDecoration(
-          color: active ? colors.brandPrimaryContainer : Colors.transparent,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Icon(
-          icon,
-          size: 20,
-          color: active ? colors.brandPrimary : colors.textPrimary,
+    return Semantics(
+      toggled: active,
+      child: IconButton(
+        key: buttonKey,
+        tooltip: tooltip,
+        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+        onPressed: onPressed,
+        icon: Container(
+          width: 34,
+          height: 34,
+          decoration: BoxDecoration(
+            color: active ? colors.brandPrimaryContainer : Colors.transparent,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(
+            icon,
+            size: 20,
+            color: active ? colors.brandPrimary : colors.textPrimary,
+          ),
         ),
       ),
     );
@@ -207,30 +210,39 @@ class _ToolbarTextButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.okColors;
-    return Tooltip(
-      message: tooltip,
-      child: InkResponse(
-        key: buttonKey,
-        onTap: onPressed,
-        radius: 22,
-        child: SizedBox(
-          width: 48,
-          height: 48,
-          child: Center(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              decoration: BoxDecoration(
-                color: active
-                    ? colors.brandPrimaryContainer
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w700,
-                  color: active ? colors.brandPrimary : colors.textPrimary,
+    return Semantics(
+      button: true,
+      toggled: active,
+      label: tooltip,
+      excludeSemantics: true,
+      child: Tooltip(
+        message: tooltip,
+        excludeFromSemantics: true,
+        child: InkResponse(
+          key: buttonKey,
+          onTap: onPressed,
+          radius: 22,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            child: Center(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                decoration: BoxDecoration(
+                  color: active
+                      ? colors.brandPrimaryContainer
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                      color: active ? colors.brandPrimary : colors.textPrimary,
+                    ),
+                  ),
                 ),
               ),
             ),
