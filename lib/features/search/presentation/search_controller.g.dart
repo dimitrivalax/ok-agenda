@@ -179,7 +179,7 @@ final class SearchControllerProvider
   }
 }
 
-String _$searchControllerHash() => r'933d18d6b5a9cf290946ba90df1f1c4c6480d77f';
+String _$searchControllerHash() => r'68e50037710262553e7c79a490de7c9662691766';
 
 /// Controller for `/search` handling 200 ms debounced search execution,
 /// tab switching, recent search recording, and upcoming preview hydration.
