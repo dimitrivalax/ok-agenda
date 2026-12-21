@@ -16,6 +16,7 @@ Application mobile **Flutter** (Android & iOS) **Open Source sous licence EUPL-1
 - Architecture Decision Records (ADR) : [docs/adr/README.md](./docs/adr/README.md)
 - Règles de développement assisté par IA : [AGENTS.md](./AGENTS.md)
 - Guide de contribution : [CONTRIBUTING.md](./CONTRIBUTING.md)
+- Tester sur un appareil Android : [docs/TESTING-ANDROID.md](./docs/TESTING-ANDROID.md)
 
 ## Démarrage rapide
 

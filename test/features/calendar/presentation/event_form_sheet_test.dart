@@ -11,7 +11,10 @@ import 'package:ok_agenda/core/database/app_database.dart';
 import 'package:ok_agenda/core/database/database_defaults.dart';
 import 'package:ok_agenda/core/database/database_provider.dart';
 import 'package:ok_agenda/core/notifications/notification_providers.dart';
+import 'package:ok_agenda/core/permissions/permission_providers.dart';
 import 'package:ok_agenda/core/storage/storage_providers.dart';
+import 'package:ok_agenda/core/testing/deterministic_test_gateways.dart'
+    show FakePermissionGateway;
 import 'package:ok_agenda/features/calendar/data/calendar_providers.dart';
 import 'package:ok_agenda/features/calendar/domain/calendar_enums.dart';
 import 'package:ok_agenda/features/calendar/domain/calendar_event.dart';
@@ -147,6 +150,7 @@ _pumpApp(
         ),
         localMediaStorageProvider.overrideWithValue(mediaStorage),
         imagePickerGatewayProvider.overrideWithValue(imagePicker),
+        permissionGatewayProvider.overrideWithValue(FakePermissionGateway()),
       ],
       child: const OkAgendaApp(),
     ),

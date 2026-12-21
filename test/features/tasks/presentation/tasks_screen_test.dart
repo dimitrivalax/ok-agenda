@@ -8,6 +8,9 @@ import 'package:ok_agenda/core/clock/clock.dart';
 import 'package:ok_agenda/core/database/app_database.dart';
 import 'package:ok_agenda/core/database/database_provider.dart';
 import 'package:ok_agenda/core/notifications/notification_providers.dart';
+import 'package:ok_agenda/core/permissions/permission_providers.dart';
+import 'package:ok_agenda/core/testing/deterministic_test_gateways.dart'
+    show FakePermissionGateway;
 import 'package:ok_agenda/features/calendar/data/calendar_providers.dart';
 import 'package:ok_agenda/features/calendar/domain/calendar_enums.dart';
 import 'package:ok_agenda/features/calendar/domain/timezone_service.dart';
@@ -49,6 +52,7 @@ _pumpTasksApp(WidgetTester tester, {bool seedDefaultTaskLists = true}) async {
         deviceTimezoneProviderProvider.overrideWithValue(
           FixedDeviceTimezoneProvider('Europe/Paris'),
         ),
+        permissionGatewayProvider.overrideWithValue(FakePermissionGateway()),
       ],
       child: const OkAgendaApp(),
     ),
