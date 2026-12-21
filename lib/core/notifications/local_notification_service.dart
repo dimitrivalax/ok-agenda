@@ -54,6 +54,7 @@ final class LocalNotificationService {
       StreamController<NotificationPayload>.broadcast();
 
   bool _initialized = false;
+  Future<void>? _initializingFuture;
 
   /// Emits parsed routing payloads whenever the user taps a local notification.
   Stream<NotificationPayload> get onNotificationTapped => _tapController.stream;
@@ -63,14 +64,32 @@ final class LocalNotificationService {
     if (_initialized) {
       return;
     }
-    await _adapter.initialize(
-      onNotificationTapped: (payload) {
-        if (!_tapController.isClosed) {
-          _tapController.add(payload);
-        }
-      },
-    );
-    _initialized = true;
+    final inFlight = _initializingFuture;
+    if (inFlight != null) {
+      return inFlight;
+    }
+    final future = () async {
+      await _adapter.initialize(
+        onNotificationTapped: (payload) {
+          if (!_tapController.isClosed) {
+            _tapController.add(payload);
+          }
+        },
+      );
+      _initialized = true;
+    }();
+    _initializingFuture = future;
+    try {
+      await future;
+    } finally {
+      _initializingFuture = null;
+    }
+  }
+
+  /// Returns the notification payload that cold-launched the app, if any.
+  Future<NotificationPayload?> getLaunchNotificationPayload() async {
+    await initialize();
+    return _adapter.getLaunchNotificationPayload();
   }
 
   /// Requests OS notification permissions.
@@ -122,6 +141,7 @@ final class LocalNotificationService {
     String? deviceTimezoneId,
     Duration horizon = defaultHorizon,
   }) async {
+    await initialize();
     await _adapter.cancelAll();
     if (!notificationsEnabled) {
       return const <ScheduledNotificationRequest>[];
@@ -356,6 +376,7 @@ final class LocalNotificationService {
     int allDayReminderMinutes = defaultAllDayReminderMinutes,
     List<ContactBirthday> birthdays = const <ContactBirthday>[],
   }) async {
+    await initialize();
     if (!notificationsEnabled) {
       await _adapter.cancelAll();
       return const <ScheduledNotificationRequest>[];
@@ -435,19 +456,24 @@ final class LocalNotificationService {
   }
 
   /// Cancels a single notification by its integer ID.
-  Future<void> cancelNotification(int notificationId) {
+  Future<void> cancelNotification(int notificationId) async {
+    await initialize();
     return _adapter.cancel(notificationId);
   }
 
   /// Cancels multiple notifications (e.g. when deleting an event with multi-reminders).
   Future<void> cancelNotifications(Iterable<int> notificationIds) async {
+    await initialize();
     for (final id in notificationIds) {
       await _adapter.cancel(id);
     }
   }
 
   /// Cancels all pending notifications.
-  Future<void> cancelAll() => _adapter.cancelAll();
+  Future<void> cancelAll() async {
+    await initialize();
+    return _adapter.cancelAll();
+  }
 
   /// Returns the currently scheduled notification IDs reported by the platform.
   Future<List<int>> getPendingNotificationIds() {

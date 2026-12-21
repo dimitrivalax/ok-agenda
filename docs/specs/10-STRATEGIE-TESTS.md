@@ -12,7 +12,7 @@ Ok-Agenda impose une pyramide de tests complète exécutable en local, via le **
 | :--- | :--- | :--- | :--- |
 | **Tests unitaires** | `test/core/`, `test/features/<f>/domain/`, `test/features/<f>/data/` | `flutter_test`, `mockito` (`@GenerateNiceMocks`), Drift `NativeDatabase.memory()`, Riverpod `ProviderContainer` | **≥ 85 %** sur `domain/` et moteurs critiques (RRULE, sync hybride, rappels, jours fériés, météo, sérialisation notes) |
 | **Tests de widgets** | `test/features/<f>/presentation/`, `test/core/widgets/` | `flutter_test` (`WidgetTester`), `ProviderScope(overrides: [...])` | Tous les écrans et composants clés, mode clair/sombre, portrait/paysage Semaine, sémantique a11y |
-| **Tests E2E (Intégration)** | `integration_test/` + `test_driver/integration_test.dart` | `integration_test`, `flutter_driver`, `lib/main_test.dart` (`enableFlutterDriverExtension()`) | **12 scénarios critiques (`E2E-01` à `E2E-12`)** couvrant 100 % des flux utilisateur bout-en-bout |
+| **Tests E2E (Intégration)** | `integration_test/` + `test_driver/integration_test.dart` | `integration_test`, `flutter_driver`, `lib/main_test.dart` (`enableFlutterDriverExtension()`) | **13 scénarios critiques (`E2E-01` à `E2E-13`)** + test natif `native_notifications_e2e_test.dart` |
 | **Couverture globale** | `coverage/lcov.info` | `flutter test --coverage` | **≥ 75 %** de couverture lignes hors fichiers générés (`*.g.dart`, `*.freezed.dart`) |
 
 ---
@@ -94,7 +94,7 @@ Tous les agents implémentant l'UI **doivent poser exactement ces `ValueKey`** a
 | **Recherche** | `search_input`, `search_tab_events`, `search_tab_tasks`, `search_tab_notes` | Écran Recherche unifiée |
 | **Paramètres** | `settings_week_numbers_switch`, `settings_first_day_tile`, `settings_theme_tile`, `settings_locale_tile` | Options clés de l'écran Paramètres |
 
-### 4.3 Catalogue des 12 scénarios E2E critiques (`integration_test/`)
+### 4.3 Catalogue des 13 scénarios E2E critiques (`integration_test/`)
 
 | ID | Fichier | Parcours utilisateur vérifié de bout en bout |
 | :--- | :--- | :--- |
@@ -110,6 +110,9 @@ Tous les agents implémentant l'UI **doivent poser exactement ces `ValueKey`** a
 | **E2E-10** | `note_reminder_in_calendar_test.dart` | **Parcours clé** : ajout d'un rappel sur une note avec `Afficher dans le calendrier = ON` → vérification de son apparition dans `Événements` (vue Mois & Jour) et dans `Ma journée` → tap depuis le calendrier ouvrant l'éditeur de la note → masquage via le filtre `Masquer les notes`. |
 | **E2E-11** | `unified_search_test.dart` | Recherche d'un mot-clé commun sur les 3 onglets `Événements`, `À faire` et `Notes` dans `/search`, puis ouverture d'un résultat de chaque type. |
 | **E2E-12** | `settings_theme_locale_offline_test.dart` | Ouverture de `/settings` : activation du numéro de semaine (vérifié en vue Mois), changement du 1er jour de semaine (`Dimanche`), bascule thème Sombre, changement de langue `FR → EN`, et vérification de résilience en mode hors-ligne / permission GPS refusée. |
+| **E2E-13** | `notifications_reminders_test.dart` | Chaîne complète des notifications locales : demande de permission just-in-time lors du 1er rappel, planification sur les 3 canaux (`events`, `tasks`, `notes`), annulation automatique à la complétion d'une tâche, et routage au tap vers la fiche cible via GoRouter. |
+
+> **Test E2E natif réel (`native_notifications_e2e_test.dart`)** : exécutable sur émulateur Android ou simulateur iOS connecté (`flutter test integration_test/native_notifications_e2e_test.dart -d <device_id>`), vérifie la création réelle des canaux, `zonedSchedule`, `pendingNotificationRequests()` côté OS et l'annulation.
 
 ---
 

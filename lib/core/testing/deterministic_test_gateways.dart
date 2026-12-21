@@ -352,6 +352,7 @@ final class FakeLocationService implements LocationGateway {
 final class FakeNotificationService implements NotificationPlatformAdapter {
   bool initialized = false;
   bool permissionGranted = true;
+  NotificationPayload? launchPayload;
   void Function(NotificationPayload payload)? _tapHandler;
 
   final Map<int, ScheduledNotificationRequest> scheduled =
@@ -389,6 +390,13 @@ final class FakeNotificationService implements NotificationPlatformAdapter {
   Future<void> cancelAll() async {
     cancelAllCount++;
     scheduled.clear();
+  }
+
+  @override
+  Future<NotificationPayload?> getLaunchNotificationPayload() async {
+    final payload = launchPayload;
+    launchPayload = null;
+    return payload;
   }
 
   @override

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ok_agenda/core/clock/clock.dart';
+import 'package:ok_agenda/core/permissions/notification_permission_helper.dart';
 import 'package:ok_agenda/core/theme/app_colors.dart';
 import 'package:ok_agenda/core/theme/app_spacing.dart';
 import 'package:ok_agenda/core/theme/app_typography.dart';
@@ -224,6 +225,10 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
       initialTime: initialTime,
     );
     if (picked == null || !mounted) {
+      return;
+    }
+    await ensureNotificationPermissionForReminder(context, ref);
+    if (!mounted) {
       return;
     }
     final reminderUtc = DateTime(

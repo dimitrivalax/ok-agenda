@@ -494,5 +494,40 @@ void main() {
       // Each recurring occurrence has a unique notification ID.
       expect(scheduled.map((r) => r.id).toSet(), hasLength(4));
     });
+
+    test('auto-initializes adapter before rescheduling and surfaces cold-start launch payload', () async {
+      expect(adapter.initialized, isFalse);
+
+      const coldLaunch = NotificationPayload(
+        type: NotificationTargetType.task,
+        id: 'task-cold-start',
+      );
+      adapter.launchPayload = coldLaunch;
+
+      final payload = await service.getLaunchNotificationPayload();
+      expect(adapter.initialized, isTrue);
+      expect(payload, coldLaunch);
+      // Consumed once.
+      expect(await service.getLaunchNotificationPayload(), isNull);
+    });
+
+    test(
+      'auto-initializes adapter before rescheduling and surfaces cold-start launch payload',
+      () async {
+        expect(adapter.initialized, isFalse);
+
+        const coldLaunch = NotificationPayload(
+          type: NotificationTargetType.task,
+          id: 'task-cold-start',
+        );
+        adapter.launchPayload = coldLaunch;
+
+        final payload = await service.getLaunchNotificationPayload();
+        expect(adapter.initialized, isTrue);
+        expect(payload, coldLaunch);
+        // Consumed once.
+        expect(await service.getLaunchNotificationPayload(), isNull);
+      },
+    );
   });
 }

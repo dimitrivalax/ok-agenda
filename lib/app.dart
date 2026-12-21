@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ok_agenda/core/database/database_provider.dart';
 import 'package:ok_agenda/core/notifications/local_notification_service.dart';
 import 'package:ok_agenda/core/notifications/notification_models.dart';
 import 'package:ok_agenda/core/notifications/notification_providers.dart';
@@ -21,36 +22,84 @@ class OkAgendaApp extends ConsumerStatefulWidget {
   ConsumerState<OkAgendaApp> createState() => _OkAgendaAppState();
 }
 
-class _OkAgendaAppState extends ConsumerState<OkAgendaApp> {
+class _OkAgendaAppState extends ConsumerState<OkAgendaApp>
+    with WidgetsBindingObserver {
   StreamSubscription<NotificationPayload>? _notificationTapSub;
+  bool _resyncInFlight = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     final notificationService = ref.read(localNotificationServiceProvider);
-    unawaited(_initNotificationsSafely(notificationService));
-    _notificationTapSub = notificationService.onNotificationTapped.listen((
-      payload,
-    ) {
-      if (!mounted) {
-        return;
-      }
-      ref.read(appRouterProvider).push(payload.toRoutePath());
-    });
+    _notificationTapSub = notificationService.onNotificationTapped.listen(
+      _handleNotificationTap,
+    );
+    unawaited(_bootstrapNotificationsSafely(notificationService));
   }
 
-  Future<void> _initNotificationsSafely(
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && mounted) {
+      final notificationService = ref.read(localNotificationServiceProvider);
+      unawaited(_resyncNotificationsSafely(notificationService));
+    }
+  }
+
+  void _handleNotificationTap(NotificationPayload payload) {
+    if (!mounted) {
+      return;
+    }
+    ref.read(appRouterProvider).push(payload.toRoutePath());
+  }
+
+  Future<void> _bootstrapNotificationsSafely(
     LocalNotificationService service,
   ) async {
     try {
       await service.initialize();
+      final launchPayload = await service.getLaunchNotificationPayload();
+      if (launchPayload != null && mounted) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          _handleNotificationTap(launchPayload);
+        });
+      }
+      await _resyncNotificationsSafely(service);
     } catch (_) {
       // Headless/unsupported platforms without notification plugin registration.
     }
   }
 
+  Future<void> _resyncNotificationsSafely(
+    LocalNotificationService service,
+  ) async {
+    if (_resyncInFlight || !mounted) {
+      return;
+    }
+    _resyncInFlight = true;
+    try {
+      final db = ref.read(appDatabaseProvider);
+      final settings = await ref.read(settingsRepositoryProvider).getSettings();
+      if (!mounted) {
+        return;
+      }
+      await service.rescheduleFromDatabase(
+        calendarDao: db.calendarDao,
+        taskDao: db.taskDao,
+        noteDao: db.noteDao,
+        notificationsEnabled: settings.notificationsEnabled,
+        allDayReminderMinutes: settings.allDayReminderMinutes,
+      );
+    } catch (_) {
+      // Ignore resync failures on headless platforms or disposed test scopes.
+    } finally {
+      _resyncInFlight = false;
+    }
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     unawaited(_notificationTapSub?.cancel());
     super.dispose();
   }

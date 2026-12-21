@@ -120,15 +120,30 @@ final class FlutterLocalNotificationsAdapter
     );
 
     final scheduleMode = await _resolveAndroidScheduleMode();
-    await _plugin.zonedSchedule(
-      id: request.id,
-      title: request.title,
-      body: request.body,
-      scheduledDate: zonedDate,
-      notificationDetails: details,
-      androidScheduleMode: scheduleMode,
-      payload: request.payload.toJsonString(),
-    );
+    try {
+      await _plugin.zonedSchedule(
+        id: request.id,
+        title: request.title,
+        body: request.body,
+        scheduledDate: zonedDate,
+        notificationDetails: details,
+        androidScheduleMode: scheduleMode,
+        payload: request.payload.toJsonString(),
+      );
+    } catch (_) {
+      if (scheduleMode == AndroidScheduleMode.inexactAllowWhileIdle) {
+        rethrow;
+      }
+      await _plugin.zonedSchedule(
+        id: request.id,
+        title: request.title,
+        body: request.body,
+        scheduledDate: zonedDate,
+        notificationDetails: details,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        payload: request.payload.toJsonString(),
+      );
+    }
   }
 
   @override
@@ -136,6 +151,15 @@ final class FlutterLocalNotificationsAdapter
 
   @override
   Future<void> cancelAll() => _plugin.cancelAll();
+
+  @override
+  Future<NotificationPayload?> getLaunchNotificationPayload() async {
+    final details = await _plugin.getNotificationAppLaunchDetails();
+    if (details == null || !details.didNotificationLaunchApp) {
+      return null;
+    }
+    return NotificationPayload.tryParse(details.notificationResponse?.payload);
+  }
 
   @override
   Future<List<int>> getPendingNotificationIds() async {

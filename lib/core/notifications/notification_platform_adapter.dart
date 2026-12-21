@@ -22,6 +22,9 @@ abstract interface class NotificationPlatformAdapter {
   /// Cancels all scheduled and active notifications.
   Future<void> cancelAll();
 
+  /// Returns the notification payload that cold-launched the app, if any.
+  Future<NotificationPayload?> getLaunchNotificationPayload();
+
   /// Returns IDs of all currently pending scheduled notifications.
   Future<List<int>> getPendingNotificationIds();
 }

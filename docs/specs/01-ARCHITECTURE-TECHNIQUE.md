@@ -189,8 +189,9 @@ sequenceDiagram
 - `READ_CONTACTS` (anniversaires & participants — optionnel)
 - `ACCESS_COARSE_LOCATION` (météo *Ma journée* — précision approximative suffisante)
 - `POST_NOTIFICATIONS` (Android 13+)
-- `SCHEDULE_EXACT_ALARM` (ou `USE_EXACT_ALARM` selon politique Play Store, avec fallback inexact gracieux)
+- `SCHEDULE_EXACT_ALARM` et `USE_EXACT_ALARM` (autorisé sur Play Store pour les applications Calendrier, avec fallback inexact gracieux)
 - `RECEIVE_BOOT_COMPLETED` (reprogrammation rappels après redémarrage)
+- Receivers `flutter_local_notifications` déclarés dans `<application>` : `ScheduledNotificationReceiver` et `ScheduledNotificationBootReceiver` (`BOOT_COMPLETED`, `MY_PACKAGE_REPLACED`, `QUICKBOOT_POWERON`)
 - `INTERNET` (Open-Meteo et téléchargement éventuel de jours fériés)
 - **Orientation** : portrait par défaut sur tous les écrans, rotation paysage autorisée dynamiquement lorsque l'utilisateur affiche la vue `Semaine` (`SystemChrome.setPreferredOrientations`).
 
@@ -200,3 +201,4 @@ sequenceDiagram
 - `NSLocationWhenInUseUsageDescription`
 - `NSPhotoLibraryUsageDescription` & `NSCameraUsageDescription` (images jointes événements/notes)
 - `UISupportedInterfaceOrientations` : Portrait + LandscapeLeft/LandscapeRight (verrouillage dynamique identique à Android hors vue Semaine).
+- `AppDelegate.swift` : `UNUserNotificationCenter.current().delegate = self` afin d'afficher les notifications locales même lorsque l'application est au premier plan.

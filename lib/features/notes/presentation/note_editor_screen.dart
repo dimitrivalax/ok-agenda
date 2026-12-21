@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ok_agenda/core/clock/clock.dart';
+import 'package:ok_agenda/core/permissions/notification_permission_helper.dart';
 import 'package:ok_agenda/core/storage/image_picker_gateway.dart';
 import 'package:ok_agenda/core/storage/storage_providers.dart';
 import 'package:ok_agenda/core/theme/app_colors.dart';
@@ -608,6 +609,12 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
     );
     if (result == null || !mounted) {
       return;
+    }
+    if (!result.isDeleted && result.reminderAt != null) {
+      await ensureNotificationPermissionForReminder(context, ref);
+      if (!mounted) {
+        return;
+      }
     }
     setState(() {
       _reminderAt = result.isDeleted ? null : result.reminderAt;
