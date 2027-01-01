@@ -57,7 +57,7 @@ dependencies:
   image_picker: ^1.2.4
   flutter_svg: ^2.6.0
   intl: ^0.20.3
-  flutter_slidable: ^5.2.0
+  flutter_slidable: ^5.3.0
   flutter_native_splash: ^2.4.8
   uuid: ^4.7.0
 
